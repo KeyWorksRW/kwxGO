@@ -30,3 +30,7 @@ func NewGenericComboCtrl(parent unsafe.Pointer, id int, value string, x int, y i
 	return obj
 }
 
+func (o *GenericComboCtrl) SetFocusIgnoringChildren() {
+	cgo_wxGenericComboCtrl_SetFocusIgnoringChildren(o.Ptr())
+}
+

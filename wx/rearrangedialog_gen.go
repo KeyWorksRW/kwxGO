@@ -32,8 +32,14 @@ func NewRearrangeDialog(parent unsafe.Pointer, message string, title string, ord
 	return obj
 }
 
-func (o *RearrangeDialog) GetOrder() unsafe.Pointer {
-	return cgo_wxRearrangeDialog_GetOrder(o.Ptr())
+func (o *RearrangeDialog) GetOrder() *ArrayInt {
+	ptr := cgo_wxRearrangeDialog_GetOrder(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayInt{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *RearrangeDialog) GetList() unsafe.Pointer {

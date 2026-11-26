@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type Animation struct{ BaseObject }
+type Animation struct{ Object }
 
 // AnimationFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -75,5 +75,13 @@ func (o *Animation) LoadFile(filename string, typ int) bool {
 
 func (o *Animation) Load(stream unsafe.Pointer, typ int) bool {
 	return cgo_wxAnimation_Load(o.Ptr(), stream, typ)
+}
+
+func Animation_CleanUpHandlers() {
+	cgo_wxAnimation_CleanUpHandlers()
+}
+
+func Animation_InitStandardHandlers() {
+	cgo_wxAnimation_InitStandardHandlers()
 }
 

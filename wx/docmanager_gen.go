@@ -18,6 +18,37 @@ func DocManagerFromPtr(ptr unsafe.Pointer) *DocManager {
 	return obj
 }
 
+func (o *DocManager) FindDocumentByPath(path string) unsafe.Pointer {
+	wxPath := NewWxString(path)
+	defer wxPath.Free()
+	return cgo_wxDocManager_FindDocumentByPath(o.Ptr(), wxPath.Ptr())
+}
+
+func (o *DocManager) GetAnyUsableView() unsafe.Pointer {
+	return cgo_wxDocManager_GetAnyUsableView(o.Ptr())
+}
+
+func (o *DocManager) GetLastDirectory() string {
+	retPtr := cgo_wxDocManager_GetLastDirectory(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *DocManager) SetLastDirectory(dir string) {
+	wxDir := NewWxString(dir)
+	defer wxDir.Free()
+	cgo_wxDocManager_SetLastDirectory(o.Ptr(), wxDir.Ptr())
+}
+
+func (o *DocManager) GetDocumentsVector() *KwxDocVector {
+	ptr := cgo_wxDocManager_GetDocumentsVector(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &KwxDocVector{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
 func NewDocManager(flags int, initialize bool) *DocManager {
 	ptr := cgo_wxDocManager_Create(flags, initialize)
 	if ptr == nil {

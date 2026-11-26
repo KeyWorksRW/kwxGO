@@ -18,6 +18,16 @@ func ArrayIntFromPtr(ptr unsafe.Pointer) *ArrayInt {
 	return obj
 }
 
+func NewArrayIntCount(count int) *ArrayInt {
+	ptr := cgo_wxArrayInt_CreateCount(count)
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayInt{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
 func NewArrayInt() *ArrayInt {
 	ptr := cgo_wxArrayInt_Create()
 	if ptr == nil {
@@ -53,5 +63,45 @@ func (o *ArrayInt) Clear() {
 
 func (o *ArrayInt) IsEmpty() bool {
 	return cgo_wxArrayInt_IsEmpty(o.Ptr())
+}
+
+func (o *ArrayInt) Alloc(count int) {
+	cgo_wxArrayInt_Alloc(o.Ptr(), count)
+}
+
+func (o *ArrayInt) Count() int {
+	return cgo_wxArrayInt_Count(o.Ptr())
+}
+
+func (o *ArrayInt) Empty() {
+	cgo_wxArrayInt_Empty(o.Ptr())
+}
+
+func (o *ArrayInt) Shrink() {
+	cgo_wxArrayInt_Shrink(o.Ptr())
+}
+
+func (o *ArrayInt) Insert(item int, index int) {
+	cgo_wxArrayInt_Insert(o.Ptr(), item, index)
+}
+
+func (o *ArrayInt) RemoveAt(index int, count int) {
+	cgo_wxArrayInt_RemoveAt(o.Ptr(), index, count)
+}
+
+func (o *ArrayInt) Remove(item int) {
+	cgo_wxArrayInt_Remove(o.Ptr(), item)
+}
+
+func (o *ArrayInt) SetCount(count int, value int) {
+	cgo_wxArrayInt_SetCount(o.Ptr(), count, value)
+}
+
+func (o *ArrayInt) Last() int {
+	return cgo_wxArrayInt_Last(o.Ptr())
+}
+
+func (o *ArrayInt) Index(item int) int {
+	return cgo_wxArrayInt_Index(o.Ptr(), item)
 }
 

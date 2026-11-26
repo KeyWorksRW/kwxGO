@@ -82,3 +82,25 @@ func (o *RichTextEvent) SetOldContainer(container unsafe.Pointer) {
 	cgo_wxRichTextEvent_SetOldContainer(o.Ptr(), container)
 }
 
+func (o *RichTextEvent) Clone() *RichTextEvent {
+	ptr := cgo_wxRichTextEvent_Clone(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &RichTextEvent{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *RichTextEvent) GetEventUserData() unsafe.Pointer {
+	return cgo_wxRichTextEvent_GetEventUserData(o.Ptr())
+}
+
+func (o *RichTextEvent) GetPropagatedFrom() unsafe.Pointer {
+	return cgo_wxRichTextEvent_GetPropagatedFrom(o.Ptr())
+}
+
+func (o *RichTextEvent) GetEventCategory() int {
+	return cgo_wxRichTextEvent_GetEventCategory(o.Ptr())
+}
+

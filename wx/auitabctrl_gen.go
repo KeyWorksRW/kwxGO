@@ -150,3 +150,32 @@ func (o *AuiTabCtrl) MakeTabVisible(tabPage int, win unsafe.Pointer) {
 	cgo_wxAuiTabCtrl_MakeTabVisible(o.Ptr(), tabPage, win)
 }
 
+func (o *AuiTabCtrl) GetBook() unsafe.Pointer {
+	return cgo_wxAuiTabCtrl_GetBook(o.Ptr())
+}
+
+func (o *AuiTabCtrl) GetHintScreenRect() Rect {
+	retPtr := cgo_wxAuiTabCtrl_GetHintScreenRect(o.Ptr())
+	return rectFromPtr(retPtr)
+}
+
+func (o *AuiTabCtrl) IsDragging() bool {
+	return cgo_wxAuiTabCtrl_IsDragging(o.Ptr())
+}
+
+func (o *AuiTabCtrl) IsFlagSet(flag uint) bool {
+	return cgo_wxAuiTabCtrl_IsFlagSet(o.Ptr(), flag)
+}
+
+func (o *AuiTabCtrl) RemoveAll() {
+	cgo_wxAuiTabCtrl_RemoveAll(o.Ptr())
+}
+
+func (o *AuiTabCtrl) RemovePageAt(idx int) {
+	cgo_wxAuiTabCtrl_RemovePageAt(o.Ptr(), idx)
+}
+
+func (o *AuiTabCtrl) SetRowHeight(rowHeight int) {
+	cgo_wxAuiTabCtrl_SetRowHeight(o.Ptr(), rowHeight)
+}
+

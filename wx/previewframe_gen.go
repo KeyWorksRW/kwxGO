@@ -47,3 +47,7 @@ func (o *PreviewFrame) Initialize() {
 	cgo_wxPreviewFrame_Initialize(o.Ptr())
 }
 
+func (o *PreviewFrame) GetControlBar() unsafe.Pointer {
+	return cgo_wxPreviewFrame_GetControlBar(o.Ptr())
+}
+

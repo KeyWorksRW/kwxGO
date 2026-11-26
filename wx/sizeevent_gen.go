@@ -23,3 +23,18 @@ func (o *SizeEvent) GetSize() Size {
 	return sizeFromPtr(retPtr)
 }
 
+func NewSizeEventDefault() *SizeEvent {
+	ptr := cgo_wxSizeEvent_CreateDefault()
+	if ptr == nil {
+		return nil
+	}
+	obj := &SizeEvent{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *SizeEvent) GetRect() Rect {
+	retPtr := cgo_wxSizeEvent_GetRect(o.Ptr())
+	return rectFromPtr(retPtr)
+}
+

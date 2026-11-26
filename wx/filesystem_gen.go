@@ -82,3 +82,23 @@ func FileSystem_AddHandler(handler unsafe.Pointer) {
 	cgo_wxFileSystem_AddHandler(handler)
 }
 
+func (o *FileSystem) FindFileInPath(pStr string, path string, file string) bool {
+	wxPStr := NewWxString(pStr)
+	defer wxPStr.Free()
+	wxPath := NewWxString(path)
+	defer wxPath.Free()
+	wxFile := NewWxString(file)
+	defer wxFile.Free()
+	return cgo_wxFileSystem_FindFileInPath(o.Ptr(), wxPStr.Ptr(), wxPath.Ptr(), wxFile.Ptr())
+}
+
+func FileSystem_CleanUpHandlers() {
+	cgo_wxFileSystem_CleanUpHandlers()
+}
+
+func FileSystem_HasHandlerForPath(location string) bool {
+	wxLocation := NewWxString(location)
+	defer wxLocation.Free()
+	return cgo_wxFileSystem_HasHandlerForPath(wxLocation.Ptr())
+}
+

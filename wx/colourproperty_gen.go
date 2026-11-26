@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type ColourProperty struct{ PGProperty }
+type ColourProperty struct{ SystemColourProperty }
 
 // ColourPropertyFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -37,5 +37,27 @@ func (o *ColourProperty) Delete() {
 		return
 	}
 	cgo_wxColourProperty_Delete(o.Ptr())
+}
+
+func (o *ColourProperty) GetColour(index int) *Colour {
+	ptr := cgo_wxColourProperty_GetColour(o.Ptr(), index)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *ColourProperty) GetCustomColourIndex() int {
+	return cgo_wxColourProperty_GetCustomColourIndex(o.Ptr())
+}
+
+func (o *ColourProperty) GetIndexForValue(value int) int {
+	return cgo_wxColourProperty_GetIndexForValue(o.Ptr(), value)
+}
+
+func (o *ColourProperty) GetItemCount() int {
+	return cgo_wxColourProperty_GetItemCount(o.Ptr())
 }
 

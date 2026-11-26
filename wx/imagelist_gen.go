@@ -79,3 +79,33 @@ func (o *ImageList) ReplaceIcon(index int, icon unsafe.Pointer) bool {
 	return cgo_wxImageList_ReplaceIcon(o.Ptr(), index, icon)
 }
 
+func NewImageListDefault() *ImageList {
+	ptr := cgo_wxImageList_CreateDefault()
+	if ptr == nil {
+		return nil
+	}
+	obj := &ImageList{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *ImageList) GetBitmap(index int) *Bitmap {
+	ptr := cgo_wxImageList_GetBitmap(o.Ptr(), index)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *ImageList) GetIcon(index int) *Icon {
+	ptr := cgo_wxImageList_GetIcon(o.Ptr(), index)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Icon{}
+	obj.SetPtr(ptr)
+	return obj
+}
+

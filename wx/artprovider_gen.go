@@ -129,3 +129,18 @@ func PopProvider() bool {
 	return cgo_PopProvider()
 }
 
+func ArtProvider_GetMessageBoxIcon(flags int) *Icon {
+	ptr := cgo_wxArtProvider_GetMessageBoxIcon(flags)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Icon{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func ArtProvider_GetMessageBoxIconId(flags int) string {
+	retPtr := cgo_wxArtProvider_GetMessageBoxIconId(flags)
+	return CStringToGoAndFree(retPtr)
+}
+

@@ -30,3 +30,7 @@ func (o *MenuEvent) IsPopup() bool {
 	return cgo_wxMenuEvent_IsPopup(o.Ptr())
 }
 
+func (o *MenuEvent) GetMenuItem() unsafe.Pointer {
+	return cgo_wxMenuEvent_GetMenuItem(o.Ptr())
+}
+

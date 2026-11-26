@@ -83,3 +83,7 @@ func (o *JoystickEvent) SetZPosition(zPos int) {
 	cgo_wxJoystickEvent_SetZPosition(o.Ptr(), zPos)
 }
 
+func (o *JoystickEvent) GetButtonOrdinal() int {
+	return cgo_wxJoystickEvent_GetButtonOrdinal(o.Ptr())
+}
+

@@ -26,3 +26,87 @@ func (o *FFile) ReadAll(str unsafe.Pointer, conv unsafe.Pointer) bool {
 	return cgo_wxFFile_ReadAll(o.Ptr(), str, conv)
 }
 
+func NewFFileDefault() *FFile {
+	ptr := cgo_wxFFile_CreateDefault()
+	if ptr == nil {
+		return nil
+	}
+	obj := &FFile{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func NewFFile(fileName string, mode string) *FFile {
+	wxFileName := NewWxString(fileName)
+	defer wxFileName.Free()
+	wxMode := NewWxString(mode)
+	defer wxMode.Free()
+	ptr := cgo_wxFFile_Create(wxFileName.Ptr(), wxMode.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &FFile{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *FFile) Delete() {
+	if o.Borrowed() {
+		return
+	}
+	cgo_wxFFile_Delete(o.Ptr())
+}
+
+func (o *FFile) Open(fileName string, mode string) bool {
+	wxFileName := NewWxString(fileName)
+	defer wxFileName.Free()
+	wxMode := NewWxString(mode)
+	defer wxMode.Free()
+	return cgo_wxFFile_Open(o.Ptr(), wxFileName.Ptr(), wxMode.Ptr())
+}
+
+func (o *FFile) Close() bool {
+	return cgo_wxFFile_Close(o.Ptr())
+}
+
+func (o *FFile) Detach() unsafe.Pointer {
+	return cgo_wxFFile_Detach(o.Ptr())
+}
+
+func (o *FFile) fp() unsafe.Pointer {
+	return cgo_wxFFile_fp(o.Ptr())
+}
+
+func (o *FFile) Eof() bool {
+	return cgo_wxFFile_Eof(o.Ptr())
+}
+
+func (o *FFile) Error() bool {
+	return cgo_wxFFile_Error(o.Ptr())
+}
+
+func (o *FFile) Flush() bool {
+	return cgo_wxFFile_Flush(o.Ptr())
+}
+
+func (o *FFile) FlushAndSync() bool {
+	return cgo_wxFFile_FlushAndSync(o.Ptr())
+}
+
+func (o *FFile) GetKind() int {
+	return cgo_wxFFile_GetKind(o.Ptr())
+}
+
+func (o *FFile) GetName() string {
+	retPtr := cgo_wxFFile_GetName(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *FFile) Length() int64 {
+	return cgo_wxFFile_Length(o.Ptr())
+}
+
+func (o *FFile) Tell() int64 {
+	return cgo_wxFFile_Tell(o.Ptr())
+}
+

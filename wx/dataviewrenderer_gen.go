@@ -68,3 +68,38 @@ func (o *DataViewRenderer) GetAccessibleDescription() string {
 	return WxStringToGoAndFree(retPtr)
 }
 
+func (o *DataViewRenderer) GetAttr() unsafe.Pointer {
+	return cgo_wxDataViewRenderer_GetAttr(o.Ptr())
+}
+
+func (o *DataViewRenderer) GetEnabled() bool {
+	return cgo_wxDataViewRenderer_GetEnabled(o.Ptr())
+}
+
+func (o *DataViewRenderer) SetState(state int) {
+	cgo_wxDataViewRenderer_SetState(o.Ptr(), state)
+}
+
+func (o *DataViewRenderer) IsCustomRenderer() bool {
+	return cgo_wxDataViewRenderer_IsCustomRenderer(o.Ptr())
+}
+
+func (o *DataViewRenderer) IsCompatibleVariantType(variantType string) bool {
+	wxVariantType := NewWxString(variantType)
+	defer wxVariantType.Free()
+	return cgo_wxDataViewRenderer_IsCompatibleVariantType(o.Ptr(), wxVariantType.Ptr())
+}
+
+func (o *DataViewRenderer) HasEditorCtrl() bool {
+	return cgo_wxDataViewRenderer_HasEditorCtrl(o.Ptr())
+}
+
+func (o *DataViewRenderer) GetSize() Size {
+	retPtr := cgo_wxDataViewRenderer_GetSize(o.Ptr())
+	return sizeFromPtr(retPtr)
+}
+
+func (o *DataViewRenderer) GetDC() unsafe.Pointer {
+	return cgo_wxDataViewRenderer_GetDC(o.Ptr())
+}
+

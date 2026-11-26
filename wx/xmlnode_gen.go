@@ -167,3 +167,7 @@ func (o *XmlNode) SetNoConversion(no_conversion bool) {
 	cgo_wxXmlNode_SetNoConversion(o.Ptr(), no_conversion)
 }
 
+func (o *XmlNode) IsWhitespaceOnly() bool {
+	return cgo_wxXmlNode_IsWhitespaceOnly(o.Ptr())
+}
+

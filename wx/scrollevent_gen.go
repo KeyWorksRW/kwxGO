@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type ScrollEvent struct{ Event }
+type ScrollEvent struct{ CommandEvent }
 
 // ScrollEventFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -24,5 +24,13 @@ func (o *ScrollEvent) GetOrientation() int {
 
 func (o *ScrollEvent) GetPosition() int {
 	return cgo_wxScrollEvent_GetPosition(o.Ptr())
+}
+
+func (o *ScrollEvent) SetOrientation(orient int) {
+	cgo_wxScrollEvent_SetOrientation(o.Ptr(), orient)
+}
+
+func (o *ScrollEvent) SetPosition(pos int) {
+	cgo_wxScrollEvent_SetPosition(o.Ptr(), pos)
 }
 

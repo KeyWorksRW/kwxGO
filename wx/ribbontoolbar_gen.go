@@ -18,6 +18,38 @@ func RibbonToolBarFromPtr(ptr unsafe.Pointer) *RibbonToolBar {
 	return obj
 }
 
+func (o *RibbonToolBar) ToggleTool(tool_id int, checked bool) {
+	cgo_wxRibbonToolBar_ToggleTool(o.Ptr(), tool_id, checked)
+}
+
+func (o *RibbonToolBar) GetToolDropdownRect(tool_id int, x unsafe.Pointer, y unsafe.Pointer, width unsafe.Pointer, height unsafe.Pointer) {
+	cgo_wxRibbonToolBar_GetToolDropdownRect(o.Ptr(), tool_id, x, y, width, height)
+}
+
+func (o *RibbonToolBar) HasFocusableItems() bool {
+	return cgo_wxRibbonToolBar_HasFocusableItems(o.Ptr())
+}
+
+func (o *RibbonToolBar) FocusFirstItem() bool {
+	return cgo_wxRibbonToolBar_FocusFirstItem(o.Ptr())
+}
+
+func (o *RibbonToolBar) FocusLastItem() bool {
+	return cgo_wxRibbonToolBar_FocusLastItem(o.Ptr())
+}
+
+func (o *RibbonToolBar) FocusNextItem(forward bool) bool {
+	return cgo_wxRibbonToolBar_FocusNextItem(o.Ptr(), forward)
+}
+
+func (o *RibbonToolBar) ClearFocusedItem() {
+	cgo_wxRibbonToolBar_ClearFocusedItem(o.Ptr())
+}
+
+func (o *RibbonToolBar) ActivateFocusedItem(dropdown bool) {
+	cgo_wxRibbonToolBar_ActivateFocusedItem(o.Ptr(), dropdown)
+}
+
 func NewRibbonToolBar(parent unsafe.Pointer, id int, x int, y int, width int, height int, style int) *RibbonToolBar {
 	ptr := cgo_wxRibbonToolBar_Create(parent, id, x, y, width, height, style)
 	if ptr == nil {

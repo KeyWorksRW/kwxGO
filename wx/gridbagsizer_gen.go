@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type GridBagSizer struct{ GridSizer }
+type GridBagSizer struct{ FlexGridSizer }
 
 // GridBagSizerFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.

@@ -32,3 +32,31 @@ func (o *DataOutputStream) WriteString(string string) {
 	cgo_wxDataOutputStream_WriteString(o.Ptr(), wxString.Ptr())
 }
 
+func (o *DataOutputStream) BigEndianOrdered(beOrder bool) {
+	cgo_wxDataOutputStream_BigEndianOrdered(o.Ptr(), beOrder)
+}
+
+func (o *DataOutputStream) IsOk() bool {
+	return cgo_wxDataOutputStream_IsOk(o.Ptr())
+}
+
+func (o *DataOutputStream) UseBasicPrecisions() {
+	cgo_wxDataOutputStream_UseBasicPrecisions(o.Ptr())
+}
+
+func (o *DataOutputStream) Write32Buffer(buffer unsafe.Pointer, size int) {
+	cgo_wxDataOutputStream_Write32Buffer(o.Ptr(), buffer, size)
+}
+
+func (o *DataOutputStream) Write64Buffer(buffer unsafe.Pointer, size int) {
+	cgo_wxDataOutputStream_Write64Buffer(o.Ptr(), buffer, size)
+}
+
+func (o *DataOutputStream) Write8Buffer(buffer unsafe.Pointer, size int) {
+	cgo_wxDataOutputStream_Write8Buffer(o.Ptr(), buffer, size)
+}
+
+func (o *DataOutputStream) WriteDoubleBuffer(buffer unsafe.Pointer, size int) {
+	cgo_wxDataOutputStream_WriteDoubleBuffer(o.Ptr(), buffer, size)
+}
+

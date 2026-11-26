@@ -138,3 +138,115 @@ func (o *ToolBarBase) ToggleTool(toolid int, toggle bool) {
 	cgo_wxToolBarBase_ToggleTool(o.Ptr(), toolid, toggle)
 }
 
+func (o *ToolBarBase) FindById(toolid int) unsafe.Pointer {
+	return cgo_wxToolBarBase_FindById(o.Ptr(), toolid)
+}
+
+func (o *ToolBarBase) GetToolByPos(pos int) unsafe.Pointer {
+	return cgo_wxToolBarBase_GetToolByPos(o.Ptr(), pos)
+}
+
+func (o *ToolBarBase) GetDirection() int {
+	return cgo_wxToolBarBase_GetDirection(o.Ptr())
+}
+
+func (o *ToolBarBase) GetMargins() Size {
+	retPtr := cgo_wxToolBarBase_GetMargins(o.Ptr())
+	return sizeFromPtr(retPtr)
+}
+
+func (o *ToolBarBase) GetMaxCols() int {
+	return cgo_wxToolBarBase_GetMaxCols(o.Ptr())
+}
+
+func (o *ToolBarBase) GetMaxRows() int {
+	return cgo_wxToolBarBase_GetMaxRows(o.Ptr())
+}
+
+func (o *ToolBarBase) SetMaxRowsCols(rows int, cols int) {
+	cgo_wxToolBarBase_SetMaxRowsCols(o.Ptr(), rows, cols)
+}
+
+func (o *ToolBarBase) ClearTools() {
+	cgo_wxToolBarBase_ClearTools(o.Ptr())
+}
+
+func (o *ToolBarBase) DeleteToolByPos(pos int) bool {
+	return cgo_wxToolBarBase_DeleteToolByPos(o.Ptr(), pos)
+}
+
+func (o *ToolBarBase) FindControl(toolid int) unsafe.Pointer {
+	return cgo_wxToolBarBase_FindControl(o.Ptr(), toolid)
+}
+
+func (o *ToolBarBase) GetToolBitmapSize() Size {
+	retPtr := cgo_wxToolBarBase_GetToolBitmapSize(o.Ptr())
+	return sizeFromPtr(retPtr)
+}
+
+func (o *ToolBarBase) GetToolClientData(toolid int) unsafe.Pointer {
+	return cgo_wxToolBarBase_GetToolClientData(o.Ptr(), toolid)
+}
+
+func (o *ToolBarBase) GetToolLongHelp(toolid int) string {
+	retPtr := cgo_wxToolBarBase_GetToolLongHelp(o.Ptr(), toolid)
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *ToolBarBase) GetToolMargins() Size {
+	retPtr := cgo_wxToolBarBase_GetToolMargins(o.Ptr())
+	return sizeFromPtr(retPtr)
+}
+
+func (o *ToolBarBase) GetToolPos(id int) int {
+	return cgo_wxToolBarBase_GetToolPos(o.Ptr(), id)
+}
+
+func (o *ToolBarBase) GetToolSeparation() int {
+	return cgo_wxToolBarBase_GetToolSeparation(o.Ptr())
+}
+
+func (o *ToolBarBase) GetToolShortHelp(toolid int) string {
+	retPtr := cgo_wxToolBarBase_GetToolShortHelp(o.Ptr(), toolid)
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *ToolBarBase) GetToolSize() Size {
+	retPtr := cgo_wxToolBarBase_GetToolSize(o.Ptr())
+	return sizeFromPtr(retPtr)
+}
+
+func (o *ToolBarBase) InsertSeparator(pos int) unsafe.Pointer {
+	return cgo_wxToolBarBase_InsertSeparator(o.Ptr(), pos)
+}
+
+func (o *ToolBarBase) InsertStretchableSpace(pos int) unsafe.Pointer {
+	return cgo_wxToolBarBase_InsertStretchableSpace(o.Ptr(), pos)
+}
+
+func (o *ToolBarBase) OnLeftClick(toolid int, toggleDown bool) bool {
+	return cgo_wxToolBarBase_OnLeftClick(o.Ptr(), toolid, toggleDown)
+}
+
+func (o *ToolBarBase) OnMouseEnter(toolid int) {
+	cgo_wxToolBarBase_OnMouseEnter(o.Ptr(), toolid)
+}
+
+func (o *ToolBarBase) OnRightClick(toolid int, x int, y int) {
+	cgo_wxToolBarBase_OnRightClick(o.Ptr(), toolid, x, y)
+}
+
+func (o *ToolBarBase) SetToggle(toolid int, toggle bool) {
+	cgo_wxToolBarBase_SetToggle(o.Ptr(), toolid, toggle)
+}
+
+func (o *ToolBarBase) SetToolLongHelp(toolid int, helpString string) {
+	wxHelpString := NewWxString(helpString)
+	defer wxHelpString.Free()
+	cgo_wxToolBarBase_SetToolLongHelp(o.Ptr(), toolid, wxHelpString.Ptr())
+}
+
+func (o *ToolBarBase) SetToolPacking(packing int) {
+	cgo_wxToolBarBase_SetToolPacking(o.Ptr(), packing)
+}
+

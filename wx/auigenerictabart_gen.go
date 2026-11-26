@@ -40,3 +40,31 @@ func (o *AuiGenericTabArt) SetActiveColour(colour unsafe.Pointer) {
 	cgo_wxAuiGenericTabArt_SetActiveColour(o.Ptr(), colour)
 }
 
+func (o *AuiGenericTabArt) GetNormalFont() *Font {
+	ptr := cgo_wxAuiGenericTabArt_GetNormalFont(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Font{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *AuiGenericTabArt) GetSelectedFont() *Font {
+	ptr := cgo_wxAuiGenericTabArt_GetSelectedFont(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Font{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *AuiGenericTabArt) UpdateColoursFromSystem() {
+	cgo_wxAuiGenericTabArt_UpdateColoursFromSystem(o.Ptr())
+}
+
+func (o *AuiGenericTabArt) UpdateDpi() {
+	cgo_wxAuiGenericTabArt_UpdateDpi(o.Ptr())
+}
+

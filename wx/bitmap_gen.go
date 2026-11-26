@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type Bitmap struct{ BaseObject }
+type Bitmap struct{ GDIObject }
 
 // BitmapFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -67,16 +67,34 @@ func (o *Bitmap) CreateScaled(width int, height int, depth int, scale float64) b
 	return cgo_wxBitmap_CreateScaled(o.Ptr(), width, height, depth, scale)
 }
 
-func (o *Bitmap) ConvertToImage() unsafe.Pointer {
-	return cgo_wxBitmap_ConvertToImage(o.Ptr())
+func (o *Bitmap) ConvertToImage() *Image {
+	ptr := cgo_wxBitmap_ConvertToImage(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Image{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *Bitmap) ConvertToDisabled(brightness byte) unsafe.Pointer {
-	return cgo_wxBitmap_ConvertToDisabled(o.Ptr(), brightness)
+func (o *Bitmap) ConvertToDisabled(brightness byte) *Bitmap {
+	ptr := cgo_wxBitmap_ConvertToDisabled(o.Ptr(), brightness)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *Bitmap) GetPalette() unsafe.Pointer {
-	return cgo_wxBitmap_GetPalette(o.Ptr())
+func (o *Bitmap) GetPalette() *Palette {
+	ptr := cgo_wxBitmap_GetPalette(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Palette{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *Bitmap) SetPalette(palette unsafe.Pointer) {
@@ -99,8 +117,22 @@ func (o *Bitmap) CopyFromIcon(icon unsafe.Pointer) bool {
 	return cgo_wxBitmap_CopyFromIcon(o.Ptr(), icon)
 }
 
-func Bitmap_NewFromPNGData(data unsafe.Pointer, size int) unsafe.Pointer {
-	return cgo_wxBitmap_NewFromPNGData(data, size)
+func Bitmap_NewFromPNGData(data unsafe.Pointer, size int) *Bitmap {
+	ptr := cgo_wxBitmap_NewFromPNGData(data, size)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *Bitmap) Rescale(width int, height int) {
+	cgo_wxBitmap_Rescale(o.Ptr(), width, height)
+}
+
+func (o *Bitmap) CreateWithLogicalSize(width int, height int, scale float64) bool {
+	return cgo_wxBitmap_CreateWithLogicalSize(o.Ptr(), width, height, scale)
 }
 
 func Bitmap_AddHandler(handler unsafe.Pointer) {
@@ -197,6 +229,26 @@ func NewBitmapFromBase64(base64 unsafe.Pointer, len int, bitmap_type int) *Bitma
 	return obj
 }
 
+func NewBitmapFromIcon(icon unsafe.Pointer) *Bitmap {
+	ptr := cgo_wxBitmap_CreateFromIcon(icon)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func NewBitmapFromXBMData(bits unsafe.Pointer, width int, height int) *Bitmap {
+	ptr := cgo_wxBitmap_CreateFromXBMData(bits, width, height)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
 func (o *Bitmap) Delete() {
 	if o.Borrowed() {
 		return
@@ -270,5 +322,26 @@ func (o *Bitmap) SaveFile(name string, typ int, cmap unsafe.Pointer) int {
 
 func (o *Bitmap) SetMask(mask unsafe.Pointer) {
 	cgo_wxBitmap_SetMask(o.Ptr(), mask)
+}
+
+func (o *Bitmap) IsDIB() bool {
+	return cgo_wxBitmap_IsDIB(o.Ptr())
+}
+
+func (o *Bitmap) GetScaledWidth() float64 {
+	return cgo_wxBitmap_GetScaledWidth(o.Ptr())
+}
+
+func (o *Bitmap) GetScaledHeight() float64 {
+	return cgo_wxBitmap_GetScaledHeight(o.Ptr())
+}
+
+func (o *Bitmap) GetScaledSize() Size {
+	retPtr := cgo_wxBitmap_GetScaledSize(o.Ptr())
+	return sizeFromPtr(retPtr)
+}
+
+func (o *Bitmap) GetSelectedInto() unsafe.Pointer {
+	return cgo_wxBitmap_GetSelectedInto(o.Ptr())
 }
 

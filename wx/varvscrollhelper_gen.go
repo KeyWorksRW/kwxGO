@@ -22,3 +22,63 @@ func (o *VarVScrollHelper) SetOnOnGetRowHeight(pFunction unsafe.Pointer) {
 	cgo_wxVarVScrollHelper_SetOnOnGetRowHeight(o.Ptr(), pFunction)
 }
 
+func (o *VarVScrollHelper) SetOnOnGetRowHeightWithData(pFunction unsafe.Pointer, data unsafe.Pointer) {
+	cgo_wxVarVScrollHelper_SetOnOnGetRowHeightWithData(o.Ptr(), pFunction, data)
+}
+
+func (o *VarVScrollHelper) SetOnGetRowHeightResult(result int) {
+	cgo_wxVarVScrollHelper_SetOnGetRowHeightResult(o.Ptr(), result)
+}
+
+func (o *VarVScrollHelper) GetPendingRow() uint {
+	return cgo_wxVarVScrollHelper_GetPendingRow(o.Ptr())
+}
+
+func (o *VarVScrollHelper) SetRowCount(rowCount int) {
+	cgo_wxVarVScrollHelper_SetRowCount(o.Ptr(), rowCount)
+}
+
+func (o *VarVScrollHelper) GetRowCount() int {
+	return cgo_wxVarVScrollHelper_GetRowCount(o.Ptr())
+}
+
+func (o *VarVScrollHelper) GetVisibleBegin() int {
+	return cgo_wxVarVScrollHelper_GetVisibleBegin(o.Ptr())
+}
+
+func (o *VarVScrollHelper) GetVisibleEnd() int {
+	return cgo_wxVarVScrollHelper_GetVisibleEnd(o.Ptr())
+}
+
+func (o *VarVScrollHelper) IsRowVisible(row int) bool {
+	return cgo_wxVarVScrollHelper_IsRowVisible(o.Ptr(), row)
+}
+
+func (o *VarVScrollHelper) RefreshRow(row int) {
+	cgo_wxVarVScrollHelper_RefreshRow(o.Ptr(), row)
+}
+
+func (o *VarVScrollHelper) RefreshRows(from int, to int) {
+	cgo_wxVarVScrollHelper_RefreshRows(o.Ptr(), from, to)
+}
+
+func (o *VarVScrollHelper) ScrollRows(rows int) bool {
+	return cgo_wxVarVScrollHelper_ScrollRows(o.Ptr(), rows)
+}
+
+func (o *VarVScrollHelper) ScrollRowPages(pages int) bool {
+	return cgo_wxVarVScrollHelper_ScrollRowPages(o.Ptr(), pages)
+}
+
+func (o *VarVScrollHelper) ScrollToRow(row int) bool {
+	return cgo_wxVarVScrollHelper_ScrollToRow(o.Ptr(), row)
+}
+
+func (o *VarVScrollHelper) RefreshAll() {
+	cgo_wxVarVScrollHelper_RefreshAll(o.Ptr())
+}
+
+func (o *VarVScrollHelper) EnablePhysicalScrolling(scrolling bool) {
+	cgo_wxVarVScrollHelper_EnablePhysicalScrolling(o.Ptr(), scrolling)
+}
+

@@ -48,7 +48,13 @@ func (o *FSFile) GetAnchor() string {
 	return WxStringToGoAndFree(retPtr)
 }
 
-func (o *FSFile) GetModificationTime() unsafe.Pointer {
-	return cgo_wxFSFile_GetModificationTime(o.Ptr())
+func (o *FSFile) GetModificationTime() *DateTime {
+	ptr := cgo_wxFSFile_GetModificationTime(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &DateTime{}
+	obj.SetPtr(ptr)
+	return obj
 }
 

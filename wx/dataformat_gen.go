@@ -68,3 +68,11 @@ func (o *DataFormat) SetType(typ int) {
 	cgo_wxDataFormat_SetType(o.Ptr(), typ)
 }
 
+func (o *DataFormat) GetFormatId() uint32 {
+	return cgo_wxDataFormat_GetFormatId(o.Ptr())
+}
+
+func (o *DataFormat) IsStandard() bool {
+	return cgo_wxDataFormat_IsStandard(o.Ptr())
+}
+

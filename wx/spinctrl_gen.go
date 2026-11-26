@@ -18,6 +18,35 @@ func SpinCtrlFromPtr(ptr unsafe.Pointer) *SpinCtrl {
 	return obj
 }
 
+func (o *SpinCtrl) GetRange(minVal unsafe.Pointer, maxVal unsafe.Pointer) {
+	cgo_wxSpinCtrl_GetRange(o.Ptr(), minVal, maxVal)
+}
+
+func (o *SpinCtrl) IsVertical() bool {
+	return cgo_wxSpinCtrl_IsVertical(o.Ptr())
+}
+
+func (o *SpinCtrl) GetIncrement() int {
+	return cgo_wxSpinCtrl_GetIncrement(o.Ptr())
+}
+
+func (o *SpinCtrl) SetMin(minVal int) {
+	cgo_wxSpinCtrl_SetMin(o.Ptr(), minVal)
+}
+
+func (o *SpinCtrl) SetMax(maxVal int) {
+	cgo_wxSpinCtrl_SetMax(o.Ptr(), maxVal)
+}
+
+func (o *SpinCtrl) SetSelection(from int, to int) {
+	cgo_wxSpinCtrl_SetSelection(o.Ptr(), from, to)
+}
+
+func (o *SpinCtrl) GetTextValue() string {
+	retPtr := cgo_wxSpinCtrl_GetTextValue(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
 func NewSpinCtrl(parent unsafe.Pointer, id int, text string, left int, top int, width int, height int, style int, minVal int, maxVal int, init int) *SpinCtrl {
 	wxText := NewWxString(text)
 	defer wxText.Free()

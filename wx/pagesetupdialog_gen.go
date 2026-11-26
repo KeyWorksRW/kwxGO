@@ -28,8 +28,14 @@ func NewPageSetupDialog(parent unsafe.Pointer, data unsafe.Pointer) *PageSetupDi
 	return obj
 }
 
-func (o *PageSetupDialog) GetPageSetupDialogData() unsafe.Pointer {
-	return cgo_wxPageSetupDialog_GetPageSetupDialogData(o.Ptr())
+func (o *PageSetupDialog) GetPageSetupDialogData() *PageSetupDialogData {
+	ptr := cgo_wxPageSetupDialog_GetPageSetupDialogData(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &PageSetupDialogData{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *PageSetupDialog) GetPageSetupData(ref unsafe.Pointer) {

@@ -22,3 +22,95 @@ func ConnectionBase_IsTextFormat(format int) bool {
 	return cgo_wxConnectionBase_IsTextFormat(format)
 }
 
+func (o *ConnectionBase) Disconnect() bool {
+	return cgo_wxConnectionBase_Disconnect(o.Ptr())
+}
+
+func (o *ConnectionBase) Request(item string, size unsafe.Pointer, format int) unsafe.Pointer {
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	return cgo_wxConnectionBase_Request(o.Ptr(), wxItem.Ptr(), size, format)
+}
+
+func (o *ConnectionBase) OnPoke(topic string, item string, data unsafe.Pointer, size int, format int) bool {
+	wxTopic := NewWxString(topic)
+	defer wxTopic.Free()
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	return cgo_wxConnectionBase_OnPoke(o.Ptr(), wxTopic.Ptr(), wxItem.Ptr(), data, size, format)
+}
+
+func (o *ConnectionBase) ExecuteStr(s string, size int) bool {
+	return cgo_wxConnectionBase_ExecuteStr(o.Ptr(), s, size)
+}
+
+func (o *ConnectionBase) Execute(s string) bool {
+	wxS := NewWxString(s)
+	defer wxS.Free()
+	return cgo_wxConnectionBase_Execute(o.Ptr(), wxS.Ptr())
+}
+
+func (o *ConnectionBase) PokeStr(item string, s string, size int) bool {
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	return cgo_wxConnectionBase_PokeStr(o.Ptr(), wxItem.Ptr(), s, size)
+}
+
+func (o *ConnectionBase) Poke(item string, s string) bool {
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	wxS := NewWxString(s)
+	defer wxS.Free()
+	return cgo_wxConnectionBase_Poke(o.Ptr(), wxItem.Ptr(), wxS.Ptr())
+}
+
+func (o *ConnectionBase) AdviseStr(item string, s string, size int) bool {
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	return cgo_wxConnectionBase_AdviseStr(o.Ptr(), wxItem.Ptr(), s, size)
+}
+
+func (o *ConnectionBase) Advise(item string, s string) bool {
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	wxS := NewWxString(s)
+	defer wxS.Free()
+	return cgo_wxConnectionBase_Advise(o.Ptr(), wxItem.Ptr(), wxS.Ptr())
+}
+
+func (o *ConnectionBase) GetBufferAtLeast(bytes int) unsafe.Pointer {
+	return cgo_wxConnectionBase_GetBufferAtLeast(o.Ptr(), bytes)
+}
+
+func (o *ConnectionBase) GetConnected() bool {
+	return cgo_wxConnectionBase_GetConnected(o.Ptr())
+}
+
+func (o *ConnectionBase) SetConnected(c bool) {
+	cgo_wxConnectionBase_SetConnected(o.Ptr(), c)
+}
+
+func (o *ConnectionBase) OnExec(topic string, data string) bool {
+	wxTopic := NewWxString(topic)
+	defer wxTopic.Free()
+	wxData := NewWxString(data)
+	defer wxData.Free()
+	return cgo_wxConnectionBase_OnExec(o.Ptr(), wxTopic.Ptr(), wxData.Ptr())
+}
+
+func (o *ConnectionBase) OnStartAdvise(topic string, item string) bool {
+	wxTopic := NewWxString(topic)
+	defer wxTopic.Free()
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	return cgo_wxConnectionBase_OnStartAdvise(o.Ptr(), wxTopic.Ptr(), wxItem.Ptr())
+}
+
+func (o *ConnectionBase) OnStopAdvise(topic string, item string) bool {
+	wxTopic := NewWxString(topic)
+	defer wxTopic.Free()
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	return cgo_wxConnectionBase_OnStopAdvise(o.Ptr(), wxTopic.Ptr(), wxItem.Ptr())
+}
+

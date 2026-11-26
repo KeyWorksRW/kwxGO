@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type KwxAuiSerializer struct{ BaseObject }
+type KwxAuiSerializer struct{ AuiSerializer }
 
 // KwxAuiSerializerFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.

@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type DDEServer struct{ BaseObject }
+type DDEServer struct{ ServerBase }
 
 // DDEServerFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.

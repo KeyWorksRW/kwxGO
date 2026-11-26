@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type VListBox struct{ VScrolledWindow }
+type VListBox struct{ VScrolledCanvas }
 
 // VListBoxFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -114,5 +114,118 @@ func (o *VListBox) SetOnOnDrawSeparator(pFunction unsafe.Pointer) {
 
 func (o *VListBox) SetOnOnMeasureItem(pFunction unsafe.Pointer) {
 	cgo_wxVListBox_SetOnOnMeasureItem(o.Ptr(), pFunction)
+}
+
+func (o *VListBox) CalcScrolledPosition(coord int) int {
+	return cgo_wxVListBox_CalcScrolledPosition(o.Ptr(), coord)
+}
+
+func (o *VListBox) CalcUnscrolledPosition(coord int) int {
+	return cgo_wxVListBox_CalcUnscrolledPosition(o.Ptr(), coord)
+}
+
+func (o *VListBox) DisableKeyboardScrolling() {
+	cgo_wxVListBox_DisableKeyboardScrolling(o.Ptr())
+}
+
+func (o *VListBox) EnablePhysicalScrolling(scrolling bool) {
+	cgo_wxVListBox_EnablePhysicalScrolling(o.Ptr(), scrolling)
+}
+
+func (o *VListBox) GetCurrent() int {
+	return cgo_wxVListBox_GetCurrent(o.Ptr())
+}
+
+func (o *VListBox) SetCurrent(current int) {
+	cgo_wxVListBox_SetCurrent(o.Ptr(), current)
+}
+
+func (o *VListBox) GetMargins() Point {
+	retPtr := cgo_wxVListBox_GetMargins(o.Ptr())
+	return pointFromPtr(retPtr)
+}
+
+func (o *VListBox) GetRowCount() int {
+	return cgo_wxVListBox_GetRowCount(o.Ptr())
+}
+
+func (o *VListBox) SetRowCount(rowCount int) {
+	cgo_wxVListBox_SetRowCount(o.Ptr(), rowCount)
+}
+
+func (o *VListBox) GetVisibleBegin() int {
+	return cgo_wxVListBox_GetVisibleBegin(o.Ptr())
+}
+
+func (o *VListBox) GetVisibleEnd() int {
+	return cgo_wxVListBox_GetVisibleEnd(o.Ptr())
+}
+
+func (o *VListBox) GetVisibleRowsBegin() int {
+	return cgo_wxVListBox_GetVisibleRowsBegin(o.Ptr())
+}
+
+func (o *VListBox) GetVisibleRowsEnd() int {
+	return cgo_wxVListBox_GetVisibleRowsEnd(o.Ptr())
+}
+
+func (o *VListBox) IsRowVisible(row int) bool {
+	return cgo_wxVListBox_IsRowVisible(o.Ptr(), row)
+}
+
+func (o *VListBox) IsVisible(unit int) bool {
+	return cgo_wxVListBox_IsVisible(o.Ptr(), unit)
+}
+
+func (o *VListBox) ScrollToRow(row int) bool {
+	return cgo_wxVListBox_ScrollToRow(o.Ptr(), row)
+}
+
+func (o *VListBox) ScrollRows(rows int) bool {
+	return cgo_wxVListBox_ScrollRows(o.Ptr(), rows)
+}
+
+func (o *VListBox) ScrollRowPages(pages int) bool {
+	return cgo_wxVListBox_ScrollRowPages(o.Ptr(), pages)
+}
+
+func (o *VListBox) RefreshRow(row int) {
+	cgo_wxVListBox_RefreshRow(o.Ptr(), row)
+}
+
+func (o *VListBox) RefreshRows(from int, to int) {
+	cgo_wxVListBox_RefreshRows(o.Ptr(), from, to)
+}
+
+func (o *VListBox) RefreshSelected() {
+	cgo_wxVListBox_RefreshSelected(o.Ptr())
+}
+
+func (o *VListBox) RefreshAll() {
+	cgo_wxVListBox_RefreshAll(o.Ptr())
+}
+
+func (o *VListBox) GetTargetWindow() unsafe.Pointer {
+	return cgo_wxVListBox_GetTargetWindow(o.Ptr())
+}
+
+func (o *VListBox) RemoveScrollbar() {
+	cgo_wxVListBox_RemoveScrollbar(o.Ptr())
+}
+
+func (o *VListBox) GetOrientationTargetSize() int {
+	return cgo_wxVListBox_GetOrientationTargetSize(o.Ptr())
+}
+
+func (o *VListBox) GetNonOrientationTargetSize() int {
+	return cgo_wxVListBox_GetNonOrientationTargetSize(o.Ptr())
+}
+
+func (o *VListBox) GetOrientation() int {
+	return cgo_wxVListBox_GetOrientation(o.Ptr())
+}
+
+func (o *VListBox) UpdateScrollbar() {
+	cgo_wxVListBox_UpdateScrollbar(o.Ptr())
 }
 

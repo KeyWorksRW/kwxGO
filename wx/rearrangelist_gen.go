@@ -35,8 +35,14 @@ func (o *RearrangeList) Delete() {
 	cgo_wxRearrangeList_Delete(o.Ptr())
 }
 
-func (o *RearrangeList) GetCurrentOrder() unsafe.Pointer {
-	return cgo_wxRearrangeList_GetCurrentOrder(o.Ptr())
+func (o *RearrangeList) GetCurrentOrder() *ArrayInt {
+	ptr := cgo_wxRearrangeList_GetCurrentOrder(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayInt{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *RearrangeList) CanMoveCurrentUp() bool {

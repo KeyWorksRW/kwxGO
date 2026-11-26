@@ -18,6 +18,18 @@ func SVGAttributesFromPtr(ptr unsafe.Pointer) *SVGAttributes {
 	return obj
 }
 
+func (o *SVGAttributes) Role(role string) {
+	wxRole := NewWxString(role)
+	defer wxRole.Free()
+	cgo_wxSVGAttributes_Role(o.Ptr(), wxRole.Ptr())
+}
+
+func (o *SVGAttributes) AriaLabel(label string) {
+	wxLabel := NewWxString(label)
+	defer wxLabel.Free()
+	cgo_wxSVGAttributes_AriaLabel(o.Ptr(), wxLabel.Ptr())
+}
+
 func NewSVGAttributes() *SVGAttributes {
 	ptr := cgo_wxSVGAttributes_Create()
 	if ptr == nil {
@@ -153,5 +165,45 @@ func (o *SVGAttributes) GetClass() string {
 
 func (o *SVGAttributes) IsEmpty() bool {
 	return cgo_wxSVGAttributes_IsEmpty(o.Ptr())
+}
+
+func (o *SVGAttributes) AriaDescribedBy(id string) {
+	wxId := NewWxString(id)
+	defer wxId.Free()
+	cgo_wxSVGAttributes_AriaDescribedBy(o.Ptr(), wxId.Ptr())
+}
+
+func (o *SVGAttributes) AriaDetails(id string) {
+	wxId := NewWxString(id)
+	defer wxId.Free()
+	cgo_wxSVGAttributes_AriaDetails(o.Ptr(), wxId.Ptr())
+}
+
+func (o *SVGAttributes) AriaHidden(hidden bool) {
+	cgo_wxSVGAttributes_AriaHidden(o.Ptr(), hidden)
+}
+
+func (o *SVGAttributes) AriaLabelledBy(id string) {
+	wxId := NewWxString(id)
+	defer wxId.Free()
+	cgo_wxSVGAttributes_AriaLabelledBy(o.Ptr(), wxId.Ptr())
+}
+
+func (o *SVGAttributes) AriaRoleDescription(desc string) {
+	wxDesc := NewWxString(desc)
+	defer wxDesc.Free()
+	cgo_wxSVGAttributes_AriaRoleDescription(o.Ptr(), wxDesc.Ptr())
+}
+
+func (o *SVGAttributes) Class(className string) {
+	wxClassName := NewWxString(className)
+	defer wxClassName.Free()
+	cgo_wxSVGAttributes_Class(o.Ptr(), wxClassName.Ptr())
+}
+
+func (o *SVGAttributes) Id(id string) {
+	wxId := NewWxString(id)
+	defer wxId.Free()
+	cgo_wxSVGAttributes_Id(o.Ptr(), wxId.Ptr())
 }
 

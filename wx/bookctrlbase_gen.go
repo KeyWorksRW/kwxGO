@@ -18,6 +18,57 @@ func BookCtrlBaseFromPtr(ptr unsafe.Pointer) *BookCtrlBase {
 	return obj
 }
 
+func (o *BookCtrlBase) GetControllerSize() Size {
+	retPtr := cgo_wxBookCtrlBase_GetControllerSize(o.Ptr())
+	return sizeFromPtr(retPtr)
+}
+
+func (o *BookCtrlBase) GetControlMargin() int {
+	return cgo_wxBookCtrlBase_GetControlMargin(o.Ptr())
+}
+
+func (o *BookCtrlBase) GetControlSizer() unsafe.Pointer {
+	return cgo_wxBookCtrlBase_GetControlSizer(o.Ptr())
+}
+
+func (o *BookCtrlBase) GetFitToCurrentPage() bool {
+	return cgo_wxBookCtrlBase_GetFitToCurrentPage(o.Ptr())
+}
+
+func (o *BookCtrlBase) GetInternalBorder() uint {
+	return cgo_wxBookCtrlBase_GetInternalBorder(o.Ptr())
+}
+
+func (o *BookCtrlBase) GetPageBitmapBundle(index int) *BitmapBundle {
+	ptr := cgo_wxBookCtrlBase_GetPageBitmapBundle(o.Ptr(), index)
+	if ptr == nil {
+		return nil
+	}
+	obj := &BitmapBundle{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *BookCtrlBase) IsVertical() bool {
+	return cgo_wxBookCtrlBase_IsVertical(o.Ptr())
+}
+
+func (o *BookCtrlBase) SetControlMargin(margin int) {
+	cgo_wxBookCtrlBase_SetControlMargin(o.Ptr(), margin)
+}
+
+func (o *BookCtrlBase) SetFitToCurrentPage(fit bool) {
+	cgo_wxBookCtrlBase_SetFitToCurrentPage(o.Ptr(), fit)
+}
+
+func (o *BookCtrlBase) SetInternalBorder(border uint) {
+	cgo_wxBookCtrlBase_SetInternalBorder(o.Ptr(), border)
+}
+
+func (o *BookCtrlBase) TakeOwnership() {
+	cgo_wxBookCtrlBase_TakeOwnership(o.Ptr())
+}
+
 func (o *BookCtrlBase) CreateFromDefault(parent unsafe.Pointer, winid int, x int, y int, width int, height int, style int, name string) bool {
 	wxName := NewWxString(name)
 	defer wxName.Free()
@@ -135,7 +186,13 @@ func (o *BookCtrlBase) HasImages() bool {
 	return cgo_wxBookCtrlBase_HasImages(o.Ptr())
 }
 
-func (o *BookCtrlBase) GetImage(iconIndex int) unsafe.Pointer {
-	return cgo_wxBookCtrlBase_GetImage(o.Ptr(), iconIndex)
+func (o *BookCtrlBase) GetImage(iconIndex int) *Icon {
+	ptr := cgo_wxBookCtrlBase_GetImage(o.Ptr(), iconIndex)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Icon{}
+	obj.SetPtr(ptr)
+	return obj
 }
 

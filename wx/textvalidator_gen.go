@@ -96,3 +96,32 @@ func (o *TextValidator) SetStyle(style int) {
 	cgo_wxTextValidator_SetStyle(o.Ptr(), style)
 }
 
+func (o *TextValidator) AddCharExcludes(chars string) {
+	wxChars := NewWxString(chars)
+	defer wxChars.Free()
+	cgo_wxTextValidator_AddCharExcludes(o.Ptr(), wxChars.Ptr())
+}
+
+func (o *TextValidator) AddExclude(exclude string) {
+	wxExclude := NewWxString(exclude)
+	defer wxExclude.Free()
+	cgo_wxTextValidator_AddExclude(o.Ptr(), wxExclude.Ptr())
+}
+
+func (o *TextValidator) AddInclude(include string) {
+	wxInclude := NewWxString(include)
+	defer wxInclude.Free()
+	cgo_wxTextValidator_AddInclude(o.Ptr(), wxInclude.Ptr())
+}
+
+func (o *TextValidator) GetTextEntry() unsafe.Pointer {
+	return cgo_wxTextValidator_GetTextEntry(o.Ptr())
+}
+
+func (o *TextValidator) IsValid(str string) string {
+	wxStr := NewWxString(str)
+	defer wxStr.Free()
+	retPtr := cgo_wxTextValidator_IsValid(o.Ptr(), wxStr.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+

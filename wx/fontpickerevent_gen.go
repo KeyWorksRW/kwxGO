@@ -35,8 +35,14 @@ func (o *FontPickerEvent) Delete() {
 	cgo_wxFontPickerEvent_Delete(o.Ptr())
 }
 
-func (o *FontPickerEvent) GetFont() unsafe.Pointer {
-	return cgo_wxFontPickerEvent_GetFont(o.Ptr())
+func (o *FontPickerEvent) GetFont() *Font {
+	ptr := cgo_wxFontPickerEvent_GetFont(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Font{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *FontPickerEvent) SetFont(font unsafe.Pointer) {

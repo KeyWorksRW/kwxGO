@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type AppTraits struct{ BaseObject }
+type AppTraits struct{ AppTraitsBase }
 
 // AppTraitsFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.

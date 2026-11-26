@@ -26,3 +26,11 @@ func (o *SpinEvent) SetPosition(pos int) {
 	cgo_wxSpinEvent_SetPosition(o.Ptr(), pos)
 }
 
+func (o *SpinEvent) GetValue() int {
+	return cgo_wxSpinEvent_GetValue(o.Ptr())
+}
+
+func (o *SpinEvent) SetValue(value int) {
+	cgo_wxSpinEvent_SetValue(o.Ptr(), value)
+}
+

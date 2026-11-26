@@ -18,6 +18,10 @@ func HtmlWinParserFromPtr(ptr unsafe.Pointer) *HtmlWinParser {
 	return obj
 }
 
+func (o *HtmlWinParser) GetHTMLWindow() unsafe.Pointer {
+	return cgo_wxHtmlWinParser_GetHTMLWindow(o.Ptr())
+}
+
 func (o *HtmlWinParser) GetContainer() unsafe.Pointer {
 	return cgo_wxHtmlWinParser_GetContainer(o.Ptr())
 }

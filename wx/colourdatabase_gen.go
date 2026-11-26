@@ -18,6 +18,16 @@ func ColourDatabaseFromPtr(ptr unsafe.Pointer) *ColourDatabase {
 	return obj
 }
 
+func (o *ColourDatabase) GetAllNames() *ArrayString {
+	ptr := cgo_wxColourDatabase_GetAllNames(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayString{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
 func ColourDatabase_Get() unsafe.Pointer {
 	return cgo_wxColourDatabase_Get()
 }
@@ -56,5 +66,22 @@ func (o *ColourDatabase) GetNameAt(index int) string {
 
 func (o *ColourDatabase) UseScheme(scheme int) {
 	cgo_wxColourDatabase_UseScheme(o.Ptr(), scheme)
+}
+
+func NewColourDatabase() *ColourDatabase {
+	ptr := cgo_wxColourDatabase_Create()
+	if ptr == nil {
+		return nil
+	}
+	obj := &ColourDatabase{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *ColourDatabase) Delete() {
+	if o.Borrowed() {
+		return
+	}
+	cgo_wxColourDatabase_Delete(o.Ptr())
 }
 

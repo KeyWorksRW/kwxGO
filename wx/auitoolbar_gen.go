@@ -393,3 +393,15 @@ func (o *AuiToolBar) SetToolBitmapBundle(tool_id int, bitmap unsafe.Pointer) {
 	cgo_wxAuiToolBar_SetToolBitmapBundle(o.Ptr(), tool_id, bitmap)
 }
 
+func (o *AuiToolBar) CanStretch() bool {
+	return cgo_wxAuiToolBar_CanStretch(o.Ptr())
+}
+
+func (o *AuiToolBar) GetToolTextDirection() int {
+	return cgo_wxAuiToolBar_GetToolTextDirection(o.Ptr())
+}
+
+func (o *AuiToolBar) IsToolTextVertical() bool {
+	return cgo_wxAuiToolBar_IsToolTextVertical(o.Ptr())
+}
+

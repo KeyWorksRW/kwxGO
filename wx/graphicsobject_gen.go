@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type GraphicsObject struct{ BaseObject }
+type GraphicsObject struct{ Object }
 
 // GraphicsObjectFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.

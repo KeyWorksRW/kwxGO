@@ -18,6 +18,10 @@ func StopWatchFromPtr(ptr unsafe.Pointer) *StopWatch {
 	return obj
 }
 
+func (o *StopWatch) TimeInMicro() int64 {
+	return cgo_wxStopWatch_TimeInMicro(o.Ptr())
+}
+
 func NewStopWatch() *StopWatch {
 	ptr := cgo_wxStopWatch_Create()
 	if ptr == nil {

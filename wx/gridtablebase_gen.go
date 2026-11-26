@@ -18,6 +18,14 @@ func GridTableBaseFromPtr(ptr unsafe.Pointer) *GridTableBase {
 	return obj
 }
 
+func (o *GridTableBase) GetClientData() unsafe.Pointer {
+	return cgo_wxGridTableBase_GetClientData(o.Ptr())
+}
+
+func (o *GridTableBase) GetClientObject() unsafe.Pointer {
+	return cgo_wxGridTableBase_GetClientObject(o.Ptr())
+}
+
 func (o *GridTableBase) GetNumberRows() int {
 	return cgo_wxGridTableBase_GetNumberRows(o.Ptr())
 }

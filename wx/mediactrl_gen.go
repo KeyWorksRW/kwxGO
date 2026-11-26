@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type MediaCtrl struct{ BaseObject }
+type MediaCtrl struct{ Control }
 
 // MediaCtrlFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.

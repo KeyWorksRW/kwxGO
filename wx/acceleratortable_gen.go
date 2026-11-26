@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type AcceleratorTable struct{ BaseObject }
+type AcceleratorTable struct{ Object }
 
 // AcceleratorTableFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -53,5 +53,9 @@ func (o *AcceleratorTable) Delete() {
 		return
 	}
 	cgo_wxAcceleratorTable_Delete(o.Ptr())
+}
+
+func (o *AcceleratorTable) Ok() bool {
+	return cgo_wxAcceleratorTable_Ok(o.Ptr())
 }
 

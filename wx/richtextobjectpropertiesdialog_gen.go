@@ -37,3 +37,51 @@ func (o *RichTextObjectPropertiesDialog) Delete() {
 	cgo_wxRichTextObjectPropertiesDialog_Delete(o.Ptr())
 }
 
+func (o *RichTextObjectPropertiesDialog) AddPageId(id int) {
+	cgo_wxRichTextObjectPropertiesDialog_AddPageId(o.Ptr(), id)
+}
+
+func RichTextObjectPropertiesDialog_GetColourData(ref unsafe.Pointer) {
+	cgo_wxRichTextObjectPropertiesDialog_GetColourData(ref)
+}
+
+func (o *RichTextObjectPropertiesDialog) GetImageCount() int {
+	return cgo_wxRichTextObjectPropertiesDialog_GetImageCount(o.Ptr())
+}
+
+func (o *RichTextObjectPropertiesDialog) GetImageList() unsafe.Pointer {
+	return cgo_wxRichTextObjectPropertiesDialog_GetImageList(o.Ptr())
+}
+
+func RichTextObjectPropertiesDialog_GetLastPage() int {
+	return cgo_wxRichTextObjectPropertiesDialog_GetLastPage()
+}
+
+func RichTextObjectPropertiesDialog_GetRestoreLastPage() int {
+	return cgo_wxRichTextObjectPropertiesDialog_GetRestoreLastPage()
+}
+
+func (o *RichTextObjectPropertiesDialog) HasImages() bool {
+	return cgo_wxRichTextObjectPropertiesDialog_HasImages(o.Ptr())
+}
+
+func RichTextObjectPropertiesDialog_SetLastPage(lastPage int) {
+	cgo_wxRichTextObjectPropertiesDialog_SetLastPage(lastPage)
+}
+
+func RichTextObjectPropertiesDialog_SetRestoreLastPage(restore bool) {
+	cgo_wxRichTextObjectPropertiesDialog_SetRestoreLastPage(restore)
+}
+
+func RichTextObjectPropertiesDialog_SetShowToolTips(show bool) {
+	cgo_wxRichTextObjectPropertiesDialog_SetShowToolTips(show)
+}
+
+func RichTextObjectPropertiesDialog_ShowToolTips() bool {
+	return cgo_wxRichTextObjectPropertiesDialog_ShowToolTips()
+}
+
+func (o *RichTextObjectPropertiesDialog) TakeOwnership() {
+	cgo_wxRichTextObjectPropertiesDialog_TakeOwnership(o.Ptr())
+}
+

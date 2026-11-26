@@ -28,3 +28,11 @@ func (o *DPIChangedEvent) GetNewDPI() Size {
 	return sizeFromPtr(retPtr)
 }
 
+func (o *DPIChangedEvent) ScaleX(x int) int {
+	return cgo_wxDPIChangedEvent_ScaleX(o.Ptr(), x)
+}
+
+func (o *DPIChangedEvent) ScaleY(y int) int {
+	return cgo_wxDPIChangedEvent_ScaleY(o.Ptr(), y)
+}
+

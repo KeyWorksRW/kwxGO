@@ -36,16 +36,28 @@ func (o *GraphicsGradientStops) GetCount() int {
 	return cgo_wxGraphicsGradientStops_GetCount(o.Ptr())
 }
 
-func (o *GraphicsGradientStops) GetStartColour() unsafe.Pointer {
-	return cgo_wxGraphicsGradientStops_GetStartColour(o.Ptr())
+func (o *GraphicsGradientStops) GetStartColour() *Colour {
+	ptr := cgo_wxGraphicsGradientStops_GetStartColour(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *GraphicsGradientStops) SetStartColour(colour unsafe.Pointer) {
 	cgo_wxGraphicsGradientStops_SetStartColour(o.Ptr(), colour)
 }
 
-func (o *GraphicsGradientStops) GetEndColour() unsafe.Pointer {
-	return cgo_wxGraphicsGradientStops_GetEndColour(o.Ptr())
+func (o *GraphicsGradientStops) GetEndColour() *Colour {
+	ptr := cgo_wxGraphicsGradientStops_GetEndColour(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *GraphicsGradientStops) SetEndColour(colour unsafe.Pointer) {

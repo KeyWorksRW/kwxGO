@@ -36,3 +36,11 @@ func (o *BookCtrlEvent) GetOldSelection() int {
 	return cgo_wxBookCtrlEvent_GetOldSelection(o.Ptr())
 }
 
+func (o *BookCtrlEvent) SetOldSelection(nOldSel int) {
+	cgo_wxBookCtrlEvent_SetOldSelection(o.Ptr(), nOldSel)
+}
+
+func (o *BookCtrlEvent) SetSelection(nSel int) {
+	cgo_wxBookCtrlEvent_SetSelection(o.Ptr(), nSel)
+}
+

@@ -46,20 +46,44 @@ func (o *ComboCtrl) EnablePopupAnimation(enable bool) {
 	cgo_wxComboCtrl_EnablePopupAnimation(o.Ptr(), enable)
 }
 
-func (o *ComboCtrl) GetBitmapDisabled() unsafe.Pointer {
-	return cgo_wxComboCtrl_GetBitmapDisabled(o.Ptr())
+func (o *ComboCtrl) GetBitmapDisabled() *Bitmap {
+	ptr := cgo_wxComboCtrl_GetBitmapDisabled(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *ComboCtrl) GetBitmapHover() unsafe.Pointer {
-	return cgo_wxComboCtrl_GetBitmapHover(o.Ptr())
+func (o *ComboCtrl) GetBitmapHover() *Bitmap {
+	ptr := cgo_wxComboCtrl_GetBitmapHover(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *ComboCtrl) GetBitmapNormal() unsafe.Pointer {
-	return cgo_wxComboCtrl_GetBitmapNormal(o.Ptr())
+func (o *ComboCtrl) GetBitmapNormal() *Bitmap {
+	ptr := cgo_wxComboCtrl_GetBitmapNormal(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *ComboCtrl) GetBitmapPressed() unsafe.Pointer {
-	return cgo_wxComboCtrl_GetBitmapPressed(o.Ptr())
+func (o *ComboCtrl) GetBitmapPressed() *Bitmap {
+	ptr := cgo_wxComboCtrl_GetBitmapPressed(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *ComboCtrl) GetButtonSize() Size {
@@ -258,5 +282,25 @@ func (o *ComboCtrl) Undo() {
 
 func (o *ComboCtrl) UseAltPopupWindow(enable bool) {
 	cgo_wxComboCtrl_UseAltPopupWindow(o.Ptr(), enable)
+}
+
+func (o *ComboCtrl) GetButton() unsafe.Pointer {
+	return cgo_wxComboCtrl_GetButton(o.Ptr())
+}
+
+func (o *ComboCtrl) IsCreated() bool {
+	return cgo_wxComboCtrl_IsCreated(o.Ptr())
+}
+
+func (o *ComboCtrl) OnPopupDestroy() {
+	cgo_wxComboCtrl_OnPopupDestroy(o.Ptr())
+}
+
+func (o *ComboCtrl) OnPopupDismiss(generateEvent bool) {
+	cgo_wxComboCtrl_OnPopupDismiss(o.Ptr(), generateEvent)
+}
+
+func (o *ComboCtrl) OnButtonClick() {
+	cgo_wxComboCtrl_OnButtonClick(o.Ptr())
 }
 

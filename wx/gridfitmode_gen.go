@@ -18,6 +18,62 @@ func GridFitModeFromPtr(ptr unsafe.Pointer) *GridFitMode {
 	return obj
 }
 
+func GridFitMode_Clip() *GridFitMode {
+	ptr := cgo_wxGridFitMode_Clip()
+	if ptr == nil {
+		return nil
+	}
+	obj := &GridFitMode{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func GridFitMode_Ellipsize(ellipsizeMode int) *GridFitMode {
+	ptr := cgo_wxGridFitMode_Ellipsize(ellipsizeMode)
+	if ptr == nil {
+		return nil
+	}
+	obj := &GridFitMode{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func GridFitMode_Overflow() *GridFitMode {
+	ptr := cgo_wxGridFitMode_Overflow()
+	if ptr == nil {
+		return nil
+	}
+	obj := &GridFitMode{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func GridFitMode_FromOverflowFlag(allow bool) *GridFitMode {
+	ptr := cgo_wxGridFitMode_FromOverflowFlag(allow)
+	if ptr == nil {
+		return nil
+	}
+	obj := &GridFitMode{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *GridFitMode) GetEllipsizeMode() int {
+	return cgo_wxGridFitMode_GetEllipsizeMode(o.Ptr())
+}
+
+func (o *GridFitMode) IsClip() bool {
+	return cgo_wxGridFitMode_IsClip(o.Ptr())
+}
+
+func (o *GridFitMode) IsOverflow() bool {
+	return cgo_wxGridFitMode_IsOverflow(o.Ptr())
+}
+
+func (o *GridFitMode) IsSpecified() bool {
+	return cgo_wxGridFitMode_IsSpecified(o.Ptr())
+}
+
 func NewGridFitMode() *GridFitMode {
 	ptr := cgo_wxGridFitMode_Create()
 	if ptr == nil {

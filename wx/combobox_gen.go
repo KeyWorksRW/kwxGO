@@ -18,6 +18,10 @@ func ComboBoxFromPtr(ptr unsafe.Pointer) *ComboBox {
 	return obj
 }
 
+func (o *ComboBox) IsTextEmpty() bool {
+	return cgo_wxComboBox_IsTextEmpty(o.Ptr())
+}
+
 func (o *ComboBox) Append(item string) {
 	wxItem := NewWxString(item)
 	defer wxItem.Free()

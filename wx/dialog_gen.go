@@ -82,6 +82,18 @@ func (o *Dialog) GetContentWindow() unsafe.Pointer {
 	return cgo_wxDialog_GetContentWindow(o.Ptr())
 }
 
+func (o *Dialog) GetParentForModalDialog() unsafe.Pointer {
+	return cgo_wxDialog_GetParentForModalDialog(o.Ptr())
+}
+
+func (o *Dialog) SetFocusIgnoringChildren() {
+	cgo_wxDialog_SetFocusIgnoringChildren(o.Ptr())
+}
+
+func (o *Dialog) GetMainButtonIds(ids unsafe.Pointer, count int) int {
+	return cgo_wxDialog_GetMainButtonIds(o.Ptr(), ids, count)
+}
+
 func NewDialog(parent unsafe.Pointer, id int, text string, left int, top int, width int, height int, style int) *Dialog {
 	wxText := NewWxString(text)
 	defer wxText.Free()

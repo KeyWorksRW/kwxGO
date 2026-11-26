@@ -107,3 +107,41 @@ func (o *Thread) SetOnExit(pFunction unsafe.Pointer) {
 	cgo_wxThread_SetOnExit(o.Ptr(), pFunction)
 }
 
+func (o *Thread) GetKind() int {
+	return cgo_wxThread_GetKind(o.Ptr())
+}
+
+func (o *Thread) IsDetached() bool {
+	return cgo_wxThread_IsDetached(o.Ptr())
+}
+
+func (o *Thread) Kill() int {
+	return cgo_wxThread_Kill(o.Ptr())
+}
+
+func (o *Thread) MSWGetHandle() unsafe.Pointer {
+	return cgo_wxThread_MSWGetHandle(o.Ptr())
+}
+
+func Thread_IsMain() bool {
+	return cgo_wxThread_IsMain()
+}
+
+func Thread_SetConcurrency(level int) bool {
+	return cgo_wxThread_SetConcurrency(level)
+}
+
+func Thread_SetNameForCurrent(name string) bool {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	return cgo_wxThread_SetNameForCurrent(wxName.Ptr())
+}
+
+func Thread_This() unsafe.Pointer {
+	return cgo_wxThread_This()
+}
+
+func Thread_Yield() {
+	cgo_wxThread_Yield()
+}
+

@@ -123,3 +123,20 @@ func (o *Display) IsPrimary() bool {
 	return cgo_wxDisplay_IsPrimary(o.Ptr())
 }
 
+func (o *Display) IsConnected() bool {
+	return cgo_wxDisplay_IsConnected(o.Ptr())
+}
+
+func Display_GetStdPPI() Size {
+	retPtr := cgo_wxDisplay_GetStdPPI()
+	return sizeFromPtr(retPtr)
+}
+
+func Display_GetStdPPIValue() int {
+	return cgo_wxDisplay_GetStdPPIValue()
+}
+
+func Display_InvalidateCache() {
+	cgo_wxDisplay_InvalidateCache()
+}
+

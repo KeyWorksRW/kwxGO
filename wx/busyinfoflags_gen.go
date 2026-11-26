@@ -18,6 +18,10 @@ func BusyInfoFlagsFromPtr(ptr unsafe.Pointer) *BusyInfoFlags {
 	return obj
 }
 
+func (o *BusyInfoFlags) Parent(parent unsafe.Pointer) {
+	cgo_wxBusyInfoFlags_Parent(o.Ptr(), parent)
+}
+
 func NewBusyInfoFlags() *BusyInfoFlags {
 	ptr := cgo_wxBusyInfoFlags_Create()
 	if ptr == nil {
@@ -65,5 +69,23 @@ func (o *BusyInfoFlags) Delete() {
 		return
 	}
 	cgo_wxBusyInfoFlags_Delete(o.Ptr())
+}
+
+func (o *BusyInfoFlags) Label(label string) {
+	wxLabel := NewWxString(label)
+	defer wxLabel.Free()
+	cgo_wxBusyInfoFlags_Label(o.Ptr(), wxLabel.Ptr())
+}
+
+func (o *BusyInfoFlags) Text(text string) {
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	cgo_wxBusyInfoFlags_Text(o.Ptr(), wxText.Ptr())
+}
+
+func (o *BusyInfoFlags) Title(title string) {
+	wxTitle := NewWxString(title)
+	defer wxTitle.Free()
+	cgo_wxBusyInfoFlags_Title(o.Ptr(), wxTitle.Ptr())
 }
 

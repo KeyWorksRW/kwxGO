@@ -58,3 +58,10 @@ func (o *EncodingConverter) Init(input_enc int, output_enc int, method int) int 
 	return cgo_wxEncodingConverter_Init(o.Ptr(), input_enc, output_enc, method)
 }
 
+func (o *EncodingConverter) ConvertUtf8(input string) string {
+	wxInput := NewWxString(input)
+	defer wxInput.Free()
+	retPtr := cgo_wxEncodingConverter_ConvertUtf8(o.Ptr(), wxInput.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+

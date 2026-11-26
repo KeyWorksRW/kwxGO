@@ -76,3 +76,39 @@ func (o *FileConfig) DisableAutoSave() {
 	cgo_wxFileConfig_DisableAutoSave(o.Ptr())
 }
 
+func FileConfig_MigrateLocalFile(name string, new_style int, old_style int, old_path_out string, new_path_out string, error_out string) {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	wxOld_path_out := NewWxString(old_path_out)
+	defer wxOld_path_out.Free()
+	wxNew_path_out := NewWxString(new_path_out)
+	defer wxNew_path_out.Free()
+	wxError_out := NewWxString(error_out)
+	defer wxError_out.Free()
+	cgo_wxFileConfig_MigrateLocalFile(wxName.Ptr(), new_style, old_style, wxOld_path_out.Ptr(), wxNew_path_out.Ptr(), wxError_out.Ptr())
+}
+
+func FileConfig_GetGlobalFile(szFile string) *FileName {
+	wxSzFile := NewWxString(szFile)
+	defer wxSzFile.Free()
+	ptr := cgo_wxFileConfig_GetGlobalFile(wxSzFile.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &FileName{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func FileConfig_GetLocalFile(szFile string, style int) *FileName {
+	wxSzFile := NewWxString(szFile)
+	defer wxSzFile.Free()
+	ptr := cgo_wxFileConfig_GetLocalFile(wxSzFile.Ptr(), style)
+	if ptr == nil {
+		return nil
+	}
+	obj := &FileName{}
+	obj.SetPtr(ptr)
+	return obj
+}
+

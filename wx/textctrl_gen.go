@@ -64,6 +64,39 @@ func (o *TextCtrl) ShouldInheritColours() bool {
 	return cgo_wxTextCtrl_ShouldInheritColours(o.Ptr())
 }
 
+func (o *TextCtrl) IsRich() bool {
+	return cgo_wxTextCtrl_IsRich(o.Ptr())
+}
+
+func (o *TextCtrl) GetRichVersion() int {
+	return cgo_wxTextCtrl_GetRichVersion(o.Ptr())
+}
+
+func (o *TextCtrl) IsInkEdit() bool {
+	return cgo_wxTextCtrl_IsInkEdit(o.Ptr())
+}
+
+func (o *TextCtrl) ShowNativeCaret() bool {
+	return cgo_wxTextCtrl_ShowNativeCaret(o.Ptr())
+}
+
+func (o *TextCtrl) HideNativeCaret() bool {
+	return cgo_wxTextCtrl_HideNativeCaret(o.Ptr())
+}
+
+func (o *TextCtrl) GetProofCheckOptions() int {
+	return cgo_wxTextCtrl_GetProofCheckOptions(o.Ptr())
+}
+
+func (o *TextCtrl) GetProofCheckLanguage() string {
+	retPtr := cgo_wxTextCtrl_GetProofCheckLanguage(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *TextCtrl) EnableProofCheck() bool {
+	return cgo_wxTextCtrl_EnableProofCheck(o.Ptr())
+}
+
 func (o *TextCtrl) AppendText(text string) {
 	wxText := NewWxString(text)
 	defer wxText.Free()

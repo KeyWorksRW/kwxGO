@@ -39,3 +39,7 @@ func (o *WindowModalDialogEvent) Delete() {
 	cgo_wxWindowModalDialogEvent_Delete(o.Ptr())
 }
 
+func (o *WindowModalDialogEvent) GetReturnCode() int {
+	return cgo_wxWindowModalDialogEvent_GetReturnCode(o.Ptr())
+}
+

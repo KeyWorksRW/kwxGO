@@ -95,16 +95,28 @@ func (o *DataViewTreeCtrl) SetItemText(item unsafe.Pointer, text string) {
 	cgo_wxDataViewTreeCtrl_SetItemText(o.Ptr(), item, wxText.Ptr())
 }
 
-func (o *DataViewTreeCtrl) GetItemIcon(item unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxDataViewTreeCtrl_GetItemIcon(o.Ptr(), item)
+func (o *DataViewTreeCtrl) GetItemIcon(item unsafe.Pointer) *Icon {
+	ptr := cgo_wxDataViewTreeCtrl_GetItemIcon(o.Ptr(), item)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Icon{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *DataViewTreeCtrl) SetItemIcon(item unsafe.Pointer, icon unsafe.Pointer) {
 	cgo_wxDataViewTreeCtrl_SetItemIcon(o.Ptr(), item, icon)
 }
 
-func (o *DataViewTreeCtrl) GetItemExpandedIcon(item unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxDataViewTreeCtrl_GetItemExpandedIcon(o.Ptr(), item)
+func (o *DataViewTreeCtrl) GetItemExpandedIcon(item unsafe.Pointer) *Icon {
+	ptr := cgo_wxDataViewTreeCtrl_GetItemExpandedIcon(o.Ptr(), item)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Icon{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *DataViewTreeCtrl) SetItemExpandedIcon(item unsafe.Pointer, icon unsafe.Pointer) {
@@ -157,5 +169,17 @@ func (o *DataViewTreeCtrl) AssignImageList(list unsafe.Pointer) {
 
 func (o *DataViewTreeCtrl) SetImages(images unsafe.Pointer) {
 	cgo_wxDataViewTreeCtrl_SetImages(o.Ptr(), images)
+}
+
+func (o *DataViewTreeCtrl) GetImageCount() int {
+	return cgo_wxDataViewTreeCtrl_GetImageCount(o.Ptr())
+}
+
+func (o *DataViewTreeCtrl) HasImages() bool {
+	return cgo_wxDataViewTreeCtrl_HasImages(o.Ptr())
+}
+
+func (o *DataViewTreeCtrl) TakeOwnership() {
+	cgo_wxDataViewTreeCtrl_TakeOwnership(o.Ptr())
 }
 

@@ -243,8 +243,14 @@ func (o *Variant) GetWxObjectPtr() unsafe.Pointer {
 	return cgo_wxVariant_GetWxObjectPtr(o.Ptr())
 }
 
-func (o *Variant) GetArrayString() unsafe.Pointer {
-	return cgo_wxVariant_GetArrayString(o.Ptr())
+func (o *Variant) GetArrayString() *ArrayString {
+	ptr := cgo_wxVariant_GetArrayString(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayString{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *Variant) GetCount() int {
@@ -283,16 +289,92 @@ func (o *Variant) ConvertToBool(value unsafe.Pointer) bool {
 	return cgo_wxVariant_ConvertToBool(o.Ptr(), value)
 }
 
-func (o *Variant) Item(index int) unsafe.Pointer {
-	return cgo_wxVariant_Item(o.Ptr(), index)
+func (o *Variant) Item(index int) *Variant {
+	ptr := cgo_wxVariant_Item(o.Ptr(), index)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Variant{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *Variant) GetFont() unsafe.Pointer {
-	return cgo_wxVariant_GetFont(o.Ptr())
+func (o *Variant) GetFont() *Font {
+	ptr := cgo_wxVariant_GetFont(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Font{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *Variant) GetColourPropertyValue() unsafe.Pointer {
-	return cgo_wxVariant_GetColourPropertyValue(o.Ptr())
+func (o *Variant) ConvertToChar(value unsafe.Pointer) bool {
+	return cgo_wxVariant_ConvertToChar(o.Ptr(), value)
+}
+
+func (o *Variant) ConvertToInt64(value unsafe.Pointer) bool {
+	return cgo_wxVariant_ConvertToInt64(o.Ptr(), value)
+}
+
+func (o *Variant) ConvertToUInt64(value unsafe.Pointer) bool {
+	return cgo_wxVariant_ConvertToUInt64(o.Ptr(), value)
+}
+
+func (o *Variant) ConvertToString(value string) bool {
+	wxValue := NewWxString(value)
+	defer wxValue.Free()
+	return cgo_wxVariant_ConvertToString(o.Ptr(), wxValue.Ptr())
+}
+
+func (o *Variant) GetAny() *Any {
+	ptr := cgo_wxVariant_GetAny(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Any{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *Variant) GetDateTime() *DateTime {
+	ptr := cgo_wxVariant_GetDateTime(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &DateTime{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *Variant) GetLongLong() int64 {
+	return cgo_wxVariant_GetLongLong(o.Ptr())
+}
+
+func (o *Variant) GetULongLong() int64 {
+	return cgo_wxVariant_GetULongLong(o.Ptr())
+}
+
+func (o *Variant) GetInteger() int {
+	return cgo_wxVariant_GetInteger(o.Ptr())
+}
+
+func (o *Variant) Unshare() bool {
+	return cgo_wxVariant_Unshare(o.Ptr())
+}
+
+func (o *Variant) UnShare() {
+	cgo_wxVariant_UnShare(o.Ptr())
+}
+
+func (o *Variant) GetColourPropertyValue() *ColourPropertyValue {
+	ptr := cgo_wxVariant_GetColourPropertyValue(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &ColourPropertyValue{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func NewVariant() *Variant {

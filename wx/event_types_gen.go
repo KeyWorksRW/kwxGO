@@ -2,6 +2,18 @@
 
 package wx
 
+// AsAcceleratorKeyEvent reinterprets evt as a *AcceleratorKeyEvent without taking ownership.
+// Returns nil when evt is not a wxAcceleratorKeyEvent (runtime class check).
+func AsAcceleratorKeyEvent(evt *Event) *AcceleratorKeyEvent {
+	if evt == nil || !cgo_wxEvent_IsOfClass(evt.Ptr(), "wxAcceleratorKeyEvent") {
+		return nil
+	}
+	obj := &AcceleratorKeyEvent{}
+	obj.SetPtr(evt.Ptr())
+	obj.SetBorrowed(true)
+	return obj
+}
+
 // AsActivateEvent reinterprets evt as a *ActivateEvent without taking ownership.
 // Returns nil when evt is not a wxActivateEvent (runtime class check).
 func AsActivateEvent(evt *Event) *ActivateEvent {
@@ -9,6 +21,18 @@ func AsActivateEvent(evt *Event) *ActivateEvent {
 		return nil
 	}
 	obj := &ActivateEvent{}
+	obj.SetPtr(evt.Ptr())
+	obj.SetBorrowed(true)
+	return obj
+}
+
+// AsAuiManagerEvent reinterprets evt as a *AuiManagerEvent without taking ownership.
+// Returns nil when evt is not a wxAuiManagerEvent (runtime class check).
+func AsAuiManagerEvent(evt *Event) *AuiManagerEvent {
+	if evt == nil || !cgo_wxEvent_IsOfClass(evt.Ptr(), "wxAuiManagerEvent") {
+		return nil
+	}
+	obj := &AuiManagerEvent{}
 	obj.SetPtr(evt.Ptr())
 	obj.SetBorrowed(true)
 	return obj
@@ -69,6 +93,30 @@ func AsCalendarEvent(evt *Event) *CalendarEvent {
 		return nil
 	}
 	obj := &CalendarEvent{}
+	obj.SetPtr(evt.Ptr())
+	obj.SetBorrowed(true)
+	return obj
+}
+
+// AsChildFocusEvent reinterprets evt as a *ChildFocusEvent without taking ownership.
+// Returns nil when evt is not a wxChildFocusEvent (runtime class check).
+func AsChildFocusEvent(evt *Event) *ChildFocusEvent {
+	if evt == nil || !cgo_wxEvent_IsOfClass(evt.Ptr(), "wxChildFocusEvent") {
+		return nil
+	}
+	obj := &ChildFocusEvent{}
+	obj.SetPtr(evt.Ptr())
+	obj.SetBorrowed(true)
+	return obj
+}
+
+// AsClipboardTextEvent reinterprets evt as a *ClipboardTextEvent without taking ownership.
+// Returns nil when evt is not a wxClipboardTextEvent (runtime class check).
+func AsClipboardTextEvent(evt *Event) *ClipboardTextEvent {
+	if evt == nil || !cgo_wxEvent_IsOfClass(evt.Ptr(), "wxClipboardTextEvent") {
+		return nil
+	}
+	obj := &ClipboardTextEvent{}
 	obj.SetPtr(evt.Ptr())
 	obj.SetBorrowed(true)
 	return obj
@@ -182,6 +230,18 @@ func AsDateEvent(evt *Event) *DateEvent {
 	return obj
 }
 
+// AsDialUpEvent reinterprets evt as a *DialUpEvent without taking ownership.
+// Returns nil when evt is not a wxDialUpEvent (runtime class check).
+func AsDialUpEvent(evt *Event) *DialUpEvent {
+	if evt == nil || !cgo_wxEvent_IsOfClass(evt.Ptr(), "wxDialUpEvent") {
+		return nil
+	}
+	obj := &DialUpEvent{}
+	obj.SetPtr(evt.Ptr())
+	obj.SetBorrowed(true)
+	return obj
+}
+
 // AsDisplayChangedEvent reinterprets evt as a *DisplayChangedEvent without taking ownership.
 // Returns nil when evt is not a wxDisplayChangedEvent (runtime class check).
 func AsDisplayChangedEvent(evt *Event) *DisplayChangedEvent {
@@ -237,6 +297,18 @@ func AsFileDirPickerEvent(evt *Event) *FileDirPickerEvent {
 		return nil
 	}
 	obj := &FileDirPickerEvent{}
+	obj.SetPtr(evt.Ptr())
+	obj.SetBorrowed(true)
+	return obj
+}
+
+// AsFileSystemWatcherEvent reinterprets evt as a *FileSystemWatcherEvent without taking ownership.
+// Returns nil when evt is not a wxFileSystemWatcherEvent (runtime class check).
+func AsFileSystemWatcherEvent(evt *Event) *FileSystemWatcherEvent {
+	if evt == nil || !cgo_wxEvent_IsOfClass(evt.Ptr(), "wxFileSystemWatcherEvent") {
+		return nil
+	}
+	obj := &FileSystemWatcherEvent{}
 	obj.SetPtr(evt.Ptr())
 	obj.SetBorrowed(true)
 	return obj
@@ -482,6 +554,18 @@ func AsListEvent(evt *Event) *ListEvent {
 	return obj
 }
 
+// AsLongPressEvent reinterprets evt as a *LongPressEvent without taking ownership.
+// Returns nil when evt is not a wxLongPressEvent (runtime class check).
+func AsLongPressEvent(evt *Event) *LongPressEvent {
+	if evt == nil || !cgo_wxEvent_IsOfClass(evt.Ptr(), "wxLongPressEvent") {
+		return nil
+	}
+	obj := &LongPressEvent{}
+	obj.SetPtr(evt.Ptr())
+	obj.SetBorrowed(true)
+	return obj
+}
+
 // AsMaximizeEvent reinterprets evt as a *MaximizeEvent without taking ownership.
 // Returns nil when evt is not a wxMaximizeEvent (runtime class check).
 func AsMaximizeEvent(evt *Event) *MaximizeEvent {
@@ -530,6 +614,18 @@ func AsMouseCaptureChangedEvent(evt *Event) *MouseCaptureChangedEvent {
 	return obj
 }
 
+// AsMouseCaptureLostEvent reinterprets evt as a *MouseCaptureLostEvent without taking ownership.
+// Returns nil when evt is not a wxMouseCaptureLostEvent (runtime class check).
+func AsMouseCaptureLostEvent(evt *Event) *MouseCaptureLostEvent {
+	if evt == nil || !cgo_wxEvent_IsOfClass(evt.Ptr(), "wxMouseCaptureLostEvent") {
+		return nil
+	}
+	obj := &MouseCaptureLostEvent{}
+	obj.SetPtr(evt.Ptr())
+	obj.SetBorrowed(true)
+	return obj
+}
+
 // AsMouseEvent reinterprets evt as a *MouseEvent without taking ownership.
 // Returns nil when evt is not a wxMouseEvent (runtime class check).
 func AsMouseEvent(evt *Event) *MouseEvent {
@@ -554,6 +650,18 @@ func AsMoveEvent(evt *Event) *MoveEvent {
 	return obj
 }
 
+// AsMultiTouchEvent reinterprets evt as a *MultiTouchEvent without taking ownership.
+// Returns nil when evt is not a wxMultiTouchEvent (runtime class check).
+func AsMultiTouchEvent(evt *Event) *MultiTouchEvent {
+	if evt == nil || !cgo_wxEvent_IsOfClass(evt.Ptr(), "wxMultiTouchEvent") {
+		return nil
+	}
+	obj := &MultiTouchEvent{}
+	obj.SetPtr(evt.Ptr())
+	obj.SetBorrowed(true)
+	return obj
+}
+
 // AsNavigationKeyEvent reinterprets evt as a *NavigationKeyEvent without taking ownership.
 // Returns nil when evt is not a wxNavigationKeyEvent (runtime class check).
 func AsNavigationKeyEvent(evt *Event) *NavigationKeyEvent {
@@ -561,6 +669,18 @@ func AsNavigationKeyEvent(evt *Event) *NavigationKeyEvent {
 		return nil
 	}
 	obj := &NavigationKeyEvent{}
+	obj.SetPtr(evt.Ptr())
+	obj.SetBorrowed(true)
+	return obj
+}
+
+// AsNotebookEvent reinterprets evt as a *NotebookEvent without taking ownership.
+// Returns nil when evt is not a wxNotebookEvent (runtime class check).
+func AsNotebookEvent(evt *Event) *NotebookEvent {
+	if evt == nil || !cgo_wxEvent_IsOfClass(evt.Ptr(), "wxNotebookEvent") {
+		return nil
+	}
+	obj := &NotebookEvent{}
 	obj.SetPtr(evt.Ptr())
 	obj.SetBorrowed(true)
 	return obj
@@ -609,6 +729,30 @@ func AsPanGestureEvent(evt *Event) *PanGestureEvent {
 		return nil
 	}
 	obj := &PanGestureEvent{}
+	obj.SetPtr(evt.Ptr())
+	obj.SetBorrowed(true)
+	return obj
+}
+
+// AsPowerEvent reinterprets evt as a *PowerEvent without taking ownership.
+// Returns nil when evt is not a wxPowerEvent (runtime class check).
+func AsPowerEvent(evt *Event) *PowerEvent {
+	if evt == nil || !cgo_wxEvent_IsOfClass(evt.Ptr(), "wxPowerEvent") {
+		return nil
+	}
+	obj := &PowerEvent{}
+	obj.SetPtr(evt.Ptr())
+	obj.SetBorrowed(true)
+	return obj
+}
+
+// AsPressAndTapEvent reinterprets evt as a *PressAndTapEvent without taking ownership.
+// Returns nil when evt is not a wxPressAndTapEvent (runtime class check).
+func AsPressAndTapEvent(evt *Event) *PressAndTapEvent {
+	if evt == nil || !cgo_wxEvent_IsOfClass(evt.Ptr(), "wxPressAndTapEvent") {
+		return nil
+	}
+	obj := &PressAndTapEvent{}
 	obj.SetPtr(evt.Ptr())
 	obj.SetBorrowed(true)
 	return obj
@@ -866,6 +1010,30 @@ func AsSplitterEvent(evt *Event) *SplitterEvent {
 	return obj
 }
 
+// AsStyledTextEvent reinterprets evt as a *StyledTextEvent without taking ownership.
+// Returns nil when evt is not a wxStyledTextEvent (runtime class check).
+func AsStyledTextEvent(evt *Event) *StyledTextEvent {
+	if evt == nil || !cgo_wxEvent_IsOfClass(evt.Ptr(), "wxStyledTextEvent") {
+		return nil
+	}
+	obj := &StyledTextEvent{}
+	obj.SetPtr(evt.Ptr())
+	obj.SetBorrowed(true)
+	return obj
+}
+
+// AsStylusEvent reinterprets evt as a *StylusEvent without taking ownership.
+// Returns nil when evt is not a wxStylusEvent (runtime class check).
+func AsStylusEvent(evt *Event) *StylusEvent {
+	if evt == nil || !cgo_wxEvent_IsOfClass(evt.Ptr(), "wxStylusEvent") {
+		return nil
+	}
+	obj := &StylusEvent{}
+	obj.SetPtr(evt.Ptr())
+	obj.SetBorrowed(true)
+	return obj
+}
+
 // AsSysColourChangedEvent reinterprets evt as a *SysColourChangedEvent without taking ownership.
 // Returns nil when evt is not a wxSysColourChangedEvent (runtime class check).
 func AsSysColourChangedEvent(evt *Event) *SysColourChangedEvent {
@@ -885,6 +1053,18 @@ func AsSysMetricChangedEvent(evt *Event) *SysMetricChangedEvent {
 		return nil
 	}
 	obj := &SysMetricChangedEvent{}
+	obj.SetPtr(evt.Ptr())
+	obj.SetBorrowed(true)
+	return obj
+}
+
+// AsTabEvent reinterprets evt as a *TabEvent without taking ownership.
+// Returns nil when evt is not a wxTabEvent (runtime class check).
+func AsTabEvent(evt *Event) *TabEvent {
+	if evt == nil || !cgo_wxEvent_IsOfClass(evt.Ptr(), "wxTabEvent") {
+		return nil
+	}
+	obj := &TabEvent{}
 	obj.SetPtr(evt.Ptr())
 	obj.SetBorrowed(true)
 	return obj
@@ -962,6 +1142,18 @@ func AsTreeListEvent(evt *Event) *TreeListEvent {
 	return obj
 }
 
+// AsTwoFingerTapEvent reinterprets evt as a *TwoFingerTapEvent without taking ownership.
+// Returns nil when evt is not a wxTwoFingerTapEvent (runtime class check).
+func AsTwoFingerTapEvent(evt *Event) *TwoFingerTapEvent {
+	if evt == nil || !cgo_wxEvent_IsOfClass(evt.Ptr(), "wxTwoFingerTapEvent") {
+		return nil
+	}
+	obj := &TwoFingerTapEvent{}
+	obj.SetPtr(evt.Ptr())
+	obj.SetBorrowed(true)
+	return obj
+}
+
 // AsUpdateUIEvent reinterprets evt as a *UpdateUIEvent without taking ownership.
 // Returns nil when evt is not a wxUpdateUIEvent (runtime class check).
 func AsUpdateUIEvent(evt *Event) *UpdateUIEvent {
@@ -969,6 +1161,18 @@ func AsUpdateUIEvent(evt *Event) *UpdateUIEvent {
 		return nil
 	}
 	obj := &UpdateUIEvent{}
+	obj.SetPtr(evt.Ptr())
+	obj.SetBorrowed(true)
+	return obj
+}
+
+// AsWebRequestEvent reinterprets evt as a *WebRequestEvent without taking ownership.
+// Returns nil when evt is not a wxWebRequestEvent (runtime class check).
+func AsWebRequestEvent(evt *Event) *WebRequestEvent {
+	if evt == nil || !cgo_wxEvent_IsOfClass(evt.Ptr(), "wxWebRequestEvent") {
+		return nil
+	}
+	obj := &WebRequestEvent{}
 	obj.SetPtr(evt.Ptr())
 	obj.SetBorrowed(true)
 	return obj

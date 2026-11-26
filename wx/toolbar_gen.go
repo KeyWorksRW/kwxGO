@@ -57,6 +57,18 @@ func (o *ToolBar) SetRows(nRows int) {
 	cgo_wxToolBar_SetRows(o.Ptr(), nRows)
 }
 
+func (o *ToolBar) OnLeftClick(toolid int, toggleDown bool) bool {
+	return cgo_wxToolBar_OnLeftClick(o.Ptr(), toolid, toggleDown)
+}
+
+func (o *ToolBar) OnRightClick(toolid int, x int, y int) {
+	cgo_wxToolBar_OnRightClick(o.Ptr(), toolid, x, y)
+}
+
+func (o *ToolBar) OnMouseEnter(toolid int) {
+	cgo_wxToolBar_OnMouseEnter(o.Ptr(), toolid)
+}
+
 func (o *ToolBar) AddControl(ctrl unsafe.Pointer) bool {
 	return cgo_wxToolBar_AddControl(o.Ptr(), ctrl)
 }
@@ -104,9 +116,9 @@ func (o *ToolBar) EnableTool(id int, enable bool) {
 	cgo_wxToolBar_EnableTool(o.Ptr(), id, enable)
 }
 
-func (o *ToolBar) GetMargins() Point {
+func (o *ToolBar) GetMargins() Size {
 	retPtr := cgo_wxToolBar_GetMargins(o.Ptr())
-	return pointFromPtr(retPtr)
+	return sizeFromPtr(retPtr)
 }
 
 func (o *ToolBar) GetToolBitmapSize() Size {

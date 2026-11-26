@@ -55,3 +55,7 @@ func (o *RichTextStyleComboCtrl) GetRichTextCtrl() unsafe.Pointer {
 	return cgo_wxRichTextStyleComboCtrl_GetRichTextCtrl(o.Ptr())
 }
 
+func (o *RichTextStyleComboCtrl) GetButton() unsafe.Pointer {
+	return cgo_wxRichTextStyleComboCtrl_GetButton(o.Ptr())
+}
+

@@ -42,3 +42,8 @@ func (o *DataViewCheckIconTextRenderer) Allow3rdStateForUser(allow bool) {
 	cgo_wxDataViewCheckIconTextRenderer_Allow3rdStateForUser(o.Ptr(), allow)
 }
 
+func DataViewCheckIconTextRenderer_GetDefaultType() string {
+	retPtr := cgo_wxDataViewCheckIconTextRenderer_GetDefaultType()
+	return CStringToGoAndFree(retPtr)
+}
+

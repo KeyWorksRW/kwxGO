@@ -70,3 +70,66 @@ func (o *DynamicLibrary) GetName() string {
 	return WxStringToGoAndFree(retPtr)
 }
 
+func DynamicLibrary_ListLoaded() *KwxDynamicLibraryList {
+	ptr := cgo_wxDynamicLibrary_ListLoaded()
+	if ptr == nil {
+		return nil
+	}
+	obj := &KwxDynamicLibraryList{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func DynamicLibrary_MSWGetModuleHandle(name string, address unsafe.Pointer) unsafe.Pointer {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	return cgo_wxDynamicLibrary_MSWGetModuleHandle(wxName.Ptr(), address)
+}
+
+func NewDynamicLibraryFromName(libname string, flags int) *DynamicLibrary {
+	wxLibname := NewWxString(libname)
+	defer wxLibname.Free()
+	ptr := cgo_wxDynamicLibrary_CreateFromName(wxLibname.Ptr(), flags)
+	if ptr == nil {
+		return nil
+	}
+	obj := &DynamicLibrary{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *DynamicLibrary) GetByOrdinal(ordinal int) unsafe.Pointer {
+	return cgo_wxDynamicLibrary_GetByOrdinal(o.Ptr(), ordinal)
+}
+
+func (o *DynamicLibrary) GetLibHandle() unsafe.Pointer {
+	return cgo_wxDynamicLibrary_GetLibHandle(o.Ptr())
+}
+
+func (o *DynamicLibrary) GetSymbolAorW(name string) unsafe.Pointer {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	return cgo_wxDynamicLibrary_GetSymbolAorW(o.Ptr(), wxName.Ptr())
+}
+
+func (o *DynamicLibrary) RawGetSymbol(name string) unsafe.Pointer {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	return cgo_wxDynamicLibrary_RawGetSymbol(o.Ptr(), wxName.Ptr())
+}
+
+func DynamicLibrary_GetPluginsDirectory() string {
+	retPtr := cgo_wxDynamicLibrary_GetPluginsDirectory()
+	return CStringToGoAndFree(retPtr)
+}
+
+func DynamicLibrary_GetProgramHandle() unsafe.Pointer {
+	return cgo_wxDynamicLibrary_GetProgramHandle()
+}
+
+func DynamicLibrary_RawLoad(libname string, flags int) unsafe.Pointer {
+	wxLibname := NewWxString(libname)
+	defer wxLibname.Free()
+	return cgo_wxDynamicLibrary_RawLoad(wxLibname.Ptr(), flags)
+}
+

@@ -293,3 +293,11 @@ func (o *AuiNotebook) FindTabIndex(page unsafe.Pointer) int {
 	return cgo_wxAuiNotebook_FindTabIndex(o.Ptr(), page)
 }
 
+func (o *AuiNotebook) GetAuiManager() unsafe.Pointer {
+	return cgo_wxAuiNotebook_GetAuiManager(o.Ptr())
+}
+
+func (o *AuiNotebook) SetFocusIgnoringChildren() {
+	cgo_wxAuiNotebook_SetFocusIgnoringChildren(o.Ptr())
+}
+

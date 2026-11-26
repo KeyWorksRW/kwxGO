@@ -37,6 +37,10 @@ func (o *LogBuffer) Flush() {
 	cgo_wxLogBuffer_Flush(o.Ptr())
 }
 
+func (o *LogBuffer) Clear() {
+	cgo_wxLogBuffer_Clear(o.Ptr())
+}
+
 func (o *LogBuffer) Delete() {
 	if o.Borrowed() {
 		return

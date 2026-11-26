@@ -56,3 +56,7 @@ func (o *HeaderCtrlSimple) ShowSortIndicator(idx uint, ascending bool) {
 	cgo_wxHeaderCtrlSimple_ShowSortIndicator(o.Ptr(), idx, ascending)
 }
 
+func (o *HeaderCtrlSimple) DeleteAllColumns() {
+	cgo_wxHeaderCtrlSimple_DeleteAllColumns(o.Ptr())
+}
+

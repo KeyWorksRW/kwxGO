@@ -28,11 +28,45 @@ func NewGraphicsPenInfo(colour unsafe.Pointer, width float64, style int) *Graphi
 	return obj
 }
 
+func NewGraphicsPenInfoDefault() *GraphicsPenInfo {
+	ptr := cgo_wxGraphicsPenInfo_CreateDefault()
+	if ptr == nil {
+		return nil
+	}
+	obj := &GraphicsPenInfo{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
 func (o *GraphicsPenInfo) Delete() {
 	if o.Borrowed() {
 		return
 	}
 	cgo_wxGraphicsPenInfo_Delete(o.Ptr())
+}
+
+func (o *GraphicsPenInfo) SetColour(colour unsafe.Pointer) {
+	cgo_wxGraphicsPenInfo_SetColour(o.Ptr(), colour)
+}
+
+func (o *GraphicsPenInfo) SetStyle(style int) {
+	cgo_wxGraphicsPenInfo_SetStyle(o.Ptr(), style)
+}
+
+func (o *GraphicsPenInfo) SetStipple(stipple unsafe.Pointer) {
+	cgo_wxGraphicsPenInfo_SetStipple(o.Ptr(), stipple)
+}
+
+func (o *GraphicsPenInfo) SetDashes(nb_dashes int, dash unsafe.Pointer) {
+	cgo_wxGraphicsPenInfo_SetDashes(o.Ptr(), nb_dashes, dash)
+}
+
+func (o *GraphicsPenInfo) SetJoin(join int) {
+	cgo_wxGraphicsPenInfo_SetJoin(o.Ptr(), join)
+}
+
+func (o *GraphicsPenInfo) SetCap(cap int) {
+	cgo_wxGraphicsPenInfo_SetCap(o.Ptr(), cap)
 }
 
 func (o *GraphicsPenInfo) SetWidth(width float64) {
@@ -53,5 +87,109 @@ func (o *GraphicsPenInfo) SetRadialGradient(startX float64, startY float64, endX
 
 func (o *GraphicsPenInfo) SetRadialGradientStops(startX float64, startY float64, endX float64, endY float64, radius float64, stops unsafe.Pointer) {
 	cgo_wxGraphicsPenInfo_SetRadialGradientStops(o.Ptr(), startX, startY, endX, endY, radius, stops)
+}
+
+func (o *GraphicsPenInfo) Join(join int) {
+	cgo_wxGraphicsPenInfo_Join(o.Ptr(), join)
+}
+
+func (o *GraphicsPenInfo) LinearGradient(x_start float64, y_start float64, x_end float64, y_end float64, start_colour unsafe.Pointer, end_colour unsafe.Pointer) {
+	cgo_wxGraphicsPenInfo_LinearGradient(o.Ptr(), x_start, y_start, x_end, y_end, start_colour, end_colour)
+}
+
+func (o *GraphicsPenInfo) LinearGradientStops(x_start float64, y_start float64, x_end float64, y_end float64, stops unsafe.Pointer) {
+	cgo_wxGraphicsPenInfo_LinearGradientStops(o.Ptr(), x_start, y_start, x_end, y_end, stops)
+}
+
+func (o *GraphicsPenInfo) RadialGradient(start_x float64, start_y float64, end_x float64, end_y float64, radius float64, outer_colour unsafe.Pointer, centre_colour unsafe.Pointer) {
+	cgo_wxGraphicsPenInfo_RadialGradient(o.Ptr(), start_x, start_y, end_x, end_y, radius, outer_colour, centre_colour)
+}
+
+func (o *GraphicsPenInfo) RadialGradientStops(start_x float64, start_y float64, end_x float64, end_y float64, radius float64, stops unsafe.Pointer) {
+	cgo_wxGraphicsPenInfo_RadialGradientStops(o.Ptr(), start_x, start_y, end_x, end_y, radius, stops)
+}
+
+func (o *GraphicsPenInfo) GetCap() int {
+	return cgo_wxGraphicsPenInfo_GetCap(o.Ptr())
+}
+
+func (o *GraphicsPenInfo) GetColour() *Colour {
+	ptr := cgo_wxGraphicsPenInfo_GetColour(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *GraphicsPenInfo) GetDashCount() int {
+	return cgo_wxGraphicsPenInfo_GetDashCount(o.Ptr())
+}
+
+func (o *GraphicsPenInfo) GetGradientType() int {
+	return cgo_wxGraphicsPenInfo_GetGradientType(o.Ptr())
+}
+
+func (o *GraphicsPenInfo) GetJoin() int {
+	return cgo_wxGraphicsPenInfo_GetJoin(o.Ptr())
+}
+
+func (o *GraphicsPenInfo) GetStipple() *Bitmap {
+	ptr := cgo_wxGraphicsPenInfo_GetStipple(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *GraphicsPenInfo) GetStyle() int {
+	return cgo_wxGraphicsPenInfo_GetStyle(o.Ptr())
+}
+
+func (o *GraphicsPenInfo) IsTransparent() bool {
+	return cgo_wxGraphicsPenInfo_IsTransparent(o.Ptr())
+}
+
+func (o *GraphicsPenInfo) GetWidth() float64 {
+	return cgo_wxGraphicsPenInfo_GetWidth(o.Ptr())
+}
+
+func (o *GraphicsPenInfo) GetX1() float64 {
+	return cgo_wxGraphicsPenInfo_GetX1(o.Ptr())
+}
+
+func (o *GraphicsPenInfo) GetY1() float64 {
+	return cgo_wxGraphicsPenInfo_GetY1(o.Ptr())
+}
+
+func (o *GraphicsPenInfo) GetX2() float64 {
+	return cgo_wxGraphicsPenInfo_GetX2(o.Ptr())
+}
+
+func (o *GraphicsPenInfo) GetY2() float64 {
+	return cgo_wxGraphicsPenInfo_GetY2(o.Ptr())
+}
+
+func (o *GraphicsPenInfo) GetStartX() float64 {
+	return cgo_wxGraphicsPenInfo_GetStartX(o.Ptr())
+}
+
+func (o *GraphicsPenInfo) GetStartY() float64 {
+	return cgo_wxGraphicsPenInfo_GetStartY(o.Ptr())
+}
+
+func (o *GraphicsPenInfo) GetEndX() float64 {
+	return cgo_wxGraphicsPenInfo_GetEndX(o.Ptr())
+}
+
+func (o *GraphicsPenInfo) GetEndY() float64 {
+	return cgo_wxGraphicsPenInfo_GetEndY(o.Ptr())
+}
+
+func (o *GraphicsPenInfo) GetRadius() float64 {
+	return cgo_wxGraphicsPenInfo_GetRadius(o.Ptr())
 }
 

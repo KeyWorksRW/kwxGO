@@ -75,3 +75,496 @@ func (o *String) ToDouble(value unsafe.Pointer) bool {
 	return cgo_wxString_ToDouble(o.Ptr(), value)
 }
 
+func NewStringDefault() *String {
+	ptr := cgo_wxString_CreateDefault()
+	if ptr == nil {
+		return nil
+	}
+	obj := &String{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func NewStringFromChar(ch int, count int) *String {
+	ptr := cgo_wxString_CreateFromChar(ch, count)
+	if ptr == nil {
+		return nil
+	}
+	obj := &String{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func NewStringCopy(str string) *String {
+	wxStr := NewWxString(str)
+	defer wxStr.Free()
+	ptr := cgo_wxString_CreateCopy(wxStr.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &String{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func NewStringCopyLen(str string, len int) *String {
+	wxStr := NewWxString(str)
+	defer wxStr.Free()
+	ptr := cgo_wxString_CreateCopyLen(wxStr.Ptr(), len)
+	if ptr == nil {
+		return nil
+	}
+	obj := &String{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func NewStringCopySub(str string, pos int, len int) *String {
+	wxStr := NewWxString(str)
+	defer wxStr.Free()
+	ptr := cgo_wxString_CreateCopySub(wxStr.Ptr(), pos, len)
+	if ptr == nil {
+		return nil
+	}
+	obj := &String{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func NewStringRange(first string, last string) *String {
+	ptr := cgo_wxString_CreateRange(first, last)
+	if ptr == nil {
+		return nil
+	}
+	obj := &String{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func NewStringRepeat(count int, ch int) *String {
+	ptr := cgo_wxString_CreateRepeat(count, ch)
+	if ptr == nil {
+		return nil
+	}
+	obj := &String{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *String) Len() int {
+	return cgo_wxString_Len(o.Ptr())
+}
+
+func (o *String) IsEmpty() bool {
+	return cgo_wxString_IsEmpty(o.Ptr())
+}
+
+func (o *String) IsNull() bool {
+	return cgo_wxString_IsNull(o.Ptr())
+}
+
+func (o *String) IsAscii() bool {
+	return cgo_wxString_IsAscii(o.Ptr())
+}
+
+func (o *String) IsNumber() bool {
+	return cgo_wxString_IsNumber(o.Ptr())
+}
+
+func (o *String) IsWord() bool {
+	return cgo_wxString_IsWord(o.Ptr())
+}
+
+func (o *String) Clear() {
+	cgo_wxString_Clear(o.Ptr())
+}
+
+func (o *String) Empty() {
+	cgo_wxString_Empty(o.Ptr())
+}
+
+func (o *String) Alloc(len int) bool {
+	return cgo_wxString_Alloc(o.Ptr(), len)
+}
+
+func (o *String) Shrink() bool {
+	return cgo_wxString_Shrink(o.Ptr())
+}
+
+func (o *String) Truncate(len int) {
+	cgo_wxString_Truncate(o.Ptr(), len)
+}
+
+func (o *String) Mid(first int, count int) string {
+	retPtr := cgo_wxString_Mid(o.Ptr(), first, count)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *String) Left(count int) string {
+	retPtr := cgo_wxString_Left(o.Ptr(), count)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *String) Right(count int) string {
+	retPtr := cgo_wxString_Right(o.Ptr(), count)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *String) SubString(from int, to int) string {
+	retPtr := cgo_wxString_SubString(o.Ptr(), from, to)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *String) Strip(where int) string {
+	retPtr := cgo_wxString_Strip(o.Ptr(), where)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *String) Clone() string {
+	retPtr := cgo_wxString_Clone(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *String) Find(other string) int {
+	wxOther := NewWxString(other)
+	defer wxOther.Free()
+	return cgo_wxString_Find(o.Ptr(), wxOther.Ptr())
+}
+
+func (o *String) FindStr(pattern string) int {
+	return cgo_wxString_FindStr(o.Ptr(), pattern)
+}
+
+func (o *String) FindChar(ch int, from_end bool) int {
+	return cgo_wxString_FindChar(o.Ptr(), ch, from_end)
+}
+
+func (o *String) First(ch int) int {
+	return cgo_wxString_First(o.Ptr(), ch)
+}
+
+func (o *String) FirstStr(str string) int {
+	wxStr := NewWxString(str)
+	defer wxStr.Free()
+	return cgo_wxString_FirstStr(o.Ptr(), wxStr.Ptr())
+}
+
+func (o *String) Last(ch int) int {
+	return cgo_wxString_Last(o.Ptr(), ch)
+}
+
+func (o *String) LastChar() int {
+	return cgo_wxString_LastChar(o.Ptr())
+}
+
+func (o *String) Index(ch int) int {
+	return cgo_wxString_Index(o.Ptr(), ch)
+}
+
+func (o *String) Freq(ch int) int {
+	return cgo_wxString_Freq(o.Ptr(), ch)
+}
+
+func (o *String) Contains(str string) bool {
+	wxStr := NewWxString(str)
+	defer wxStr.Free()
+	return cgo_wxString_Contains(o.Ptr(), wxStr.Ptr())
+}
+
+func (o *String) StartsWith(prefix string, rest string) bool {
+	wxPrefix := NewWxString(prefix)
+	defer wxPrefix.Free()
+	wxRest := NewWxString(rest)
+	defer wxRest.Free()
+	return cgo_wxString_StartsWith(o.Ptr(), wxPrefix.Ptr(), wxRest.Ptr())
+}
+
+func (o *String) EndsWith(suffix string, rest string) bool {
+	wxSuffix := NewWxString(suffix)
+	defer wxSuffix.Free()
+	wxRest := NewWxString(rest)
+	defer wxRest.Free()
+	return cgo_wxString_EndsWith(o.Ptr(), wxSuffix.Ptr(), wxRest.Ptr())
+}
+
+func (o *String) Matches(mask string) bool {
+	wxMask := NewWxString(mask)
+	defer wxMask.Free()
+	return cgo_wxString_Matches(o.Ptr(), wxMask.Ptr())
+}
+
+func (o *String) After(ch int) string {
+	retPtr := cgo_wxString_After(o.Ptr(), ch)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *String) AfterFirst(ch int) string {
+	retPtr := cgo_wxString_AfterFirst(o.Ptr(), ch)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *String) AfterLast(ch int) string {
+	retPtr := cgo_wxString_AfterLast(o.Ptr(), ch)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *String) Before(ch int) string {
+	retPtr := cgo_wxString_Before(o.Ptr(), ch)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *String) BeforeFirst(ch int, rest string) string {
+	wxRest := NewWxString(rest)
+	defer wxRest.Free()
+	retPtr := cgo_wxString_BeforeFirst(o.Ptr(), ch, wxRest.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *String) BeforeLast(ch int, rest string) string {
+	wxRest := NewWxString(rest)
+	defer wxRest.Free()
+	retPtr := cgo_wxString_BeforeLast(o.Ptr(), ch, wxRest.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *String) GetChar(index int) int {
+	return cgo_wxString_GetChar(o.Ptr(), index)
+}
+
+func (o *String) SetChar(index int, ch int) {
+	cgo_wxString_SetChar(o.Ptr(), index, ch)
+}
+
+func (o *String) Cmp(other string) int {
+	wxOther := NewWxString(other)
+	defer wxOther.Free()
+	return cgo_wxString_Cmp(o.Ptr(), wxOther.Ptr())
+}
+
+func (o *String) CmpStr(text string) int {
+	return cgo_wxString_CmpStr(o.Ptr(), text)
+}
+
+func (o *String) CmpNoCase(other string) int {
+	wxOther := NewWxString(other)
+	defer wxOther.Free()
+	return cgo_wxString_CmpNoCase(o.Ptr(), wxOther.Ptr())
+}
+
+func (o *String) IsSameAs(str string, compare_with_case bool) bool {
+	wxStr := NewWxString(str)
+	defer wxStr.Free()
+	return cgo_wxString_IsSameAs(o.Ptr(), wxStr.Ptr(), compare_with_case)
+}
+
+func (o *String) IsSameAsStr(str string, compare_with_case bool) bool {
+	return cgo_wxString_IsSameAsStr(o.Ptr(), str, compare_with_case)
+}
+
+func (o *String) IsSameAsChar(ch int, compare_with_case bool) bool {
+	return cgo_wxString_IsSameAsChar(o.Ptr(), ch, compare_with_case)
+}
+
+func (o *String) Upper() string {
+	retPtr := cgo_wxString_Upper(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *String) Lower() string {
+	retPtr := cgo_wxString_Lower(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *String) Capitalize() string {
+	retPtr := cgo_wxString_Capitalize(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *String) MakeUpper() {
+	cgo_wxString_MakeUpper(o.Ptr())
+}
+
+func (o *String) MakeLower() {
+	cgo_wxString_MakeLower(o.Ptr())
+}
+
+func (o *String) MakeCapitalized() {
+	cgo_wxString_MakeCapitalized(o.Ptr())
+}
+
+func (o *String) UpperCase() {
+	cgo_wxString_UpperCase(o.Ptr())
+}
+
+func (o *String) LowerCase() {
+	cgo_wxString_LowerCase(o.Ptr())
+}
+
+func (o *String) Trim(from_right bool) {
+	cgo_wxString_Trim(o.Ptr(), from_right)
+}
+
+func (o *String) Pad(count int, ch_pad int, from_right bool) {
+	cgo_wxString_Pad(o.Ptr(), count, ch_pad, from_right)
+}
+
+func (o *String) Append(str string) {
+	wxStr := NewWxString(str)
+	defer wxStr.Free()
+	cgo_wxString_Append(o.Ptr(), wxStr.Ptr())
+}
+
+func (o *String) AppendStr(text string) {
+	cgo_wxString_AppendStr(o.Ptr(), text)
+}
+
+func (o *String) AppendStrLen(text string, len int) {
+	cgo_wxString_AppendStrLen(o.Ptr(), text, len)
+}
+
+func (o *String) AppendChar(ch int, count int) {
+	cgo_wxString_AppendChar(o.Ptr(), ch, count)
+}
+
+func (o *String) Prepend(str string) {
+	wxStr := NewWxString(str)
+	defer wxStr.Free()
+	cgo_wxString_Prepend(o.Ptr(), wxStr.Ptr())
+}
+
+func (o *String) Replace(old_text string, new_text string, replace_all bool) int {
+	wxOld_text := NewWxString(old_text)
+	defer wxOld_text.Free()
+	wxNew_text := NewWxString(new_text)
+	defer wxNew_text.Free()
+	return cgo_wxString_Replace(o.Ptr(), wxOld_text.Ptr(), wxNew_text.Ptr(), replace_all)
+}
+
+func (o *String) Remove(pos int) {
+	cgo_wxString_Remove(o.Ptr(), pos)
+}
+
+func (o *String) RemoveRange(start int, len int) {
+	cgo_wxString_RemoveRange(o.Ptr(), start, len)
+}
+
+func (o *String) RemoveLast(count int) {
+	cgo_wxString_RemoveLast(o.Ptr(), count)
+}
+
+func (o *String) AssignFromUTF8(utf8 string, len int) {
+	cgo_wxString_AssignFromUTF8(o.Ptr(), utf8, len)
+}
+
+func (o *String) AssignFromUTF8Unchecked(utf8 string, len int) {
+	cgo_wxString_AssignFromUTF8Unchecked(o.Ptr(), utf8, len)
+}
+
+func (o *String) ToInt(value unsafe.Pointer) bool {
+	return cgo_wxString_ToInt(o.Ptr(), value)
+}
+
+func (o *String) ToUInt(value unsafe.Pointer) bool {
+	return cgo_wxString_ToUInt(o.Ptr(), value)
+}
+
+func (o *String) ToULong(value unsafe.Pointer) bool {
+	return cgo_wxString_ToULong(o.Ptr(), value)
+}
+
+func (o *String) ToULongLong(value unsafe.Pointer) bool {
+	return cgo_wxString_ToULongLong(o.Ptr(), value)
+}
+
+func (o *String) ToCLong(value unsafe.Pointer) bool {
+	return cgo_wxString_ToCLong(o.Ptr(), value)
+}
+
+func (o *String) ToCULong(value unsafe.Pointer) bool {
+	return cgo_wxString_ToCULong(o.Ptr(), value)
+}
+
+func (o *String) ToCDouble(value unsafe.Pointer) bool {
+	return cgo_wxString_ToCDouble(o.Ptr(), value)
+}
+
+func (o *String) ToAscii(replace_with int) string {
+	retPtr := cgo_wxString_ToAscii(o.Ptr(), replace_with)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *String) To8BitData() string {
+	retPtr := cgo_wxString_To8BitData(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *String) ToUTF8() string {
+	retPtr := cgo_wxString_ToUTF8(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func String_From8BitData(data string) string {
+	retPtr := cgo_wxString_From8BitData(data)
+	return WxStringToGoAndFree(retPtr)
+}
+
+func String_From8BitDataLen(data string, len int) string {
+	retPtr := cgo_wxString_From8BitDataLen(data, len)
+	return WxStringToGoAndFree(retPtr)
+}
+
+func String_FromAscii(ascii int) string {
+	retPtr := cgo_wxString_FromAscii(ascii)
+	return WxStringToGoAndFree(retPtr)
+}
+
+func String_FromAsciiStr(ascii string) string {
+	retPtr := cgo_wxString_FromAsciiStr(ascii)
+	return WxStringToGoAndFree(retPtr)
+}
+
+func String_FromAsciiStrLen(ascii string, len int) string {
+	retPtr := cgo_wxString_FromAsciiStrLen(ascii, len)
+	return WxStringToGoAndFree(retPtr)
+}
+
+func String_FromDouble(value float64) string {
+	retPtr := cgo_wxString_FromDouble(value)
+	return WxStringToGoAndFree(retPtr)
+}
+
+func String_FromDoublePrecision(value float64, precision int) string {
+	retPtr := cgo_wxString_FromDoublePrecision(value, precision)
+	return WxStringToGoAndFree(retPtr)
+}
+
+func String_FromCDouble(value float64) string {
+	retPtr := cgo_wxString_FromCDouble(value)
+	return WxStringToGoAndFree(retPtr)
+}
+
+func String_FromCDoublePrecision(value float64, precision int) string {
+	retPtr := cgo_wxString_FromCDoublePrecision(value, precision)
+	return WxStringToGoAndFree(retPtr)
+}
+
+func String_FromUTF8(utf8 string) string {
+	retPtr := cgo_wxString_FromUTF8(utf8)
+	return WxStringToGoAndFree(retPtr)
+}
+
+func String_FromUTF8Len(utf8 string, len int) string {
+	retPtr := cgo_wxString_FromUTF8Len(utf8, len)
+	return WxStringToGoAndFree(retPtr)
+}
+
+func String_FromUTF8Unchecked(utf8 string) string {
+	retPtr := cgo_wxString_FromUTF8Unchecked(utf8)
+	return WxStringToGoAndFree(retPtr)
+}
+
+func String_FromUTF8UncheckedLen(utf8 string, len int) string {
+	retPtr := cgo_wxString_FromUTF8UncheckedLen(utf8, len)
+	return WxStringToGoAndFree(retPtr)
+}
+

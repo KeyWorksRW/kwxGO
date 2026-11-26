@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type GridCellRenderer struct{ BaseObject }
+type GridCellRenderer struct{ GridCellWorker }
 
 // GridCellRendererFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -16,6 +16,10 @@ func GridCellRendererFromPtr(ptr unsafe.Pointer) *GridCellRenderer {
 	obj.SetPtr(ptr)
 	obj.SetBorrowed(true)
 	return obj
+}
+
+func (o *GridCellRenderer) Clone() unsafe.Pointer {
+	return cgo_wxGridCellRenderer_Clone(o.Ptr())
 }
 
 func (o *GridCellRenderer) Draw(grid unsafe.Pointer, attr unsafe.Pointer, dc unsafe.Pointer, x int, y int, width int, height int, row int, col int, is_selected bool) {

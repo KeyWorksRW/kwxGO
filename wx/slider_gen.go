@@ -18,6 +18,14 @@ func SliderFromPtr(ptr unsafe.Pointer) *Slider {
 	return obj
 }
 
+func (o *Slider) SetMin(minValue int) {
+	cgo_wxSlider_SetMin(o.Ptr(), minValue)
+}
+
+func (o *Slider) SetMax(maxValue int) {
+	cgo_wxSlider_SetMax(o.Ptr(), maxValue)
+}
+
 func (o *Slider) ClearSel() {
 	cgo_wxSlider_ClearSel(o.Ptr())
 }

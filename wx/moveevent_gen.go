@@ -23,3 +23,18 @@ func (o *MoveEvent) GetPosition() Point {
 	return pointFromPtr(retPtr)
 }
 
+func NewMoveEventDefault() *MoveEvent {
+	ptr := cgo_wxMoveEvent_CreateDefault()
+	if ptr == nil {
+		return nil
+	}
+	obj := &MoveEvent{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *MoveEvent) GetRect() Rect {
+	retPtr := cgo_wxMoveEvent_GetRect(o.Ptr())
+	return rectFromPtr(retPtr)
+}
+

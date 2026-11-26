@@ -28,3 +28,8 @@ func NewDataViewSpinRenderer(min int, max int, mode int, align int) *DataViewSpi
 	return obj
 }
 
+func DataViewSpinRenderer_GetDefaultType() string {
+	retPtr := cgo_wxDataViewSpinRenderer_GetDefaultType()
+	return CStringToGoAndFree(retPtr)
+}
+

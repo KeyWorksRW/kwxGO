@@ -134,3 +134,45 @@ func (o *DataViewListStore) GetAttrByRow(row uint, col uint, attr unsafe.Pointer
 	return cgo_wxDataViewListStore_GetAttrByRow(o.Ptr(), row, col, attr)
 }
 
+func (o *DataViewListStore) GetCount() uint {
+	return cgo_wxDataViewListStore_GetCount(o.Ptr())
+}
+
+func (o *DataViewListStore) GetItem(row uint) *DataViewItem {
+	ptr := cgo_wxDataViewListStore_GetItem(o.Ptr(), row)
+	if ptr == nil {
+		return nil
+	}
+	obj := &DataViewItem{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *DataViewListStore) Reset(new_size uint) {
+	cgo_wxDataViewListStore_Reset(o.Ptr(), new_size)
+}
+
+func (o *DataViewListStore) RowAppended() {
+	cgo_wxDataViewListStore_RowAppended(o.Ptr())
+}
+
+func (o *DataViewListStore) RowChanged(row uint) {
+	cgo_wxDataViewListStore_RowChanged(o.Ptr(), row)
+}
+
+func (o *DataViewListStore) RowDeleted(row uint) {
+	cgo_wxDataViewListStore_RowDeleted(o.Ptr(), row)
+}
+
+func (o *DataViewListStore) RowInserted(before uint) {
+	cgo_wxDataViewListStore_RowInserted(o.Ptr(), before)
+}
+
+func (o *DataViewListStore) RowPrepended() {
+	cgo_wxDataViewListStore_RowPrepended(o.Ptr())
+}
+
+func (o *DataViewListStore) RowValueChanged(row uint, col uint) {
+	cgo_wxDataViewListStore_RowValueChanged(o.Ptr(), row, col)
+}
+

@@ -56,8 +56,14 @@ func (o *BitmapComboBox) InsertWithClientData(item string, bitmap unsafe.Pointer
 	cgo_wxBitmapComboBox_InsertWithClientData(o.Ptr(), wxItem.Ptr(), bitmap, pos, data)
 }
 
-func (o *BitmapComboBox) GetItemBitmap(index int) unsafe.Pointer {
-	return cgo_wxBitmapComboBox_GetItemBitmap(o.Ptr(), index)
+func (o *BitmapComboBox) GetItemBitmap(index int) *Bitmap {
+	ptr := cgo_wxBitmapComboBox_GetItemBitmap(o.Ptr(), index)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *BitmapComboBox) SetItemBitmap(index int, bitmap unsafe.Pointer) {

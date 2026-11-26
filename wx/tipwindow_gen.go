@@ -18,6 +18,16 @@ func TipWindowFromPtr(ptr unsafe.Pointer) *TipWindow {
 	return obj
 }
 
+func TipWindow_New(parent unsafe.Pointer, text string, maxLength int, rectBound unsafe.Pointer) unsafe.Pointer {
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	return cgo_wxTipWindow_New(parent, wxText.Ptr(), maxLength, rectBound)
+}
+
+func (o *TipWindow) CanDismiss() bool {
+	return cgo_wxTipWindow_CanDismiss(o.Ptr())
+}
+
 func (o *TipWindow) Close() {
 	cgo_wxTipWindow_Close(o.Ptr())
 }

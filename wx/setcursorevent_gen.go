@@ -18,8 +18,14 @@ func SetCursorEventFromPtr(ptr unsafe.Pointer) *SetCursorEvent {
 	return obj
 }
 
-func (o *SetCursorEvent) GetCursor() unsafe.Pointer {
-	return cgo_wxSetCursorEvent_GetCursor(o.Ptr())
+func (o *SetCursorEvent) GetCursor() *Cursor {
+	ptr := cgo_wxSetCursorEvent_GetCursor(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Cursor{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *SetCursorEvent) GetPosition() Point {

@@ -37,3 +37,8 @@ func (o *DataViewChoiceRenderer) GetChoices() unsafe.Pointer {
 	return cgo_wxDataViewChoiceRenderer_GetChoices(o.Ptr())
 }
 
+func DataViewChoiceRenderer_GetDefaultType() string {
+	retPtr := cgo_wxDataViewChoiceRenderer_GetDefaultType()
+	return CStringToGoAndFree(retPtr)
+}
+

@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type StyledTextEvent struct{ BaseObject }
+type StyledTextEvent struct{ CommandEvent }
 
 // StyledTextEventFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -192,5 +192,45 @@ func StyledTextEvent_SetX(pObject unsafe.Pointer, val int) {
 
 func StyledTextEvent_SetY(pObject unsafe.Pointer, val int) {
 	cgo_wxStyledTextEvent_SetY(pObject, val)
+}
+
+func (o *StyledTextEvent) GetAnnotationsLinesAdded() int {
+	return cgo_wxStyledTextEvent_GetAnnotationsLinesAdded(o.Ptr())
+}
+
+func (o *StyledTextEvent) GetDragFlags() int {
+	return cgo_wxStyledTextEvent_GetDragFlags(o.Ptr())
+}
+
+func (o *StyledTextEvent) GetListCompletionMethod() int {
+	return cgo_wxStyledTextEvent_GetListCompletionMethod(o.Ptr())
+}
+
+func (o *StyledTextEvent) GetToken() int {
+	return cgo_wxStyledTextEvent_GetToken(o.Ptr())
+}
+
+func (o *StyledTextEvent) GetUpdated() int {
+	return cgo_wxStyledTextEvent_GetUpdated(o.Ptr())
+}
+
+func (o *StyledTextEvent) SetAnnotationLinesAdded(val int) {
+	cgo_wxStyledTextEvent_SetAnnotationLinesAdded(o.Ptr(), val)
+}
+
+func (o *StyledTextEvent) SetDragFlags(flags int) {
+	cgo_wxStyledTextEvent_SetDragFlags(o.Ptr(), flags)
+}
+
+func (o *StyledTextEvent) SetListCompletionMethod(val int) {
+	cgo_wxStyledTextEvent_SetListCompletionMethod(o.Ptr(), val)
+}
+
+func (o *StyledTextEvent) SetToken(val int) {
+	cgo_wxStyledTextEvent_SetToken(o.Ptr(), val)
+}
+
+func (o *StyledTextEvent) SetUpdated(val int) {
+	cgo_wxStyledTextEvent_SetUpdated(o.Ptr(), val)
 }
 

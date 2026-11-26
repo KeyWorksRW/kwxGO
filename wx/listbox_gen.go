@@ -18,6 +18,40 @@ func ListBoxFromPtr(ptr unsafe.Pointer) *ListBox {
 	return obj
 }
 
+func (o *ListBox) AppendAndEnsureVisible(item string) {
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	cgo_wxListBox_AppendAndEnsureVisible(o.Ptr(), wxItem.Ptr())
+}
+
+func (o *ListBox) Deselect(n int) {
+	cgo_wxListBox_Deselect(o.Ptr(), n)
+}
+
+func (o *ListBox) DeselectAll(itemToLeaveSelected int) {
+	cgo_wxListBox_DeselectAll(o.Ptr(), itemToLeaveSelected)
+}
+
+func (o *ListBox) HasMultipleSelection() bool {
+	return cgo_wxListBox_HasMultipleSelection(o.Ptr())
+}
+
+func (o *ListBox) RefreshItem(n int) bool {
+	return cgo_wxListBox_RefreshItem(o.Ptr(), n)
+}
+
+func (o *ListBox) SetFirstItemString(item string) {
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	cgo_wxListBox_SetFirstItemString(o.Ptr(), wxItem.Ptr())
+}
+
+func (o *ListBox) SetHorizontalExtent(extent string) {
+	wxExtent := NewWxString(extent)
+	defer wxExtent.Free()
+	cgo_wxListBox_SetHorizontalExtent(o.Ptr(), wxExtent.Ptr())
+}
+
 func (o *ListBox) Append(item string) {
 	wxItem := NewWxString(item)
 	defer wxItem.Free()

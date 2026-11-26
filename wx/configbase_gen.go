@@ -26,6 +26,26 @@ func (o *ConfigBase) Set() {
 	cgo_wxConfigBase_Set(o.Ptr())
 }
 
+func (o *ConfigBase) SetCurrent() *ConfigBase {
+	ptr := cgo_wxConfigBase_SetCurrent(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &ConfigBase{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func ConfigBase_DetachCurrent() *ConfigBase {
+	ptr := cgo_wxConfigBase_DetachCurrent()
+	if ptr == nil {
+		return nil
+	}
+	obj := &ConfigBase{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
 func ConfigBase_DontCreateOnDemand() {
 	cgo_wxConfigBase_DontCreateOnDemand()
 }
@@ -34,6 +54,110 @@ func (o *ConfigBase) ReadLong(key string, def_val int) int {
 	wxKey := NewWxString(key)
 	defer wxKey.Free()
 	return cgo_wxConfigBase_ReadLong(o.Ptr(), wxKey.Ptr(), def_val)
+}
+
+func (o *ConfigBase) ReadAsBool(key string, value unsafe.Pointer) bool {
+	wxKey := NewWxString(key)
+	defer wxKey.Free()
+	return cgo_wxConfigBase_ReadAsBool(o.Ptr(), wxKey.Ptr(), value)
+}
+
+func (o *ConfigBase) ReadAsBoolDefault(key string, value unsafe.Pointer, def_val bool) bool {
+	wxKey := NewWxString(key)
+	defer wxKey.Free()
+	return cgo_wxConfigBase_ReadAsBoolDefault(o.Ptr(), wxKey.Ptr(), value, def_val)
+}
+
+func (o *ConfigBase) ReadAsInt(key string, value unsafe.Pointer) bool {
+	wxKey := NewWxString(key)
+	defer wxKey.Free()
+	return cgo_wxConfigBase_ReadAsInt(o.Ptr(), wxKey.Ptr(), value)
+}
+
+func (o *ConfigBase) ReadAsIntDefault(key string, value unsafe.Pointer, def_val int) bool {
+	wxKey := NewWxString(key)
+	defer wxKey.Free()
+	return cgo_wxConfigBase_ReadAsIntDefault(o.Ptr(), wxKey.Ptr(), value, def_val)
+}
+
+func (o *ConfigBase) ReadAsLongDefault(key string, value unsafe.Pointer, def_val int) bool {
+	wxKey := NewWxString(key)
+	defer wxKey.Free()
+	return cgo_wxConfigBase_ReadAsLongDefault(o.Ptr(), wxKey.Ptr(), value, def_val)
+}
+
+func (o *ConfigBase) ReadAsLong(key string, def_val int) int {
+	wxKey := NewWxString(key)
+	defer wxKey.Free()
+	return cgo_wxConfigBase_ReadAsLong(o.Ptr(), wxKey.Ptr(), def_val)
+}
+
+func (o *ConfigBase) ReadAsDouble(key string, value unsafe.Pointer) bool {
+	wxKey := NewWxString(key)
+	defer wxKey.Free()
+	return cgo_wxConfigBase_ReadAsDouble(o.Ptr(), wxKey.Ptr(), value)
+}
+
+func (o *ConfigBase) ReadAsDoubleDefault(key string, value unsafe.Pointer, def_val float64) bool {
+	wxKey := NewWxString(key)
+	defer wxKey.Free()
+	return cgo_wxConfigBase_ReadAsDoubleDefault(o.Ptr(), wxKey.Ptr(), value, def_val)
+}
+
+func (o *ConfigBase) ReadAsLongLong(key string, value unsafe.Pointer) bool {
+	wxKey := NewWxString(key)
+	defer wxKey.Free()
+	return cgo_wxConfigBase_ReadAsLongLong(o.Ptr(), wxKey.Ptr(), value)
+}
+
+func (o *ConfigBase) ReadAsLongLongDefault(key string, value unsafe.Pointer, def_val int64) bool {
+	wxKey := NewWxString(key)
+	defer wxKey.Free()
+	return cgo_wxConfigBase_ReadAsLongLongDefault(o.Ptr(), wxKey.Ptr(), value, def_val)
+}
+
+func (o *ConfigBase) ReadAsString(key string, def_val string) string {
+	wxKey := NewWxString(key)
+	defer wxKey.Free()
+	retPtr := cgo_wxConfigBase_ReadAsString(o.Ptr(), wxKey.Ptr(), def_val)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *ConfigBase) ReadWithDefault(key string, def_val string) string {
+	wxKey := NewWxString(key)
+	defer wxKey.Free()
+	wxDef_val := NewWxString(def_val)
+	defer wxDef_val.Free()
+	retPtr := cgo_wxConfigBase_ReadWithDefault(o.Ptr(), wxKey.Ptr(), wxDef_val.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *ConfigBase) ReadLongLong(key string, def_val int64) int64 {
+	wxKey := NewWxString(key)
+	defer wxKey.Free()
+	return cgo_wxConfigBase_ReadLongLong(o.Ptr(), wxKey.Ptr(), def_val)
+}
+
+func (o *ConfigBase) WriteULong(key string, value uint) bool {
+	wxKey := NewWxString(key)
+	defer wxKey.Free()
+	return cgo_wxConfigBase_WriteULong(o.Ptr(), wxKey.Ptr(), value)
+}
+
+func (o *ConfigBase) WriteLongLong(key string, value int64) bool {
+	wxKey := NewWxString(key)
+	defer wxKey.Free()
+	return cgo_wxConfigBase_WriteLongLong(o.Ptr(), wxKey.Ptr(), value)
+}
+
+func (o *ConfigBase) WriteULongLong(key string, value int64) bool {
+	wxKey := NewWxString(key)
+	defer wxKey.Free()
+	return cgo_wxConfigBase_WriteULongLong(o.Ptr(), wxKey.Ptr(), value)
+}
+
+func (o *ConfigBase) UnShare() {
+	cgo_wxConfigBase_UnShare(o.Ptr())
 }
 
 func NewConfigBase() *ConfigBase {

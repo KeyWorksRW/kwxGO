@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type PathList struct{ BaseObject }
+type PathList struct{ ArrayString }
 
 // PathListFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -46,5 +46,24 @@ func (o *PathList) Delete() {
 		return
 	}
 	cgo_wxPathList_Delete(o.Ptr())
+}
+
+func (o *PathList) AddEnvList(envVariable string) {
+	wxEnvVariable := NewWxString(envVariable)
+	defer wxEnvVariable.Free()
+	cgo_wxPathList_AddEnvList(o.Ptr(), wxEnvVariable.Ptr())
+}
+
+func (o *PathList) EnsureFileAccessible(path string) bool {
+	wxPath := NewWxString(path)
+	defer wxPath.Free()
+	return cgo_wxPathList_EnsureFileAccessible(o.Ptr(), wxPath.Ptr())
+}
+
+func (o *PathList) FindAbsoluteValidPath(filename string) string {
+	wxFilename := NewWxString(filename)
+	defer wxFilename.Free()
+	retPtr := cgo_wxPathList_FindAbsoluteValidPath(o.Ptr(), wxFilename.Ptr())
+	return CStringToGoAndFree(retPtr)
 }
 

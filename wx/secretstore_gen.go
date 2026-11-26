@@ -18,8 +18,14 @@ func SecretStoreFromPtr(ptr unsafe.Pointer) *SecretStore {
 	return obj
 }
 
-func SecretStore_GetDefault() unsafe.Pointer {
-	return cgo_wxSecretStore_GetDefault()
+func SecretStore_GetDefault() *SecretStore {
+	ptr := cgo_wxSecretStore_GetDefault()
+	if ptr == nil {
+		return nil
+	}
+	obj := &SecretStore{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *SecretStore) Delete() {

@@ -142,3 +142,26 @@ func (o *FileDialog) GetExtraControl() unsafe.Pointer {
 	return cgo_wxFileDialog_GetExtraControl(o.Ptr())
 }
 
+func (o *FileDialog) HasFdFlag(flag int) bool {
+	return cgo_wxFileDialog_HasFdFlag(o.Ptr(), flag)
+}
+
+func (o *FileDialog) SetFilterIndexFromExt(ext string) {
+	wxExt := NewWxString(ext)
+	defer wxExt.Free()
+	cgo_wxFileDialog_SetFilterIndexFromExt(o.Ptr(), wxExt.Ptr())
+}
+
+func FileDialog_AppendExtension(filePath string, extensionList string) string {
+	wxFilePath := NewWxString(filePath)
+	defer wxFilePath.Free()
+	wxExtensionList := NewWxString(extensionList)
+	defer wxExtensionList.Free()
+	retPtr := cgo_wxFileDialog_AppendExtension(wxFilePath.Ptr(), wxExtensionList.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *FileDialog) SupportsExtraControl() bool {
+	return cgo_wxFileDialog_SupportsExtraControl(o.Ptr())
+}
+

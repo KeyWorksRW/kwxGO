@@ -52,3 +52,11 @@ func (o *PopupTransientWindow) SetOnOnDismiss(pFunction unsafe.Pointer) {
 	cgo_wxPopupTransientWindow_SetOnOnDismiss(o.Ptr(), pFunction)
 }
 
+func (o *PopupTransientWindow) ProcessLeftDown(event unsafe.Pointer) bool {
+	return cgo_wxPopupTransientWindow_ProcessLeftDown(o.Ptr(), event)
+}
+
+func (o *PopupTransientWindow) CanDismiss() bool {
+	return cgo_wxPopupTransientWindow_CanDismiss(o.Ptr())
+}
+

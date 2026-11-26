@@ -18,6 +18,10 @@ func GridCellNumberRendererFromPtr(ptr unsafe.Pointer) *GridCellNumberRenderer {
 	return obj
 }
 
+func GridCellNumberRenderer_CtorRange(minValue int, maxValue int) unsafe.Pointer {
+	return cgo_wxGridCellNumberRenderer_CtorRange(minValue, maxValue)
+}
+
 func GridCellNumberRenderer_Ctor() unsafe.Pointer {
 	return cgo_wxGridCellNumberRenderer_Ctor()
 }

@@ -63,16 +63,28 @@ func (o *ListCtrl) GetItemPtrData(item int) uintptr {
 	return cgo_wxListCtrl_GetItemPtrData(o.Ptr(), item)
 }
 
-func (o *ListCtrl) GetItemTextColour(item int) unsafe.Pointer {
-	return cgo_wxListCtrl_GetItemTextColour(o.Ptr(), item)
+func (o *ListCtrl) GetItemTextColour(item int) *Colour {
+	ptr := cgo_wxListCtrl_GetItemTextColour(o.Ptr(), item)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *ListCtrl) SetItemTextColour(item int, col unsafe.Pointer) {
 	cgo_wxListCtrl_SetItemTextColour(o.Ptr(), item, col)
 }
 
-func (o *ListCtrl) GetItemBackgroundColour(item int) unsafe.Pointer {
-	return cgo_wxListCtrl_GetItemBackgroundColour(o.Ptr(), item)
+func (o *ListCtrl) GetItemBackgroundColour(item int) *Colour {
+	ptr := cgo_wxListCtrl_GetItemBackgroundColour(o.Ptr(), item)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *ListCtrl) SetItemBackgroundColour(item int, col unsafe.Pointer) {
@@ -109,8 +121,14 @@ func (o *ListCtrl) SetAlternateRowColour(colour unsafe.Pointer) {
 	cgo_wxListCtrl_SetAlternateRowColour(o.Ptr(), colour)
 }
 
-func (o *ListCtrl) GetAlternateRowColour() unsafe.Pointer {
-	return cgo_wxListCtrl_GetAlternateRowColour(o.Ptr())
+func (o *ListCtrl) GetAlternateRowColour() *Colour {
+	ptr := cgo_wxListCtrl_GetAlternateRowColour(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *ListCtrl) ExtendRulesAndAlternateColour(extend bool) {
@@ -123,6 +141,53 @@ func (o *ListCtrl) RemoveSortIndicator() {
 
 func (o *ListCtrl) GetUpdatedAscendingSortIndicator(col int) bool {
 	return cgo_wxListCtrl_GetUpdatedAscendingSortIndicator(o.Ptr(), col)
+}
+
+func (o *ListCtrl) EnableSystemTheme(enable bool) {
+	cgo_wxListCtrl_EnableSystemTheme(o.Ptr(), enable)
+}
+
+func (o *ListCtrl) IsSystemThemeDisabled() bool {
+	return cgo_wxListCtrl_IsSystemThemeDisabled(o.Ptr())
+}
+
+func (o *ListCtrl) GetColumnsOrder() *ArrayInt {
+	ptr := cgo_wxListCtrl_GetColumnsOrder(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayInt{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *ListCtrl) OnGetItemText(item int, column int) string {
+	retPtr := cgo_wxListCtrl_OnGetItemText(o.Ptr(), item, column)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *ListCtrl) OnGetItemAttr(item int) unsafe.Pointer {
+	return cgo_wxListCtrl_OnGetItemAttr(o.Ptr(), item)
+}
+
+func (o *ListCtrl) OnGetItemIsChecked(item int) bool {
+	return cgo_wxListCtrl_OnGetItemIsChecked(o.Ptr(), item)
+}
+
+func (o *ListCtrl) OnGetItemColumnImage(item int, column int) int {
+	return cgo_wxListCtrl_OnGetItemColumnImage(o.Ptr(), item, column)
+}
+
+func (o *ListCtrl) SetNormalImages(images unsafe.Pointer) {
+	cgo_wxListCtrl_SetNormalImages(o.Ptr(), images)
+}
+
+func (o *ListCtrl) SetSmallImages(images unsafe.Pointer) {
+	cgo_wxListCtrl_SetSmallImages(o.Ptr(), images)
+}
+
+func (o *ListCtrl) SetColumnsOrder(order unsafe.Pointer) bool {
+	return cgo_wxListCtrl_SetColumnsOrder(o.Ptr(), order)
 }
 
 func (o *ListCtrl) Arrange(flag int) bool {
@@ -221,8 +286,14 @@ func (o *ListCtrl) GetItemData(item int) int {
 	return cgo_wxListCtrl_GetItemData(o.Ptr(), item)
 }
 
-func (o *ListCtrl) GetItemFont(item int) unsafe.Pointer {
-	return cgo_wxListCtrl_GetItemFont(o.Ptr(), item)
+func (o *ListCtrl) GetItemFont(item int) *Font {
+	ptr := cgo_wxListCtrl_GetItemFont(o.Ptr(), item)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Font{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *ListCtrl) GetItemPosition(item int) Point {

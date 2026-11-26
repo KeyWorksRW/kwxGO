@@ -69,3 +69,25 @@ func (o *Point2DDouble) Subtract(dx float64, dy float64) {
 	cgo_wxPoint2DDouble_Subtract(o.Ptr(), dx, dy)
 }
 
+func (o *Point2DDouble) GetRounded() Point {
+	retPtr := cgo_wxPoint2DDouble_GetRounded(o.Ptr())
+	return pointFromPtr(retPtr)
+}
+
+func (o *Point2DDouble) GetFloor() Point {
+	retPtr := cgo_wxPoint2DDouble_GetFloor(o.Ptr())
+	return pointFromPtr(retPtr)
+}
+
+func (o *Point2DDouble) GetVectorAngle() float64 {
+	return cgo_wxPoint2DDouble_GetVectorAngle(o.Ptr())
+}
+
+func (o *Point2DDouble) GetVectorLength() float64 {
+	return cgo_wxPoint2DDouble_GetVectorLength(o.Ptr())
+}
+
+func (o *Point2DDouble) Normalize() {
+	cgo_wxPoint2DDouble_Normalize(o.Ptr())
+}
+

@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type HScrolledWindow struct{ BaseObject }
+type HScrolledWindow struct{ Panel }
 
 // HScrolledWindowFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -62,5 +62,87 @@ func (o *HScrolledWindow) ScrollToColumn(column int) bool {
 
 func (o *HScrolledWindow) SetColumnCount(columnCount int) {
 	cgo_wxHScrolledWindow_SetColumnCount(o.Ptr(), columnCount)
+}
+
+func NewHScrolledWindowWithHooks(pObject unsafe.Pointer, parent unsafe.Pointer, id int, x int, y int, width int, height int, style int) *HScrolledWindow {
+	ptr := cgo_wxHScrolledWindow_CreateWithHooks(pObject, parent, id, x, y, width, height, style)
+	if ptr == nil {
+		return nil
+	}
+	obj := &HScrolledWindow{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *HScrolledWindow) SetOnOnGetColumnWidth(pFunction unsafe.Pointer) {
+	cgo_wxHScrolledWindow_SetOnOnGetColumnWidth(o.Ptr(), pFunction)
+}
+
+func (o *HScrolledWindow) SetOnOnGetColumnWidthWithData(pFunction unsafe.Pointer, data unsafe.Pointer) {
+	cgo_wxHScrolledWindow_SetOnOnGetColumnWidthWithData(o.Ptr(), pFunction, data)
+}
+
+func (o *HScrolledWindow) SetOnGetColumnWidthResult(result int) {
+	cgo_wxHScrolledWindow_SetOnGetColumnWidthResult(o.Ptr(), result)
+}
+
+func (o *HScrolledWindow) GetPendingColumn() uint {
+	return cgo_wxHScrolledWindow_GetPendingColumn(o.Ptr())
+}
+
+func (o *HScrolledWindow) GetVisibleBegin() int {
+	return cgo_wxHScrolledWindow_GetVisibleBegin(o.Ptr())
+}
+
+func (o *HScrolledWindow) GetVisibleEnd() int {
+	return cgo_wxHScrolledWindow_GetVisibleEnd(o.Ptr())
+}
+
+func (o *HScrolledWindow) CalcScrolledPosition(coord int) int {
+	return cgo_wxHScrolledWindow_CalcScrolledPosition(o.Ptr(), coord)
+}
+
+func (o *HScrolledWindow) CalcUnscrolledPosition(coord int) int {
+	return cgo_wxHScrolledWindow_CalcUnscrolledPosition(o.Ptr(), coord)
+}
+
+func (o *HScrolledWindow) DisableKeyboardScrolling() {
+	cgo_wxHScrolledWindow_DisableKeyboardScrolling(o.Ptr())
+}
+
+func (o *HScrolledWindow) EnablePhysicalScrolling(scrolling bool) {
+	cgo_wxHScrolledWindow_EnablePhysicalScrolling(o.Ptr(), scrolling)
+}
+
+func (o *HScrolledWindow) GetTargetWindow() unsafe.Pointer {
+	return cgo_wxHScrolledWindow_GetTargetWindow(o.Ptr())
+}
+
+func (o *HScrolledWindow) IsVisible(unit int) bool {
+	return cgo_wxHScrolledWindow_IsVisible(o.Ptr(), unit)
+}
+
+func (o *HScrolledWindow) RemoveScrollbar() {
+	cgo_wxHScrolledWindow_RemoveScrollbar(o.Ptr())
+}
+
+func (o *HScrolledWindow) GetOrientationTargetSize() int {
+	return cgo_wxHScrolledWindow_GetOrientationTargetSize(o.Ptr())
+}
+
+func (o *HScrolledWindow) GetNonOrientationTargetSize() int {
+	return cgo_wxHScrolledWindow_GetNonOrientationTargetSize(o.Ptr())
+}
+
+func (o *HScrolledWindow) GetOrientation() int {
+	return cgo_wxHScrolledWindow_GetOrientation(o.Ptr())
+}
+
+func (o *HScrolledWindow) RefreshAll() {
+	cgo_wxHScrolledWindow_RefreshAll(o.Ptr())
+}
+
+func (o *HScrolledWindow) UpdateScrollbar() {
+	cgo_wxHScrolledWindow_UpdateScrollbar(o.Ptr())
 }
 

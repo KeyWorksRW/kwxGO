@@ -51,6 +51,14 @@ func (w *WxString) Free() {
 	}
 }
 
+// WithWxString borrows a wxString for the duration of fn and frees it on every
+// return path, including a panic. Do not store the pointer after fn returns.
+func WithWxString[T any](s string, fn func(ws *WxString) T) T {
+	ws := NewWxString(s)
+	defer ws.Free()
+	return fn(ws)
+}
+
 // WxStringToGoAndFree converts a wxString pointer returned by a C wrapper into a Go
 // string, then frees the wxString. The pointer must not be used after this call.
 func WxStringToGoAndFree(ptr unsafe.Pointer) string {

@@ -22,8 +22,229 @@ func (o *PGProperty) SetChoices(choices unsafe.Pointer) bool {
 	return cgo_wxPGProperty_SetChoices(o.Ptr(), choices)
 }
 
-func (o *PGProperty) GetChoices() unsafe.Pointer {
-	return cgo_wxPGProperty_GetChoices(o.Ptr())
+func (o *PGProperty) GetChoices() *PGChoices {
+	ptr := cgo_wxPGProperty_GetChoices(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &PGChoices{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *PGProperty) DeleteChildren() {
+	cgo_wxPGProperty_DeleteChildren(o.Ptr())
+}
+
+func (o *PGProperty) FixIndicesOfChildren(start_here uint) {
+	cgo_wxPGProperty_FixIndicesOfChildren(o.Ptr(), start_here)
+}
+
+func (o *PGProperty) GenerateComposedValue() string {
+	retPtr := cgo_wxPGProperty_GenerateComposedValue(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *PGProperty) GetAttribute(name string) *Variant {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	ptr := cgo_wxPGProperty_GetAttribute(o.Ptr(), wxName.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Variant{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *PGProperty) GetAttributeStr(name string, default_value string) string {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	wxDefault_value := NewWxString(default_value)
+	defer wxDefault_value.Free()
+	retPtr := cgo_wxPGProperty_GetAttributeStr(o.Ptr(), wxName.Ptr(), wxDefault_value.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *PGProperty) GetAttributeAsDouble(name string, default_value float64) float64 {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	return cgo_wxPGProperty_GetAttributeAsDouble(o.Ptr(), wxName.Ptr(), default_value)
+}
+
+func (o *PGProperty) GetAttributeAsLong(name string, default_value int) int {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	return cgo_wxPGProperty_GetAttributeAsLong(o.Ptr(), wxName.Ptr(), default_value)
+}
+
+func (o *PGProperty) GetAttributesAsList() *Variant {
+	ptr := cgo_wxPGProperty_GetAttributesAsList(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Variant{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *PGProperty) GetChildrenHeight(line_height int, max_children int) int {
+	return cgo_wxPGProperty_GetChildrenHeight(o.Ptr(), line_height, max_children)
+}
+
+func (o *PGProperty) GetClientData() unsafe.Pointer {
+	return cgo_wxPGProperty_GetClientData(o.Ptr())
+}
+
+func (o *PGProperty) GetColumnEditor(column int) unsafe.Pointer {
+	return cgo_wxPGProperty_GetColumnEditor(o.Ptr(), column)
+}
+
+func (o *PGProperty) GetCommonValue() int {
+	return cgo_wxPGProperty_GetCommonValue(o.Ptr())
+}
+
+func (o *PGProperty) GetDefaultValue() *Variant {
+	ptr := cgo_wxPGProperty_GetDefaultValue(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Variant{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *PGProperty) GetDepth() uint {
+	return cgo_wxPGProperty_GetDepth(o.Ptr())
+}
+
+func (o *PGProperty) GetEditorClass() unsafe.Pointer {
+	return cgo_wxPGProperty_GetEditorClass(o.Ptr())
+}
+
+func (o *PGProperty) GetHelpString() string {
+	retPtr := cgo_wxPGProperty_GetHelpString(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *PGProperty) GetImageOffset(image_width int) int {
+	return cgo_wxPGProperty_GetImageOffset(o.Ptr(), image_width)
+}
+
+func (o *PGProperty) GetItemAtY(y uint) unsafe.Pointer {
+	return cgo_wxPGProperty_GetItemAtY(o.Ptr(), y)
+}
+
+func (o *PGProperty) GetItemAtYWithLineHeight(y uint, line_height uint, next_item_y unsafe.Pointer) unsafe.Pointer {
+	return cgo_wxPGProperty_GetItemAtYWithLineHeight(o.Ptr(), y, line_height, next_item_y)
+}
+
+func (o *PGProperty) GetLastVisibleSubItem() unsafe.Pointer {
+	return cgo_wxPGProperty_GetLastVisibleSubItem(o.Ptr())
+}
+
+func (o *PGProperty) GetMaxLength() int {
+	return cgo_wxPGProperty_GetMaxLength(o.Ptr())
+}
+
+func (o *PGProperty) GetOrCreateCell(column uint) unsafe.Pointer {
+	return cgo_wxPGProperty_GetOrCreateCell(o.Ptr(), column)
+}
+
+func (o *PGProperty) GetParentState() unsafe.Pointer {
+	return cgo_wxPGProperty_GetParentState(o.Ptr())
+}
+
+func (o *PGProperty) GetPropertyByName(name string) unsafe.Pointer {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	return cgo_wxPGProperty_GetPropertyByName(o.Ptr(), wxName.Ptr())
+}
+
+func (o *PGProperty) GetValidator() unsafe.Pointer {
+	return cgo_wxPGProperty_GetValidator(o.Ptr())
+}
+
+func (o *PGProperty) GetValueImage() unsafe.Pointer {
+	return cgo_wxPGProperty_GetValueImage(o.Ptr())
+}
+
+func (o *PGProperty) GetValuePlain() *Variant {
+	ptr := cgo_wxPGProperty_GetValuePlain(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Variant{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *PGProperty) HasVisibleChildren() bool {
+	return cgo_wxPGProperty_HasVisibleChildren(o.Ptr())
+}
+
+func (o *PGProperty) IsRoot() bool {
+	return cgo_wxPGProperty_IsRoot(o.Ptr())
+}
+
+func (o *PGProperty) IsSubProperty() bool {
+	return cgo_wxPGProperty_IsSubProperty(o.Ptr())
+}
+
+func (o *PGProperty) IsTextEditable() bool {
+	return cgo_wxPGProperty_IsTextEditable(o.Ptr())
+}
+
+func (o *PGProperty) IsVisible() bool {
+	return cgo_wxPGProperty_IsVisible(o.Ptr())
+}
+
+func (o *PGProperty) Last() unsafe.Pointer {
+	return cgo_wxPGProperty_Last(o.Ptr())
+}
+
+func (o *PGProperty) RecreateEditor() bool {
+	return cgo_wxPGProperty_RecreateEditor(o.Ptr())
+}
+
+func (o *PGProperty) SetCommonValue(common_value int) {
+	cgo_wxPGProperty_SetCommonValue(o.Ptr(), common_value)
+}
+
+func (o *PGProperty) SetEditor(editor_name string) {
+	wxEditor_name := NewWxString(editor_name)
+	defer wxEditor_name.Free()
+	cgo_wxPGProperty_SetEditor(o.Ptr(), wxEditor_name.Ptr())
+}
+
+func (o *PGProperty) SetFlagsFromString(flags string) {
+	wxFlags := NewWxString(flags)
+	defer wxFlags.Free()
+	cgo_wxPGProperty_SetFlagsFromString(o.Ptr(), wxFlags.Ptr())
+}
+
+func (o *PGProperty) SetMaxLength(max_length int) bool {
+	return cgo_wxPGProperty_SetMaxLength(o.Ptr(), max_length)
+}
+
+func (o *PGProperty) SetModifiedStatus(modified bool) {
+	cgo_wxPGProperty_SetModifiedStatus(o.Ptr(), modified)
+}
+
+func (o *PGProperty) SetValueToUnspecified() {
+	cgo_wxPGProperty_SetValueToUnspecified(o.Ptr())
+}
+
+func (o *PGProperty) SetWasModified(was_modified bool) {
+	cgo_wxPGProperty_SetWasModified(o.Ptr(), was_modified)
+}
+
+func (o *PGProperty) UpdateParentValues() unsafe.Pointer {
+	return cgo_wxPGProperty_UpdateParentValues(o.Ptr())
+}
+
+func (o *PGProperty) UsesAutoUnspecified() bool {
+	return cgo_wxPGProperty_UsesAutoUnspecified(o.Ptr())
 }
 
 func (o *PGProperty) GetBaseName() string {
@@ -53,8 +274,14 @@ func (o *PGProperty) EnableCommonValue(enable bool) {
 	cgo_wxPGProperty_EnableCommonValue(o.Ptr(), enable)
 }
 
-func (o *PGProperty) GetCell(column uint) unsafe.Pointer {
-	return cgo_wxPGProperty_GetCell(o.Ptr(), column)
+func (o *PGProperty) GetCell(column uint) *PGCell {
+	ptr := cgo_wxPGProperty_GetCell(o.Ptr(), column)
+	if ptr == nil {
+		return nil
+	}
+	obj := &PGCell{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *PGProperty) GetDisplayedString() string {
@@ -114,8 +341,14 @@ func (o *PGProperty) GetY() int {
 	return cgo_wxPGProperty_GetY(o.Ptr())
 }
 
-func (o *PGProperty) GetValue() unsafe.Pointer {
-	return cgo_wxPGProperty_GetValue(o.Ptr())
+func (o *PGProperty) GetValue() *Variant {
+	ptr := cgo_wxPGProperty_GetValue(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Variant{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *PGProperty) GetHintText() string {
@@ -177,6 +410,10 @@ func (o *PGProperty) SetName(name string) {
 	wxName := NewWxString(name)
 	defer wxName.Free()
 	cgo_wxPGProperty_SetName(o.Ptr(), wxName.Ptr())
+}
+
+func (o *PGProperty) SetValue(value unsafe.Pointer) {
+	cgo_wxPGProperty_SetValue(o.Ptr(), value)
 }
 
 func (o *PGProperty) GetLabel() string {

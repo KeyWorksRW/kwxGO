@@ -22,8 +22,14 @@ func (o *Frame) Centre(orientation int) {
 	cgo_wxFrame_Centre(o.Ptr(), orientation)
 }
 
-func (o *Frame) GetIcon() unsafe.Pointer {
-	return cgo_wxFrame_GetIcon(o.Ptr())
+func (o *Frame) GetIcon() *Icon {
+	ptr := cgo_wxFrame_GetIcon(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Icon{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *Frame) GetTitle() string {
@@ -90,10 +96,34 @@ func (o *Frame) IsClientAreaChild(child unsafe.Pointer) bool {
 	return cgo_wxFrame_IsClientAreaChild(o.Ptr(), child)
 }
 
+func (o *Frame) DoGiveHelp(text string, show bool) {
+	cgo_wxFrame_DoGiveHelp(o.Ptr(), text, show)
+}
+
+func Frame_UseNativeStatusBar(useNative bool) {
+	cgo_wxFrame_UseNativeStatusBar(useNative)
+}
+
+func Frame_UsesNativeStatusBar() bool {
+	return cgo_wxFrame_UsesNativeStatusBar()
+}
+
 func NewFrame(parent unsafe.Pointer, id int, text string, left int, top int, width int, height int, style int) *Frame {
 	wxText := NewWxString(text)
 	defer wxText.Free()
 	ptr := cgo_wxFrame_Create(parent, id, wxText.Ptr(), left, top, width, height, style)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Frame{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func NewFrameWithBackgroundStyle(parent unsafe.Pointer, id int, text string, left int, top int, width int, height int, style int, backgroundStyle int) *Frame {
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	ptr := cgo_wxFrame_CreateWithBackgroundStyle(parent, id, wxText.Ptr(), left, top, width, height, style, backgroundStyle)
 	if ptr == nil {
 		return nil
 	}

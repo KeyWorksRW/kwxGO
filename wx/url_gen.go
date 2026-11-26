@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type URL struct{ Object }
+type URL struct{ URI }
 
 // URLFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.

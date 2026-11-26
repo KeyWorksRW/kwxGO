@@ -50,3 +50,19 @@ func (o *LogRecordInfo) GetMask() string {
 	return WxStringToGoAndFree(retPtr)
 }
 
+func (o *LogRecordInfo) StoreValue(key string, value string) {
+	wxKey := NewWxString(key)
+	defer wxKey.Free()
+	wxValue := NewWxString(value)
+	defer wxValue.Free()
+	cgo_wxLogRecordInfo_StoreValue(o.Ptr(), wxKey.Ptr(), wxValue.Ptr())
+}
+
+func (o *LogRecordInfo) GetStrValue(key string, value string) bool {
+	wxKey := NewWxString(key)
+	defer wxKey.Free()
+	wxValue := NewWxString(value)
+	defer wxValue.Free()
+	return cgo_wxLogRecordInfo_GetStrValue(o.Ptr(), wxKey.Ptr(), wxValue.Ptr())
+}
+

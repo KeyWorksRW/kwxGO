@@ -37,3 +37,18 @@ func (o *RichTextPlainText) Delete() {
 	cgo_wxRichTextPlainText_Delete(o.Ptr())
 }
 
+func (o *RichTextPlainText) GetText() string {
+	retPtr := cgo_wxRichTextPlainText_GetText(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *RichTextPlainText) SetText(text string) {
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	cgo_wxRichTextPlainText_SetText(o.Ptr(), wxText.Ptr())
+}
+
+func (o *RichTextPlainText) GetFirstLineBreakPosition(pos int) int {
+	return cgo_wxRichTextPlainText_GetFirstLineBreakPosition(o.Ptr(), pos)
+}
+

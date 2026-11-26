@@ -42,3 +42,8 @@ func (o *DataViewToggleRenderer) ShowAsRadio(radio bool) {
 	cgo_wxDataViewToggleRenderer_ShowAsRadio(o.Ptr(), radio)
 }
 
+func DataViewToggleRenderer_GetDefaultType() string {
+	retPtr := cgo_wxDataViewToggleRenderer_GetDefaultType()
+	return CStringToGoAndFree(retPtr)
+}
+

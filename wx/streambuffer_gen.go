@@ -145,6 +145,14 @@ func (o *StreamBuffer) GetStream() unsafe.Pointer {
 	return cgo_wxStreamBuffer_GetStream(o.Ptr())
 }
 
+func (o *StreamBuffer) GetInputStream() unsafe.Pointer {
+	return cgo_wxStreamBuffer_GetInputStream(o.Ptr())
+}
+
+func (o *StreamBuffer) GetOutputStream() unsafe.Pointer {
+	return cgo_wxStreamBuffer_GetOutputStream(o.Ptr())
+}
+
 func (o *StreamBuffer) HasBuffer() bool {
 	return cgo_wxStreamBuffer_HasBuffer(o.Ptr())
 }

@@ -18,6 +18,40 @@ func FontPickerCtrlFromPtr(ptr unsafe.Pointer) *FontPickerCtrl {
 	return obj
 }
 
+func (o *FontPickerCtrl) SetFocusIgnoringChildren() {
+	cgo_wxFontPickerCtrl_SetFocusIgnoringChildren(o.Ptr())
+}
+
+func (o *FontPickerCtrl) GetSelectedColour() *Colour {
+	ptr := cgo_wxFontPickerCtrl_GetSelectedColour(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *FontPickerCtrl) GetMinPointSize() uint {
+	return cgo_wxFontPickerCtrl_GetMinPointSize(o.Ptr())
+}
+
+func (o *FontPickerCtrl) SetMinPointSize(min uint) {
+	cgo_wxFontPickerCtrl_SetMinPointSize(o.Ptr(), min)
+}
+
+func (o *FontPickerCtrl) String2Font(font string) *Font {
+	wxFont := NewWxString(font)
+	defer wxFont.Free()
+	ptr := cgo_wxFontPickerCtrl_String2Font(o.Ptr(), wxFont.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Font{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
 func NewFontPickerCtrl(parent unsafe.Pointer, id int, initial unsafe.Pointer, x int, y int, width int, height int, style int) *FontPickerCtrl {
 	ptr := cgo_wxFontPickerCtrl_Create(parent, id, initial, x, y, width, height, style)
 	if ptr == nil {
@@ -28,8 +62,14 @@ func NewFontPickerCtrl(parent unsafe.Pointer, id int, initial unsafe.Pointer, x 
 	return obj
 }
 
-func (o *FontPickerCtrl) GetSelectedFont() unsafe.Pointer {
-	return cgo_wxFontPickerCtrl_GetSelectedFont(o.Ptr())
+func (o *FontPickerCtrl) GetSelectedFont() *Font {
+	ptr := cgo_wxFontPickerCtrl_GetSelectedFont(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Font{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *FontPickerCtrl) SetSelectedFont(font unsafe.Pointer) {

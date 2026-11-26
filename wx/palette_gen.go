@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type Palette struct{ BaseObject }
+type Palette struct{ GDIObject }
 
 // PaletteFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -63,5 +63,9 @@ func (o *Palette) IsEqual(palette unsafe.Pointer) bool {
 
 func (o *Palette) IsOk() bool {
 	return cgo_wxPalette_IsOk(o.Ptr())
+}
+
+func (o *Palette) GetColoursCount() int {
+	return cgo_wxPalette_GetColoursCount(o.Ptr())
 }
 

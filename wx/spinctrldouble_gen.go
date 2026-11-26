@@ -18,6 +18,35 @@ func SpinCtrlDoubleFromPtr(ptr unsafe.Pointer) *SpinCtrlDouble {
 	return obj
 }
 
+func (o *SpinCtrlDouble) GetSpinButton() unsafe.Pointer {
+	return cgo_wxSpinCtrlDouble_GetSpinButton(o.Ptr())
+}
+
+func (o *SpinCtrlDouble) SetFocusIgnoringChildren() {
+	cgo_wxSpinCtrlDouble_SetFocusIgnoringChildren(o.Ptr())
+}
+
+func (o *SpinCtrlDouble) SetSelection(from int, to int) {
+	cgo_wxSpinCtrlDouble_SetSelection(o.Ptr(), from, to)
+}
+
+func (o *SpinCtrlDouble) GetBase() int {
+	return cgo_wxSpinCtrlDouble_GetBase(o.Ptr())
+}
+
+func (o *SpinCtrlDouble) GetSnapToTicks() bool {
+	return cgo_wxSpinCtrlDouble_GetSnapToTicks(o.Ptr())
+}
+
+func (o *SpinCtrlDouble) GetTextValue() string {
+	retPtr := cgo_wxSpinCtrlDouble_GetTextValue(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *SpinCtrlDouble) SetSnapToTicks(snapToTicks bool) {
+	cgo_wxSpinCtrlDouble_SetSnapToTicks(o.Ptr(), snapToTicks)
+}
+
 func NewSpinCtrlDouble(parent unsafe.Pointer, id int, value string, x int, y int, width int, height int, style int, min float64, max float64, initial float64, inc float64) *SpinCtrlDouble {
 	wxValue := NewWxString(value)
 	defer wxValue.Free()

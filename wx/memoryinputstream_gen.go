@@ -35,3 +35,7 @@ func (o *MemoryInputStream) Delete() {
 	cgo_wxMemoryInputStream_Delete(o.Ptr())
 }
 
+func (o *MemoryInputStream) GetInputStreamBuffer() unsafe.Pointer {
+	return cgo_wxMemoryInputStream_GetInputStreamBuffer(o.Ptr())
+}
+

@@ -35,6 +35,10 @@ func (o *KwxAppConsole) Delete() {
 	cgo_kwxAppConsole_Delete(o.Ptr())
 }
 
+func (o *KwxAppConsole) SetOnOnInit(pFunction unsafe.Pointer) {
+	cgo_kwxAppConsole_SetOnOnInit(o.Ptr(), pFunction)
+}
+
 func (o *KwxAppConsole) SetOnOnCmdLineParsed(pFunction unsafe.Pointer) {
 	cgo_kwxAppConsole_SetOnOnCmdLineParsed(o.Ptr(), pFunction)
 }

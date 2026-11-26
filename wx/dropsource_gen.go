@@ -49,3 +49,7 @@ func (o *DropSource) Delete() {
 	cgo_DropSource_Delete(o.Ptr())
 }
 
+func (o *DropSource) GetDataObject() unsafe.Pointer {
+	return cgo_wxDropSource_GetDataObject(o.Ptr())
+}
+

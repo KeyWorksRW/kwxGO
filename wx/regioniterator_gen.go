@@ -82,3 +82,11 @@ func (o *RegionIterator) ResetToRegion(region unsafe.Pointer) {
 	cgo_wxRegionIterator_ResetToRegion(o.Ptr(), region)
 }
 
+func (o *RegionIterator) GetW() int {
+	return cgo_wxRegionIterator_GetW(o.Ptr())
+}
+
+func (o *RegionIterator) GetH() int {
+	return cgo_wxRegionIterator_GetH(o.Ptr())
+}
+

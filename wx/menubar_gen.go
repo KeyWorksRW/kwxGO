@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type MenuBar struct{ EvtHandler }
+type MenuBar struct{ Window }
 
 // MenuBarFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -34,6 +34,14 @@ func (o *MenuBar) Detach() {
 	cgo_wxMenuBar_Detach(o.Ptr())
 }
 
+func (o *MenuBar) GetHMenu() unsafe.Pointer {
+	return cgo_wxMenuBar_GetHMenu(o.Ptr())
+}
+
+func (o *MenuBar) RebuildAccelTable() {
+	cgo_wxMenuBar_RebuildAccelTable(o.Ptr())
+}
+
 func (o *MenuBar) Append(menu unsafe.Pointer, title string) int {
 	wxTitle := NewWxString(title)
 	defer wxTitle.Free()
@@ -58,7 +66,7 @@ func (o *MenuBar) DeletePointer() {
 	cgo_wxMenuBar_DeletePointer(o.Ptr())
 }
 
-func (o *MenuBar) Enable(enable bool) int {
+func (o *MenuBar) Enable(enable bool) bool {
 	return cgo_wxMenuBar_Enable(o.Ptr(), enable)
 }
 

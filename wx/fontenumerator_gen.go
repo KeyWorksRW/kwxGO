@@ -18,6 +18,16 @@ func FontEnumeratorFromPtr(ptr unsafe.Pointer) *FontEnumerator {
 	return obj
 }
 
+func FontEnumerator_GetFacenames(encoding int, fixed_width_only bool) *ArrayString {
+	ptr := cgo_wxFontEnumerator_GetFacenames(encoding, fixed_width_only)
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayString{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
 func NewFontEnumerator(pObject unsafe.Pointer, pFunction unsafe.Pointer) *FontEnumerator {
 	ptr := cgo_wxFontEnumerator_Create(pObject, pFunction)
 	if ptr == nil {
@@ -33,6 +43,26 @@ func (o *FontEnumerator) Delete() {
 		return
 	}
 	cgo_wxFontEnumerator_Delete(o.Ptr())
+}
+
+func (o *FontEnumerator) SetOnFacename(pFunction unsafe.Pointer) {
+	cgo_wxFontEnumerator_SetOnFacename(o.Ptr(), pFunction)
+}
+
+func (o *FontEnumerator) SetOnFontEncoding(pFunction unsafe.Pointer) {
+	cgo_wxFontEnumerator_SetOnFontEncoding(o.Ptr(), pFunction)
+}
+
+func (o *FontEnumerator) SetOnFacenameWithData(pFunction unsafe.Pointer, data unsafe.Pointer) {
+	cgo_wxFontEnumerator_SetOnFacenameWithData(o.Ptr(), pFunction, data)
+}
+
+func (o *FontEnumerator) SetOnFontEncodingWithData(pFunction unsafe.Pointer, data unsafe.Pointer) {
+	cgo_wxFontEnumerator_SetOnFontEncodingWithData(o.Ptr(), pFunction, data)
+}
+
+func (o *FontEnumerator) SetHookResult(keepGoing bool) {
+	cgo_wxFontEnumerator_SetHookResult(o.Ptr(), keepGoing)
 }
 
 func (o *FontEnumerator) EnumerateEncodings(facename string) bool {
@@ -63,5 +93,41 @@ func (o *FontEnumerator) EnumerateEncodingsToArray(facename string, out unsafe.P
 	wxFacename := NewWxString(facename)
 	defer wxFacename.Free()
 	return cgo_wxFontEnumerator_EnumerateEncodingsToArray(o.Ptr(), wxFacename.Ptr(), out)
+}
+
+func FontEnumerator_GetEncodings(facename string) *ArrayString {
+	wxFacename := NewWxString(facename)
+	defer wxFacename.Free()
+	ptr := cgo_wxFontEnumerator_GetEncodings(wxFacename.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayString{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func FontEnumerator_InvalidateCache() {
+	cgo_wxFontEnumerator_InvalidateCache()
+}
+
+func FontEnumerator_IsValidFacename(facename string) bool {
+	wxFacename := NewWxString(facename)
+	defer wxFacename.Free()
+	return cgo_wxFontEnumerator_IsValidFacename(wxFacename.Ptr())
+}
+
+func (o *FontEnumerator) OnFacename(facename string) bool {
+	wxFacename := NewWxString(facename)
+	defer wxFacename.Free()
+	return cgo_wxFontEnumerator_OnFacename(o.Ptr(), wxFacename.Ptr())
+}
+
+func (o *FontEnumerator) OnFontEncoding(facename string, encoding string) bool {
+	wxFacename := NewWxString(facename)
+	defer wxFacename.Free()
+	wxEncoding := NewWxString(encoding)
+	defer wxEncoding.Free()
+	return cgo_wxFontEnumerator_OnFontEncoding(o.Ptr(), wxFacename.Ptr(), wxEncoding.Ptr())
 }
 

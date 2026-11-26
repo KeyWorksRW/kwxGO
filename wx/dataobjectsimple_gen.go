@@ -35,8 +35,14 @@ func (o *DataObjectSimple) Delete() {
 	cgo_wxDataObjectSimple_Delete(o.Ptr())
 }
 
-func (o *DataObjectSimple) GetFormat() unsafe.Pointer {
-	return cgo_wxDataObjectSimple_GetFormat(o.Ptr())
+func (o *DataObjectSimple) GetFormat() *DataFormat {
+	ptr := cgo_wxDataObjectSimple_GetFormat(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &DataFormat{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *DataObjectSimple) SetFormat(format unsafe.Pointer) {

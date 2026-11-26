@@ -22,8 +22,14 @@ func SystemSettings_GetColour(index int, ref unsafe.Pointer) {
 	cgo_wxSystemSettings_GetColour(index, ref)
 }
 
-func SystemSettings_GetAppearance() unsafe.Pointer {
-	return cgo_wxSystemSettings_GetAppearance()
+func SystemSettings_GetAppearance() *SystemAppearance {
+	ptr := cgo_wxSystemSettings_GetAppearance()
+	if ptr == nil {
+		return nil
+	}
+	obj := &SystemAppearance{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func SystemSettings_GetFont(index int, ref unsafe.Pointer) {
@@ -38,7 +44,17 @@ func SystemSettings_GetScreenType() int {
 	return cgo_wxSystemSettings_GetScreenType()
 }
 
-func SystemSettings_SelectLightDark(colForLight unsafe.Pointer, colForDark unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxSystemSettings_SelectLightDark(colForLight, colForDark)
+func SystemSettings_SetScreenType(screen int) {
+	cgo_wxSystemSettings_SetScreenType(screen)
+}
+
+func SystemSettings_SelectLightDark(colForLight unsafe.Pointer, colForDark unsafe.Pointer) *Colour {
+	ptr := cgo_wxSystemSettings_SelectLightDark(colForLight, colForDark)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 

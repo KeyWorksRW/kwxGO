@@ -42,3 +42,59 @@ func (o *TextInputStream) ReadLine() string {
 	return WxStringToGoAndFree(retPtr)
 }
 
+func (o *TextInputStream) GetInputStream() unsafe.Pointer {
+	return cgo_wxTextInputStream_GetInputStream(o.Ptr())
+}
+
+func (o *TextInputStream) GetStringSeparators() string {
+	retPtr := cgo_wxTextInputStream_GetStringSeparators(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *TextInputStream) SetStringSeparators(separators string) {
+	wxSeparators := NewWxString(separators)
+	defer wxSeparators.Free()
+	cgo_wxTextInputStream_SetStringSeparators(o.Ptr(), wxSeparators.Ptr())
+}
+
+func (o *TextInputStream) Read16(base int) uint16 {
+	return cgo_wxTextInputStream_Read16(o.Ptr(), base)
+}
+
+func (o *TextInputStream) Read16S(base int) int16 {
+	return cgo_wxTextInputStream_Read16S(o.Ptr(), base)
+}
+
+func (o *TextInputStream) Read32(base int) uint32 {
+	return cgo_wxTextInputStream_Read32(o.Ptr(), base)
+}
+
+func (o *TextInputStream) Read32S(base int) int32 {
+	return cgo_wxTextInputStream_Read32S(o.Ptr(), base)
+}
+
+func (o *TextInputStream) Read64(base int) int64 {
+	return cgo_wxTextInputStream_Read64(o.Ptr(), base)
+}
+
+func (o *TextInputStream) Read64S(base int) int64 {
+	return cgo_wxTextInputStream_Read64S(o.Ptr(), base)
+}
+
+func (o *TextInputStream) Read8(base int) uint8 {
+	return cgo_wxTextInputStream_Read8(o.Ptr(), base)
+}
+
+func (o *TextInputStream) Read8S(base int) int8 {
+	return cgo_wxTextInputStream_Read8S(o.Ptr(), base)
+}
+
+func (o *TextInputStream) ReadDouble() float64 {
+	return cgo_wxTextInputStream_ReadDouble(o.Ptr())
+}
+
+func (o *TextInputStream) ReadWord() string {
+	retPtr := cgo_wxTextInputStream_ReadWord(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+

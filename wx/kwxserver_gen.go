@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type KwxServer struct{ BaseObject }
+type KwxServer struct{ Server }
 
 // KwxServerFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.

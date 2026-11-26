@@ -64,6 +64,66 @@ func (o *PropertyGridPage) RefreshProperty(property unsafe.Pointer) {
 	cgo_wxPropertyGridPage_RefreshProperty(o.Ptr(), property)
 }
 
+func (o *PropertyGridPage) CheckColumnWidths(width_change int) {
+	cgo_wxPropertyGridPage_CheckColumnWidths(o.Ptr(), width_change)
+}
+
+func (o *PropertyGridPage) EnableCategories(enable bool) bool {
+	return cgo_wxPropertyGridPage_EnableCategories(o.Ptr(), enable)
+}
+
+func (o *PropertyGridPage) EnsureVirtualHeight() {
+	cgo_wxPropertyGridPage_EnsureVirtualHeight(o.Ptr())
+}
+
+func (o *PropertyGridPage) GetActualVirtualHeight() uint {
+	return cgo_wxPropertyGridPage_GetActualVirtualHeight(o.Ptr())
+}
+
+func (o *PropertyGridPage) GetColumnCount() uint {
+	return cgo_wxPropertyGridPage_GetColumnCount(o.Ptr())
+}
+
+func (o *PropertyGridPage) GetColumnMinWidth(column int) int {
+	return cgo_wxPropertyGridPage_GetColumnMinWidth(o.Ptr(), column)
+}
+
+func (o *PropertyGridPage) GetColumnWidth(column uint) int {
+	return cgo_wxPropertyGridPage_GetColumnWidth(o.Ptr(), column)
+}
+
+func (o *PropertyGridPage) GetGrid() unsafe.Pointer {
+	return cgo_wxPropertyGridPage_GetGrid(o.Ptr())
+}
+
+func (o *PropertyGridPage) GetLastItem(flags int) unsafe.Pointer {
+	return cgo_wxPropertyGridPage_GetLastItem(o.Ptr(), flags)
+}
+
+func (o *PropertyGridPage) GetVirtualHeight() uint {
+	return cgo_wxPropertyGridPage_GetVirtualHeight(o.Ptr())
+}
+
+func (o *PropertyGridPage) GetVirtualWidth() int {
+	return cgo_wxPropertyGridPage_GetVirtualWidth(o.Ptr())
+}
+
+func (o *PropertyGridPage) IsDisplayed() bool {
+	return cgo_wxPropertyGridPage_IsDisplayed(o.Ptr())
+}
+
+func (o *PropertyGridPage) IsInNonCatMode() bool {
+	return cgo_wxPropertyGridPage_IsInNonCatMode(o.Ptr())
+}
+
+func (o *PropertyGridPage) VirtualHeightChanged() {
+	cgo_wxPropertyGridPage_VirtualHeightChanged(o.Ptr())
+}
+
+func (o *PropertyGridPage) DoInsert(parent unsafe.Pointer, index int, property unsafe.Pointer) unsafe.Pointer {
+	return cgo_wxPropertyGridPage_DoInsert(o.Ptr(), parent, index, property)
+}
+
 func (o *PropertyGridPage) Clear() {
 	cgo_wxPropertyGridPage_Clear(o.Ptr())
 }

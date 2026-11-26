@@ -39,7 +39,7 @@ func (o *Image) CreateFromXPMData(data unsafe.Pointer) bool {
 	return cgo_wxImage_CreateFromXPMData(o.Ptr(), data)
 }
 
-func (o *Image) GetAlpha(x int, y int) int {
+func (o *Image) GetAlpha(x int, y int) uint8 {
 	return cgo_wxImage_GetAlpha(o.Ptr(), x, y)
 }
 
@@ -47,68 +47,158 @@ func (o *Image) Clear(value int) {
 	cgo_wxImage_Clear(o.Ptr(), value)
 }
 
-func (o *Image) Size(width int, height int, x int, y int, r int, g int, b int) unsafe.Pointer {
-	return cgo_wxImage_Size(o.Ptr(), width, height, x, y, r, g, b)
+func (o *Image) Size(width int, height int, x int, y int, r int, g int, b int) *Image {
+	ptr := cgo_wxImage_Size(o.Ptr(), width, height, x, y, r, g, b)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Image{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *Image) ResampleNearest(width int, height int) unsafe.Pointer {
-	return cgo_wxImage_ResampleNearest(o.Ptr(), width, height)
+func (o *Image) ResampleNearest(width int, height int) *Image {
+	ptr := cgo_wxImage_ResampleNearest(o.Ptr(), width, height)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Image{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *Image) ResampleBox(width int, height int) unsafe.Pointer {
-	return cgo_wxImage_ResampleBox(o.Ptr(), width, height)
+func (o *Image) ResampleBox(width int, height int) *Image {
+	ptr := cgo_wxImage_ResampleBox(o.Ptr(), width, height)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Image{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *Image) ResampleBilinear(width int, height int) unsafe.Pointer {
-	return cgo_wxImage_ResampleBilinear(o.Ptr(), width, height)
+func (o *Image) ResampleBilinear(width int, height int) *Image {
+	ptr := cgo_wxImage_ResampleBilinear(o.Ptr(), width, height)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Image{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *Image) ResampleBicubic(width int, height int) unsafe.Pointer {
-	return cgo_wxImage_ResampleBicubic(o.Ptr(), width, height)
+func (o *Image) ResampleBicubic(width int, height int) *Image {
+	ptr := cgo_wxImage_ResampleBicubic(o.Ptr(), width, height)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Image{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *Image) Blur(radius int) unsafe.Pointer {
-	return cgo_wxImage_Blur(o.Ptr(), radius)
+func (o *Image) Blur(radius int) *Image {
+	ptr := cgo_wxImage_Blur(o.Ptr(), radius)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Image{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *Image) BlurHorizontal(radius int) unsafe.Pointer {
-	return cgo_wxImage_BlurHorizontal(o.Ptr(), radius)
+func (o *Image) BlurHorizontal(radius int) *Image {
+	ptr := cgo_wxImage_BlurHorizontal(o.Ptr(), radius)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Image{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *Image) BlurVertical(radius int) unsafe.Pointer {
-	return cgo_wxImage_BlurVertical(o.Ptr(), radius)
+func (o *Image) BlurVertical(radius int) *Image {
+	ptr := cgo_wxImage_BlurVertical(o.Ptr(), radius)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Image{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *Image) ShrinkBy(xFactor int, yFactor int) unsafe.Pointer {
-	return cgo_wxImage_ShrinkBy(o.Ptr(), xFactor, yFactor)
+func (o *Image) ShrinkBy(xFactor int, yFactor int) *Image {
+	ptr := cgo_wxImage_ShrinkBy(o.Ptr(), xFactor, yFactor)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Image{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *Image) Resize(width int, height int, x int, y int, r int, g int, b int) {
 	cgo_wxImage_Resize(o.Ptr(), width, height, x, y, r, g, b)
 }
 
-func (o *Image) Rotate180() unsafe.Pointer {
-	return cgo_wxImage_Rotate180(o.Ptr())
+func (o *Image) Rotate180() *Image {
+	ptr := cgo_wxImage_Rotate180(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Image{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *Image) ConvertToGreyscale() unsafe.Pointer {
-	return cgo_wxImage_ConvertToGreyscale(o.Ptr())
+func (o *Image) ConvertToGreyscale() *Image {
+	ptr := cgo_wxImage_ConvertToGreyscale(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Image{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *Image) ConvertToGreyscaleEx(weightR float64, weightG float64, weightB float64) unsafe.Pointer {
-	return cgo_wxImage_ConvertToGreyscaleEx(o.Ptr(), weightR, weightG, weightB)
+func (o *Image) ConvertToGreyscaleEx(weightR float64, weightG float64, weightB float64) *Image {
+	ptr := cgo_wxImage_ConvertToGreyscaleEx(o.Ptr(), weightR, weightG, weightB)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Image{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *Image) ConvertToMono(r int, g int, b int) unsafe.Pointer {
-	return cgo_wxImage_ConvertToMono(o.Ptr(), r, g, b)
+func (o *Image) ConvertToMono(r int, g int, b int) *Image {
+	ptr := cgo_wxImage_ConvertToMono(o.Ptr(), r, g, b)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Image{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *Image) ConvertToDisabled(brightness byte) unsafe.Pointer {
-	return cgo_wxImage_ConvertToDisabled(o.Ptr(), brightness)
+func (o *Image) ConvertToDisabled(brightness byte) *Image {
+	ptr := cgo_wxImage_ConvertToDisabled(o.Ptr(), brightness)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Image{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *Image) ChangeLightness(alpha int) unsafe.Pointer {
-	return cgo_wxImage_ChangeLightness(o.Ptr(), alpha)
+func (o *Image) ChangeLightness(alpha int) *Image {
+	ptr := cgo_wxImage_ChangeLightness(o.Ptr(), alpha)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Image{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *Image) SetRGBRect(x int, y int, width int, height int, r int, g int, b int) {
@@ -234,8 +324,14 @@ func (o *Image) HasPalette() bool {
 	return cgo_wxImage_HasPalette(o.Ptr())
 }
 
-func (o *Image) GetPalette() unsafe.Pointer {
-	return cgo_wxImage_GetPalette(o.Ptr())
+func (o *Image) GetPalette() *Palette {
+	ptr := cgo_wxImage_GetPalette(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Palette{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *Image) SetPalette(palette unsafe.Pointer) {
@@ -488,7 +584,7 @@ func (o *Image) GetOption(name string) string {
 	return WxStringToGoAndFree(retPtr)
 }
 
-func (o *Image) GetOptionInt(name string) bool {
+func (o *Image) GetOptionInt(name string) int {
 	wxName := NewWxString(name)
 	defer wxName.Free()
 	return cgo_wxImage_GetOptionInt(o.Ptr(), wxName.Ptr())
@@ -498,6 +594,14 @@ func (o *Image) HasOption(name string) bool {
 	wxName := NewWxString(name)
 	defer wxName.Free()
 	return cgo_wxImage_HasOption(o.Ptr(), wxName.Ptr())
+}
+
+func Image_HSVtoRGB(hue float64, saturation float64, value float64, red unsafe.Pointer, green unsafe.Pointer, blue unsafe.Pointer) {
+	cgo_wxImage_HSVtoRGB(hue, saturation, value, red, green, blue)
+}
+
+func Image_RGBtoHSV(red int, green int, blue int, hue unsafe.Pointer, saturation unsafe.Pointer, value unsafe.Pointer) {
+	cgo_wxImage_RGBtoHSV(red, green, blue, hue, saturation, value)
 }
 
 func (o *Image) Initialize(width int, height int, clear bool) {
@@ -524,6 +628,10 @@ func (o *Image) Mirror(horizontally int, image unsafe.Pointer) {
 
 func (o *Image) IsOk() bool {
 	return cgo_wxImage_IsOk(o.Ptr())
+}
+
+func (o *Image) Ok() bool {
+	return cgo_wxImage_Ok(o.Ptr())
 }
 
 func (o *Image) Paste(image unsafe.Pointer, x int, y int, alphaBlend int) {

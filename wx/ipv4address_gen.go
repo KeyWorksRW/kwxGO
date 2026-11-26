@@ -43,3 +43,48 @@ func (o *IPV4address) BroadcastAddress() bool {
 	return cgo_wxIPV4address_BroadcastAddress(o.Ptr())
 }
 
+func (o *IPV4address) Hostname() string {
+	retPtr := cgo_wxIPV4address_Hostname(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *IPV4address) HostnameSet(hostname string) bool {
+	wxHostname := NewWxString(hostname)
+	defer wxHostname.Free()
+	return cgo_wxIPV4address_HostnameSet(o.Ptr(), wxHostname.Ptr())
+}
+
+func (o *IPV4address) Service() uint16 {
+	return cgo_wxIPV4address_Service(o.Ptr())
+}
+
+func (o *IPV4address) ServiceSetPort(service uint16) bool {
+	return cgo_wxIPV4address_ServiceSetPort(o.Ptr(), service)
+}
+
+func (o *IPV4address) IPAddress() string {
+	retPtr := cgo_wxIPV4address_IPAddress(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *IPV4address) AnyAddress() bool {
+	return cgo_wxIPV4address_AnyAddress(o.Ptr())
+}
+
+func (o *IPV4address) LocalHost() bool {
+	return cgo_wxIPV4address_LocalHost(o.Ptr())
+}
+
+func (o *IPV4address) OrigHostname() string {
+	retPtr := cgo_wxIPV4address_OrigHostname(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *IPV4address) IsLocalHost() bool {
+	return cgo_wxIPV4address_IsLocalHost(o.Ptr())
+}
+
+func (o *IPV4address) Type() int {
+	return cgo_wxIPV4address_Type(o.Ptr())
+}
+

@@ -92,6 +92,26 @@ func (o *TreeCtrl) EnableBellOnNoMatch(on bool) {
 	cgo_wxTreeCtrl_EnableBellOnNoMatch(o.Ptr(), on)
 }
 
+func (o *TreeCtrl) EnableSystemTheme(enable bool) {
+	cgo_wxTreeCtrl_EnableSystemTheme(o.Ptr(), enable)
+}
+
+func (o *TreeCtrl) IsSystemThemeDisabled() bool {
+	return cgo_wxTreeCtrl_IsSystemThemeDisabled(o.Ptr())
+}
+
+func (o *TreeCtrl) GetQuickBestSize() bool {
+	return cgo_wxTreeCtrl_GetQuickBestSize(o.Ptr())
+}
+
+func (o *TreeCtrl) SetQuickBestSize(quick bool) {
+	cgo_wxTreeCtrl_SetQuickBestSize(o.Ptr(), quick)
+}
+
+func (o *TreeCtrl) TakeOwnership() {
+	cgo_wxTreeCtrl_TakeOwnership(o.Ptr())
+}
+
 func (o *TreeCtrl) AddRoot(text string, image int, selectedImage int, data unsafe.Pointer, item unsafe.Pointer) {
 	wxText := NewWxString(text)
 	defer wxText.Free()
@@ -428,15 +448,33 @@ func (o *TreeCtrl) SetItemState(item unsafe.Pointer, state int) {
 	cgo_wxTreeCtrl_SetItemState(o.Ptr(), item, state)
 }
 
-func (o *TreeCtrl) GetItemTextColour(item unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxTreeCtrl_GetItemTextColour(o.Ptr(), item)
+func (o *TreeCtrl) GetItemTextColour(item unsafe.Pointer) *Colour {
+	ptr := cgo_wxTreeCtrl_GetItemTextColour(o.Ptr(), item)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *TreeCtrl) GetItemBackgroundColour(item unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxTreeCtrl_GetItemBackgroundColour(o.Ptr(), item)
+func (o *TreeCtrl) GetItemBackgroundColour(item unsafe.Pointer) *Colour {
+	ptr := cgo_wxTreeCtrl_GetItemBackgroundColour(o.Ptr(), item)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *TreeCtrl) GetItemFont(item unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxTreeCtrl_GetItemFont(o.Ptr(), item)
+func (o *TreeCtrl) GetItemFont(item unsafe.Pointer) *Font {
+	ptr := cgo_wxTreeCtrl_GetItemFont(o.Ptr(), item)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Font{}
+	obj.SetPtr(ptr)
+	return obj
 }
 

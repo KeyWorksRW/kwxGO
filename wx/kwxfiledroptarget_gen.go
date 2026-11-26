@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type KwxFileDropTarget struct{ BaseObject }
+type KwxFileDropTarget struct{ FileDropTarget }
 
 // KwxFileDropTargetFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.

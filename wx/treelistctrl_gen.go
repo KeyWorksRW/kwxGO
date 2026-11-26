@@ -32,6 +32,10 @@ func (o *TreeListCtrl) SetItemData(item unsafe.Pointer, data unsafe.Pointer) {
 	cgo_wxTreeListCtrl_SetItemData(o.Ptr(), item, data)
 }
 
+func (o *TreeListCtrl) SetItemComparator(comparator unsafe.Pointer) {
+	cgo_wxTreeListCtrl_SetItemComparator(o.Ptr(), comparator)
+}
+
 func NewTreeListCtrl(parent unsafe.Pointer, id int, x int, y int, width int, height int, style int) *TreeListCtrl {
 	ptr := cgo_wxTreeListCtrl_Create(parent, id, x, y, width, height, style)
 	if ptr == nil {
@@ -217,5 +221,21 @@ func (o *TreeListCtrl) GetView() unsafe.Pointer {
 
 func (o *TreeListCtrl) GetDataView() unsafe.Pointer {
 	return cgo_wxTreeListCtrl_GetDataView(o.Ptr())
+}
+
+func (o *TreeListCtrl) GetImageCount() int {
+	return cgo_wxTreeListCtrl_GetImageCount(o.Ptr())
+}
+
+func (o *TreeListCtrl) GetImageList() unsafe.Pointer {
+	return cgo_wxTreeListCtrl_GetImageList(o.Ptr())
+}
+
+func (o *TreeListCtrl) HasImages() bool {
+	return cgo_wxTreeListCtrl_HasImages(o.Ptr())
+}
+
+func (o *TreeListCtrl) TakeOwnership() {
+	cgo_wxTreeListCtrl_TakeOwnership(o.Ptr())
 }
 

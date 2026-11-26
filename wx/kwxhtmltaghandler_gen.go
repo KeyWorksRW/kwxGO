@@ -43,3 +43,21 @@ func (o *KwxHtmlTagHandler) SetOnHandleTag(pFunction unsafe.Pointer) {
 	cgo_kwxHtmlTagHandler_SetOnHandleTag(o.Ptr(), pFunction)
 }
 
+func (o *KwxHtmlTagHandler) SetSupportedTags(tags string) {
+	wxTags := NewWxString(tags)
+	defer wxTags.Free()
+	cgo_kwxHtmlTagHandler_SetSupportedTags(o.Ptr(), wxTags.Ptr())
+}
+
+func (o *KwxHtmlTagHandler) SetOnHandleTagWithData(pFunction unsafe.Pointer, data unsafe.Pointer) {
+	cgo_kwxHtmlTagHandler_SetOnHandleTagWithData(o.Ptr(), pFunction, data)
+}
+
+func (o *KwxHtmlTagHandler) SetHandleTagResult(result int) {
+	cgo_kwxHtmlTagHandler_SetHandleTagResult(o.Ptr(), result)
+}
+
+func (o *KwxHtmlTagHandler) GetParser() unsafe.Pointer {
+	return cgo_kwxHtmlTagHandler_GetParser(o.Ptr())
+}
+

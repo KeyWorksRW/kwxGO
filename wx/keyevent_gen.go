@@ -83,3 +83,43 @@ func (o *KeyEvent) ShiftDown() bool {
 	return cgo_wxKeyEvent_ShiftDown(o.Ptr())
 }
 
+func (o *KeyEvent) GetPositionLong(x unsafe.Pointer, y unsafe.Pointer) {
+	cgo_wxKeyEvent_GetPositionLong(o.Ptr(), x, y)
+}
+
+func (o *KeyEvent) CmdDown() bool {
+	return cgo_wxKeyEvent_CmdDown(o.Ptr())
+}
+
+func (o *KeyEvent) HasAnyModifiers() bool {
+	return cgo_wxKeyEvent_HasAnyModifiers(o.Ptr())
+}
+
+func (o *KeyEvent) RawControlDown() bool {
+	return cgo_wxKeyEvent_RawControlDown(o.Ptr())
+}
+
+func (o *KeyEvent) SetAltDown(down bool) {
+	cgo_wxKeyEvent_SetAltDown(o.Ptr(), down)
+}
+
+func (o *KeyEvent) SetControlDown(down bool) {
+	cgo_wxKeyEvent_SetControlDown(o.Ptr(), down)
+}
+
+func (o *KeyEvent) SetMetaDown(down bool) {
+	cgo_wxKeyEvent_SetMetaDown(o.Ptr(), down)
+}
+
+func (o *KeyEvent) SetRawControlDown(down bool) {
+	cgo_wxKeyEvent_SetRawControlDown(o.Ptr(), down)
+}
+
+func (o *KeyEvent) SetShiftDown(down bool) {
+	cgo_wxKeyEvent_SetShiftDown(o.Ptr(), down)
+}
+
+func (o *KeyEvent) SetUnicodeChar(uc int) {
+	cgo_wxKeyEvent_SetUnicodeChar(o.Ptr(), uc)
+}
+

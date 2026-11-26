@@ -45,3 +45,21 @@ func (o *FileInputStream) IsOk() bool {
 	return cgo_wxFileInputStream_IsOk(o.Ptr())
 }
 
+func NewFileInputStreamFromFd(file_descriptor int) *FileInputStream {
+	ptr := cgo_wxFileInputStream_CreateFromFd(file_descriptor)
+	if ptr == nil {
+		return nil
+	}
+	obj := &FileInputStream{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *FileInputStream) Ok() bool {
+	return cgo_wxFileInputStream_Ok(o.Ptr())
+}
+
+func (o *FileInputStream) GetFile() unsafe.Pointer {
+	return cgo_wxFileInputStream_GetFile(o.Ptr())
+}
+

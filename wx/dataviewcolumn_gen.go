@@ -41,8 +41,14 @@ func (o *DataViewColumn) SetTitle(title string) {
 	cgo_wxDataViewColumn_SetTitle(o.Ptr(), wxTitle.Ptr())
 }
 
-func (o *DataViewColumn) GetBitmapBundle() unsafe.Pointer {
-	return cgo_wxDataViewColumn_GetBitmapBundle(o.Ptr())
+func (o *DataViewColumn) GetBitmapBundle() *BitmapBundle {
+	ptr := cgo_wxDataViewColumn_GetBitmapBundle(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &BitmapBundle{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *DataViewColumn) SetBitmap(bitmap unsafe.Pointer) {
@@ -147,5 +153,39 @@ func (o *DataViewColumn) GetModelColumn() uint {
 
 func (o *DataViewColumn) GetRenderer() unsafe.Pointer {
 	return cgo_wxDataViewColumn_GetRenderer(o.Ptr())
+}
+
+func (o *DataViewColumn) ClearFlag(flag int) {
+	cgo_wxDataViewColumn_ClearFlag(o.Ptr(), flag)
+}
+
+func (o *DataViewColumn) HasFlag(flag int) bool {
+	return cgo_wxDataViewColumn_HasFlag(o.Ptr(), flag)
+}
+
+func (o *DataViewColumn) ToggleFlag(flag int) {
+	cgo_wxDataViewColumn_ToggleFlag(o.Ptr(), flag)
+}
+
+func (o *DataViewColumn) ToggleSortOrder() {
+	cgo_wxDataViewColumn_ToggleSortOrder(o.Ptr())
+}
+
+func (o *DataViewColumn) GetOwner() unsafe.Pointer {
+	return cgo_wxDataViewColumn_GetOwner(o.Ptr())
+}
+
+func (o *DataViewColumn) GetBitmap() *Bitmap {
+	ptr := cgo_wxDataViewColumn_GetBitmap(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *DataViewColumn) WXGetSpecifiedWidth() int {
+	return cgo_wxDataViewColumn_WXGetSpecifiedWidth(o.Ptr())
 }
 

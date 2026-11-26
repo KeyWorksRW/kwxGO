@@ -69,3 +69,29 @@ func (o *ArchiveClassFactory) GetNext() unsafe.Pointer {
 	return cgo_wxArchiveClassFactory_GetNext(o.Ptr())
 }
 
+func (o *ArchiveClassFactory) NewStream(stream unsafe.Pointer) *ArchiveOutputStream {
+	ptr := cgo_wxArchiveClassFactory_NewStream(o.Ptr(), stream)
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArchiveOutputStream{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *ArchiveClassFactory) PushFront() {
+	cgo_wxArchiveClassFactory_PushFront(o.Ptr())
+}
+
+func (o *ArchiveClassFactory) Remove() {
+	cgo_wxArchiveClassFactory_Remove(o.Ptr())
+}
+
+func (o *ArchiveClassFactory) UnShare() {
+	cgo_wxArchiveClassFactory_UnShare(o.Ptr())
+}
+
+func (o *ArchiveClassFactory) GetClassInfo() unsafe.Pointer {
+	return cgo_wxArchiveClassFactory_GetClassInfo(o.Ptr())
+}
+

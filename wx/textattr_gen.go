@@ -169,3 +169,339 @@ func (o *TextAttr) GetTabs() *ArrayInt {
 	return obj
 }
 
+func (o *TextAttr) AddFlag(flag int) {
+	cgo_wxTextAttr_AddFlag(o.Ptr(), flag)
+}
+
+func (o *TextAttr) GetBulletFont() string {
+	retPtr := cgo_wxTextAttr_GetBulletFont(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *TextAttr) GetBulletName() string {
+	retPtr := cgo_wxTextAttr_GetBulletName(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *TextAttr) GetBulletNumber() int {
+	return cgo_wxTextAttr_GetBulletNumber(o.Ptr())
+}
+
+func (o *TextAttr) GetBulletStyle() int {
+	return cgo_wxTextAttr_GetBulletStyle(o.Ptr())
+}
+
+func (o *TextAttr) GetBulletText() string {
+	retPtr := cgo_wxTextAttr_GetBulletText(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *TextAttr) GetCharacterStyleName() string {
+	retPtr := cgo_wxTextAttr_GetCharacterStyleName(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *TextAttr) GetFlags() int {
+	return cgo_wxTextAttr_GetFlags(o.Ptr())
+}
+
+func (o *TextAttr) GetFontEncoding() int {
+	return cgo_wxTextAttr_GetFontEncoding(o.Ptr())
+}
+
+func (o *TextAttr) GetFontFaceName() string {
+	retPtr := cgo_wxTextAttr_GetFontFaceName(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *TextAttr) GetFontFamily() int {
+	return cgo_wxTextAttr_GetFontFamily(o.Ptr())
+}
+
+func (o *TextAttr) GetFontSize() int {
+	return cgo_wxTextAttr_GetFontSize(o.Ptr())
+}
+
+func (o *TextAttr) GetFontStrikethrough() bool {
+	return cgo_wxTextAttr_GetFontStrikethrough(o.Ptr())
+}
+
+func (o *TextAttr) GetFontStyle() int {
+	return cgo_wxTextAttr_GetFontStyle(o.Ptr())
+}
+
+func (o *TextAttr) GetFontUnderlined() bool {
+	return cgo_wxTextAttr_GetFontUnderlined(o.Ptr())
+}
+
+func (o *TextAttr) GetFontWeight() int {
+	return cgo_wxTextAttr_GetFontWeight(o.Ptr())
+}
+
+func (o *TextAttr) GetLeftSubIndent() int {
+	return cgo_wxTextAttr_GetLeftSubIndent(o.Ptr())
+}
+
+func (o *TextAttr) GetLineSpacing() int {
+	return cgo_wxTextAttr_GetLineSpacing(o.Ptr())
+}
+
+func (o *TextAttr) GetListStyleName() string {
+	retPtr := cgo_wxTextAttr_GetListStyleName(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *TextAttr) GetOutlineLevel() int {
+	return cgo_wxTextAttr_GetOutlineLevel(o.Ptr())
+}
+
+func (o *TextAttr) GetParagraphSpacingBefore() int {
+	return cgo_wxTextAttr_GetParagraphSpacingBefore(o.Ptr())
+}
+
+func (o *TextAttr) GetParagraphStyleName() string {
+	retPtr := cgo_wxTextAttr_GetParagraphStyleName(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *TextAttr) GetRightIndent() int {
+	return cgo_wxTextAttr_GetRightIndent(o.Ptr())
+}
+
+func (o *TextAttr) GetTextEffectFlags() int {
+	return cgo_wxTextAttr_GetTextEffectFlags(o.Ptr())
+}
+
+func (o *TextAttr) GetTextEffects() int {
+	return cgo_wxTextAttr_GetTextEffects(o.Ptr())
+}
+
+func (o *TextAttr) GetURL() string {
+	retPtr := cgo_wxTextAttr_GetURL(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *TextAttr) GetUnderlineColour() *Colour {
+	ptr := cgo_wxTextAttr_GetUnderlineColour(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *TextAttr) GetUnderlineType() int {
+	return cgo_wxTextAttr_GetUnderlineType(o.Ptr())
+}
+
+func (o *TextAttr) HasBulletName() bool {
+	return cgo_wxTextAttr_HasBulletName(o.Ptr())
+}
+
+func (o *TextAttr) HasBulletNumber() bool {
+	return cgo_wxTextAttr_HasBulletNumber(o.Ptr())
+}
+
+func (o *TextAttr) HasBulletStyle() bool {
+	return cgo_wxTextAttr_HasBulletStyle(o.Ptr())
+}
+
+func (o *TextAttr) HasBulletText() bool {
+	return cgo_wxTextAttr_HasBulletText(o.Ptr())
+}
+
+func (o *TextAttr) HasCharacterStyleName() bool {
+	return cgo_wxTextAttr_HasCharacterStyleName(o.Ptr())
+}
+
+func (o *TextAttr) HasFlag(flag int) bool {
+	return cgo_wxTextAttr_HasFlag(o.Ptr(), flag)
+}
+
+func (o *TextAttr) HasFontEncoding() bool {
+	return cgo_wxTextAttr_HasFontEncoding(o.Ptr())
+}
+
+func (o *TextAttr) HasFontFaceName() bool {
+	return cgo_wxTextAttr_HasFontFaceName(o.Ptr())
+}
+
+func (o *TextAttr) HasFontFamily() bool {
+	return cgo_wxTextAttr_HasFontFamily(o.Ptr())
+}
+
+func (o *TextAttr) HasFontItalic() bool {
+	return cgo_wxTextAttr_HasFontItalic(o.Ptr())
+}
+
+func (o *TextAttr) HasFontPointSize() bool {
+	return cgo_wxTextAttr_HasFontPointSize(o.Ptr())
+}
+
+func (o *TextAttr) HasFontSize() bool {
+	return cgo_wxTextAttr_HasFontSize(o.Ptr())
+}
+
+func (o *TextAttr) HasFontStrikethrough() bool {
+	return cgo_wxTextAttr_HasFontStrikethrough(o.Ptr())
+}
+
+func (o *TextAttr) HasFontUnderlined() bool {
+	return cgo_wxTextAttr_HasFontUnderlined(o.Ptr())
+}
+
+func (o *TextAttr) HasFontWeight() bool {
+	return cgo_wxTextAttr_HasFontWeight(o.Ptr())
+}
+
+func (o *TextAttr) HasLineSpacing() bool {
+	return cgo_wxTextAttr_HasLineSpacing(o.Ptr())
+}
+
+func (o *TextAttr) HasListStyleName() bool {
+	return cgo_wxTextAttr_HasListStyleName(o.Ptr())
+}
+
+func (o *TextAttr) HasOutlineLevel() bool {
+	return cgo_wxTextAttr_HasOutlineLevel(o.Ptr())
+}
+
+func (o *TextAttr) HasPageBreak() bool {
+	return cgo_wxTextAttr_HasPageBreak(o.Ptr())
+}
+
+func (o *TextAttr) HasParagraphSpacingAfter() bool {
+	return cgo_wxTextAttr_HasParagraphSpacingAfter(o.Ptr())
+}
+
+func (o *TextAttr) HasParagraphSpacingBefore() bool {
+	return cgo_wxTextAttr_HasParagraphSpacingBefore(o.Ptr())
+}
+
+func (o *TextAttr) HasParagraphStyleName() bool {
+	return cgo_wxTextAttr_HasParagraphStyleName(o.Ptr())
+}
+
+func (o *TextAttr) HasRightIndent() bool {
+	return cgo_wxTextAttr_HasRightIndent(o.Ptr())
+}
+
+func (o *TextAttr) HasTabs() bool {
+	return cgo_wxTextAttr_HasTabs(o.Ptr())
+}
+
+func (o *TextAttr) HasTextEffect(effect int) bool {
+	return cgo_wxTextAttr_HasTextEffect(o.Ptr(), effect)
+}
+
+func (o *TextAttr) HasTextEffects() bool {
+	return cgo_wxTextAttr_HasTextEffects(o.Ptr())
+}
+
+func (o *TextAttr) HasURL() bool {
+	return cgo_wxTextAttr_HasURL(o.Ptr())
+}
+
+func (o *TextAttr) Init() {
+	cgo_wxTextAttr_Init(o.Ptr())
+}
+
+func (o *TextAttr) IsCharacterStyle() bool {
+	return cgo_wxTextAttr_IsCharacterStyle(o.Ptr())
+}
+
+func (o *TextAttr) IsParagraphStyle() bool {
+	return cgo_wxTextAttr_IsParagraphStyle(o.Ptr())
+}
+
+func (o *TextAttr) RemoveFlag(flag int) {
+	cgo_wxTextAttr_RemoveFlag(o.Ptr(), flag)
+}
+
+func (o *TextAttr) SetBulletFont(bulletFont string) {
+	wxBulletFont := NewWxString(bulletFont)
+	defer wxBulletFont.Free()
+	cgo_wxTextAttr_SetBulletFont(o.Ptr(), wxBulletFont.Ptr())
+}
+
+func (o *TextAttr) SetBulletName(name string) {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	cgo_wxTextAttr_SetBulletName(o.Ptr(), wxName.Ptr())
+}
+
+func (o *TextAttr) SetBulletNumber(number int) {
+	cgo_wxTextAttr_SetBulletNumber(o.Ptr(), number)
+}
+
+func (o *TextAttr) SetBulletStyle(style int) {
+	cgo_wxTextAttr_SetBulletStyle(o.Ptr(), style)
+}
+
+func (o *TextAttr) SetBulletText(text string) {
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	cgo_wxTextAttr_SetBulletText(o.Ptr(), wxText.Ptr())
+}
+
+func (o *TextAttr) SetCharacterStyleName(name string) {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	cgo_wxTextAttr_SetCharacterStyleName(o.Ptr(), wxName.Ptr())
+}
+
+func (o *TextAttr) SetFontPixelSize(pixelSize int) {
+	cgo_wxTextAttr_SetFontPixelSize(o.Ptr(), pixelSize)
+}
+
+func (o *TextAttr) SetFontPointSize(pointSize int) {
+	cgo_wxTextAttr_SetFontPointSize(o.Ptr(), pointSize)
+}
+
+func (o *TextAttr) SetFontStrikethrough(strikethrough bool) {
+	cgo_wxTextAttr_SetFontStrikethrough(o.Ptr(), strikethrough)
+}
+
+func (o *TextAttr) SetListStyleName(name string) {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	cgo_wxTextAttr_SetListStyleName(o.Ptr(), wxName.Ptr())
+}
+
+func (o *TextAttr) SetOutlineLevel(level int) {
+	cgo_wxTextAttr_SetOutlineLevel(o.Ptr(), level)
+}
+
+func (o *TextAttr) SetPageBreak(pageBreak bool) {
+	cgo_wxTextAttr_SetPageBreak(o.Ptr(), pageBreak)
+}
+
+func (o *TextAttr) SetParagraphSpacingBefore(spacing int) {
+	cgo_wxTextAttr_SetParagraphSpacingBefore(o.Ptr(), spacing)
+}
+
+func (o *TextAttr) SetParagraphStyleName(name string) {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	cgo_wxTextAttr_SetParagraphStyleName(o.Ptr(), wxName.Ptr())
+}
+
+func (o *TextAttr) SetTextEffectFlags(effects int) {
+	cgo_wxTextAttr_SetTextEffectFlags(o.Ptr(), effects)
+}
+
+func (o *TextAttr) SetTextEffects(effects int) {
+	cgo_wxTextAttr_SetTextEffects(o.Ptr(), effects)
+}
+
+func (o *TextAttr) SetURL(url string) {
+	wxUrl := NewWxString(url)
+	defer wxUrl.Free()
+	cgo_wxTextAttr_SetURL(o.Ptr(), wxUrl.Ptr())
+}
+
+func TextAttr_BitlistsEqPartial(valueA int, valueB int, flags int) bool {
+	return cgo_wxTextAttr_BitlistsEqPartial(valueA, valueB, flags)
+}
+

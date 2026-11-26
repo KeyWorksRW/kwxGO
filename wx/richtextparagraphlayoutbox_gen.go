@@ -149,3 +149,54 @@ func (o *RichTextParagraphLayoutBox) GetBuffer() unsafe.Pointer {
 	return cgo_wxRichTextParagraphLayoutBox_GetBuffer(o.Ptr())
 }
 
+func (o *RichTextParagraphLayoutBox) GetFloatingObjectCount() int {
+	return cgo_wxRichTextParagraphLayoutBox_GetFloatingObjectCount(o.Ptr())
+}
+
+func (o *RichTextParagraphLayoutBox) GetInvalidRange(wholeParagraphs bool) *RichTextRange {
+	ptr := cgo_wxRichTextParagraphLayoutBox_GetInvalidRange(o.Ptr(), wholeParagraphs)
+	if ptr == nil {
+		return nil
+	}
+	obj := &RichTextRange{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *RichTextParagraphLayoutBox) IsDirty() bool {
+	return cgo_wxRichTextParagraphLayoutBox_IsDirty(o.Ptr())
+}
+
+func (o *RichTextParagraphLayoutBox) GetLineAtPosition(pos int, caretPosition bool) unsafe.Pointer {
+	return cgo_wxRichTextParagraphLayoutBox_GetLineAtPosition(o.Ptr(), pos, caretPosition)
+}
+
+func (o *RichTextParagraphLayoutBox) GetLineAtYPosition(y int) unsafe.Pointer {
+	return cgo_wxRichTextParagraphLayoutBox_GetLineAtYPosition(o.Ptr(), y)
+}
+
+func (o *RichTextParagraphLayoutBox) GetLineCount() int {
+	return cgo_wxRichTextParagraphLayoutBox_GetLineCount(o.Ptr())
+}
+
+func (o *RichTextParagraphLayoutBox) GetLineForVisibleLineNumber(lineNumber int) unsafe.Pointer {
+	return cgo_wxRichTextParagraphLayoutBox_GetLineForVisibleLineNumber(o.Ptr(), lineNumber)
+}
+
+func (o *RichTextParagraphLayoutBox) GetLineSizeAtPosition(pos int, caretPosition bool) Size {
+	retPtr := cgo_wxRichTextParagraphLayoutBox_GetLineSizeAtPosition(o.Ptr(), pos, caretPosition)
+	return sizeFromPtr(retPtr)
+}
+
+func (o *RichTextParagraphLayoutBox) GetParagraphAtLine(paragraphNumber int) unsafe.Pointer {
+	return cgo_wxRichTextParagraphLayoutBox_GetParagraphAtLine(o.Ptr(), paragraphNumber)
+}
+
+func (o *RichTextParagraphLayoutBox) GetParagraphAtPosition(pos int, caretPosition bool) unsafe.Pointer {
+	return cgo_wxRichTextParagraphLayoutBox_GetParagraphAtPosition(o.Ptr(), pos, caretPosition)
+}
+
+func (o *RichTextParagraphLayoutBox) GetVisibleLineNumber(pos int, caretPosition bool, startOfLine bool) int {
+	return cgo_wxRichTextParagraphLayoutBox_GetVisibleLineNumber(o.Ptr(), pos, caretPosition, startOfLine)
+}
+

@@ -95,3 +95,11 @@ func (o *FontData) SetShowHelp(flag bool) {
 	cgo_wxFontData_SetShowHelp(o.Ptr(), flag)
 }
 
+func (o *FontData) GetRestrictSelection() bool {
+	return cgo_wxFontData_GetRestrictSelection(o.Ptr())
+}
+
+func (o *FontData) RestrictSelection(flags int) {
+	cgo_wxFontData_RestrictSelection(o.Ptr(), flags)
+}
+

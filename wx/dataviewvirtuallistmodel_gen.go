@@ -144,3 +144,11 @@ func (o *DataViewVirtualListModel) GetItem(row uint, result unsafe.Pointer) {
 	cgo_wxDataViewVirtualListModel_GetItem(o.Ptr(), row, result)
 }
 
+func (o *DataViewVirtualListModel) GetCount() uint {
+	return cgo_wxDataViewVirtualListModel_GetCount(o.Ptr())
+}
+
+func (o *DataViewVirtualListModel) IsEnabledByRow(row uint, col uint) bool {
+	return cgo_wxDataViewVirtualListModel_IsEnabledByRow(o.Ptr(), row, col)
+}
+

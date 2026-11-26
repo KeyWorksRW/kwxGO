@@ -32,12 +32,24 @@ func NewGenericHyperlinkCtrl(parent unsafe.Pointer, id int, label string, url st
 	return obj
 }
 
-func (o *GenericHyperlinkCtrl) GetHoverColour() unsafe.Pointer {
-	return cgo_wxGenericHyperlinkCtrl_GetHoverColour(o.Ptr())
+func (o *GenericHyperlinkCtrl) GetHoverColour() *Colour {
+	ptr := cgo_wxGenericHyperlinkCtrl_GetHoverColour(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *GenericHyperlinkCtrl) GetNormalColour() unsafe.Pointer {
-	return cgo_wxGenericHyperlinkCtrl_GetNormalColour(o.Ptr())
+func (o *GenericHyperlinkCtrl) GetNormalColour() *Colour {
+	ptr := cgo_wxGenericHyperlinkCtrl_GetNormalColour(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *GenericHyperlinkCtrl) GetURL() string {
@@ -49,8 +61,14 @@ func (o *GenericHyperlinkCtrl) GetVisited() bool {
 	return cgo_wxGenericHyperlinkCtrl_GetVisited(o.Ptr())
 }
 
-func (o *GenericHyperlinkCtrl) GetVisitedColour() unsafe.Pointer {
-	return cgo_wxGenericHyperlinkCtrl_GetVisitedColour(o.Ptr())
+func (o *GenericHyperlinkCtrl) GetVisitedColour() *Colour {
+	ptr := cgo_wxGenericHyperlinkCtrl_GetVisitedColour(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *GenericHyperlinkCtrl) SetHoverColour(colour unsafe.Pointer) {
@@ -73,5 +91,9 @@ func (o *GenericHyperlinkCtrl) SetVisited(visited bool) {
 
 func (o *GenericHyperlinkCtrl) SetVisitedColour(colour unsafe.Pointer) {
 	cgo_wxGenericHyperlinkCtrl_SetVisitedColour(o.Ptr(), colour)
+}
+
+func (o *GenericHyperlinkCtrl) SendEvent() {
+	cgo_wxGenericHyperlinkCtrl_SendEvent(o.Ptr())
 }
 

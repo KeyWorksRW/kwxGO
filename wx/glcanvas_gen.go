@@ -52,3 +52,23 @@ func (o *GLCanvas) SwapBuffers() bool {
 	return cgo_wxGLCanvas_SwapBuffers(o.Ptr())
 }
 
+func (o *GLCanvas) GetSwapInterval() int {
+	return cgo_wxGLCanvas_GetSwapInterval(o.Ptr())
+}
+
+func (o *GLCanvas) SetSwapInterval(interval int) int {
+	return cgo_wxGLCanvas_SetSwapInterval(o.Ptr(), interval)
+}
+
+func (o *GLCanvas) GetGLCTXAttrs() unsafe.Pointer {
+	return cgo_wxGLCanvas_GetGLCTXAttrs(o.Ptr())
+}
+
+func (o *GLCanvas) GetHDC() unsafe.Pointer {
+	return cgo_wxGLCanvas_GetHDC(o.Ptr())
+}
+
+func GLCanvas_IsExtensionInList(list string, extension string) bool {
+	return cgo_wxGLCanvas_IsExtensionInList(list, extension)
+}
+

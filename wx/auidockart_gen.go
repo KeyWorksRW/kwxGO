@@ -98,3 +98,7 @@ func (o *AuiDockArt) SetMetric(id int, new_val int) {
 	cgo_wxAuiDockArt_SetMetric(o.Ptr(), id, new_val)
 }
 
+func (o *AuiDockArt) UpdateColoursFromSystem() {
+	cgo_wxAuiDockArt_UpdateColoursFromSystem(o.Ptr())
+}
+

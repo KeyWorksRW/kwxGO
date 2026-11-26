@@ -18,6 +18,44 @@ func DocumentFromPtr(ptr unsafe.Pointer) *Document {
 	return obj
 }
 
+func (o *Document) Activate() {
+	cgo_wxDocument_Activate(o.Ptr())
+}
+
+func (o *Document) GetDocumentName() string {
+	retPtr := cgo_wxDocument_GetDocumentName(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *Document) GetDocumentSaved() bool {
+	return cgo_wxDocument_GetDocumentSaved(o.Ptr())
+}
+
+func (o *Document) GetTitle() string {
+	retPtr := cgo_wxDocument_GetTitle(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *Document) IsChildDocument() bool {
+	return cgo_wxDocument_IsChildDocument(o.Ptr())
+}
+
+func (o *Document) SetDocumentName(name string) {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	cgo_wxDocument_SetDocumentName(o.Ptr(), wxName.Ptr())
+}
+
+func (o *Document) SetDocumentSaved(saved bool) {
+	cgo_wxDocument_SetDocumentSaved(o.Ptr(), saved)
+}
+
+func (o *Document) SetTitle(title string) {
+	wxTitle := NewWxString(title)
+	defer wxTitle.Free()
+	cgo_wxDocument_SetTitle(o.Ptr(), wxTitle.Ptr())
+}
+
 func (o *Document) DeleteContents() bool {
 	return cgo_wxDocument_DeleteContents(o.Ptr())
 }
@@ -145,6 +183,14 @@ func (o *Document) SetOnOpenDocumentResult(result bool) {
 	cgo_wxDocument_SetOnOpenDocumentResult(o.Ptr(), result)
 }
 
+func (o *Document) SetOnLoadObjectWithData(pFunction unsafe.Pointer, data unsafe.Pointer) {
+	cgo_wxDocument_SetOnLoadObjectWithData(o.Ptr(), pFunction, data)
+}
+
+func (o *Document) SetOnSaveObjectWithData(pFunction unsafe.Pointer, data unsafe.Pointer) {
+	cgo_wxDocument_SetOnSaveObjectWithData(o.Ptr(), pFunction, data)
+}
+
 func (o *Document) OnCreateBase(path string, flags int) bool {
 	wxPath := NewWxString(path)
 	defer wxPath.Free()
@@ -173,5 +219,29 @@ func NewDocumentWithParent(pObject unsafe.Pointer, parent unsafe.Pointer) *Docum
 	obj := &Document{}
 	obj.SetPtr(ptr)
 	return obj
+}
+
+func (o *Document) OnCreate(path string, flags int) bool {
+	wxPath := NewWxString(path)
+	defer wxPath.Free()
+	return cgo_wxDocument_OnCreate(o.Ptr(), wxPath.Ptr(), flags)
+}
+
+func (o *Document) OnOpenDocument(filename string) bool {
+	wxFilename := NewWxString(filename)
+	defer wxFilename.Free()
+	return cgo_wxDocument_OnOpenDocument(o.Ptr(), wxFilename.Ptr())
+}
+
+func (o *Document) Modify(modified bool) {
+	cgo_wxDocument_Modify(o.Ptr(), modified)
+}
+
+func (o *Document) LoadObject(stream unsafe.Pointer) unsafe.Pointer {
+	return cgo_wxDocument_LoadObject(o.Ptr(), stream)
+}
+
+func (o *Document) SaveObject(stream unsafe.Pointer) unsafe.Pointer {
+	return cgo_wxDocument_SaveObject(o.Ptr(), stream)
 }
 

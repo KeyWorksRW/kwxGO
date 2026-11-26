@@ -55,3 +55,28 @@ func (o *GenericProgressDialog) Delete() {
 	cgo_wxGenericProgressDialog_Delete(o.Ptr())
 }
 
+func (o *GenericProgressDialog) GetMessage() string {
+	retPtr := cgo_wxGenericProgressDialog_GetMessage(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *GenericProgressDialog) GetRange() int {
+	return cgo_wxGenericProgressDialog_GetRange(o.Ptr())
+}
+
+func (o *GenericProgressDialog) GetValue() int {
+	return cgo_wxGenericProgressDialog_GetValue(o.Ptr())
+}
+
+func (o *GenericProgressDialog) SetRange(maximum int) {
+	cgo_wxGenericProgressDialog_SetRange(o.Ptr(), maximum)
+}
+
+func (o *GenericProgressDialog) WasCancelled() bool {
+	return cgo_wxGenericProgressDialog_WasCancelled(o.Ptr())
+}
+
+func (o *GenericProgressDialog) WasSkipped() bool {
+	return cgo_wxGenericProgressDialog_WasSkipped(o.Ptr())
+}
+

@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type KwxGridCellAttrProviderHook struct{ BaseObject }
+type KwxGridCellAttrProviderHook struct{ GridCellAttrProvider }
 
 // KwxGridCellAttrProviderHookFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.

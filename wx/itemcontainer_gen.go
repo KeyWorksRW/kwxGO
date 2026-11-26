@@ -48,6 +48,16 @@ func (o *ItemContainer) HasClientUntypedData() bool {
 	return cgo_wxItemContainer_HasClientUntypedData(o.Ptr())
 }
 
+func (o *ItemContainer) GetStrings() *ArrayString {
+	ptr := cgo_wxItemContainer_GetStrings(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayString{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
 func (o *ItemContainer) GetCount() uint {
 	return cgo_wxItemContainer_GetCount(o.Ptr())
 }

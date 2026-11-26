@@ -26,3 +26,24 @@ func (o *IdleEvent) RequestMore(needMore bool) {
 	cgo_wxIdleEvent_RequestMore(o.Ptr(), needMore)
 }
 
+func NewIdleEvent() *IdleEvent {
+	ptr := cgo_wxIdleEvent_Create()
+	if ptr == nil {
+		return nil
+	}
+	obj := &IdleEvent{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *IdleEvent) Delete() {
+	if o.Borrowed() {
+		return
+	}
+	cgo_wxIdleEvent_Delete(o.Ptr())
+}
+
+func IdleEvent_GetMode() int {
+	return cgo_wxIdleEvent_GetMode()
+}
+

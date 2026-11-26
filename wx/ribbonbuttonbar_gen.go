@@ -18,6 +18,54 @@ func RibbonButtonBarFromPtr(ptr unsafe.Pointer) *RibbonButtonBar {
 	return obj
 }
 
+func (o *RibbonButtonBar) GetButtonBitmap(image_index int, large bool) *Bitmap {
+	ptr := cgo_wxRibbonButtonBar_GetButtonBitmap(o.Ptr(), image_index, large)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *RibbonButtonBar) GetButtonEnabled(button_id int) bool {
+	return cgo_wxRibbonButtonBar_GetButtonEnabled(o.Ptr(), button_id)
+}
+
+func (o *RibbonButtonBar) GetItemDropdownRect(button_id int, x unsafe.Pointer, y unsafe.Pointer, width unsafe.Pointer, height unsafe.Pointer) {
+	cgo_wxRibbonButtonBar_GetItemDropdownRect(o.Ptr(), button_id, x, y, width, height)
+}
+
+func (o *RibbonButtonBar) SetButtonTextMinWidthLabel(button_id int, label string) {
+	wxLabel := NewWxString(label)
+	defer wxLabel.Free()
+	cgo_wxRibbonButtonBar_SetButtonTextMinWidthLabel(o.Ptr(), button_id, wxLabel.Ptr())
+}
+
+func (o *RibbonButtonBar) HasFocusableItems() bool {
+	return cgo_wxRibbonButtonBar_HasFocusableItems(o.Ptr())
+}
+
+func (o *RibbonButtonBar) FocusFirstItem() bool {
+	return cgo_wxRibbonButtonBar_FocusFirstItem(o.Ptr())
+}
+
+func (o *RibbonButtonBar) FocusLastItem() bool {
+	return cgo_wxRibbonButtonBar_FocusLastItem(o.Ptr())
+}
+
+func (o *RibbonButtonBar) FocusNextItem(forward bool) bool {
+	return cgo_wxRibbonButtonBar_FocusNextItem(o.Ptr(), forward)
+}
+
+func (o *RibbonButtonBar) ClearFocusedItem() {
+	cgo_wxRibbonButtonBar_ClearFocusedItem(o.Ptr())
+}
+
+func (o *RibbonButtonBar) ActivateFocusedItem(dropdown bool) {
+	cgo_wxRibbonButtonBar_ActivateFocusedItem(o.Ptr(), dropdown)
+}
+
 func NewRibbonButtonBar(parent unsafe.Pointer, id int, x int, y int, width int, height int, style int) *RibbonButtonBar {
 	ptr := cgo_wxRibbonButtonBar_Create(parent, id, x, y, width, height, style)
 	if ptr == nil {

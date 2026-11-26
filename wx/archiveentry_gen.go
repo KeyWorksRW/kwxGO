@@ -97,3 +97,7 @@ func (o *ArchiveEntry) SetName(entry_name string, path_format int) {
 	cgo_wxArchiveEntry_SetName(o.Ptr(), wxEntry_name.Ptr(), path_format)
 }
 
+func (o *ArchiveEntry) UnsetNotifier() {
+	cgo_wxArchiveEntry_UnsetNotifier(o.Ptr())
+}
+

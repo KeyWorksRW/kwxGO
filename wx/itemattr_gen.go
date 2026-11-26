@@ -79,3 +79,7 @@ func (o *ItemAttr) GetFont() unsafe.Pointer {
 	return cgo_wxItemAttr_GetFont(o.Ptr())
 }
 
+func (o *ItemAttr) IsDefault() bool {
+	return cgo_wxItemAttr_IsDefault(o.Ptr())
+}
+

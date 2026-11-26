@@ -18,6 +18,14 @@ func TimerFromPtr(ptr unsafe.Pointer) *Timer {
 	return obj
 }
 
+func (o *Timer) GetId() int {
+	return cgo_wxTimer_GetId(o.Ptr())
+}
+
+func (o *Timer) GetOwner() unsafe.Pointer {
+	return cgo_wxTimer_GetOwner(o.Ptr())
+}
+
 func NewTimer(parent unsafe.Pointer, id int) *Timer {
 	ptr := cgo_wxTimer_Create(parent, id)
 	if ptr == nil {

@@ -18,6 +18,20 @@ func GridCellBoolEditorFromPtr(ptr unsafe.Pointer) *GridCellBoolEditor {
 	return obj
 }
 
+func GridCellBoolEditor_IsTrueValue(value string) bool {
+	wxValue := NewWxString(value)
+	defer wxValue.Free()
+	return cgo_wxGridCellBoolEditor_IsTrueValue(wxValue.Ptr())
+}
+
+func GridCellBoolEditor_UseStringValues(valueTrue string, valueFalse string) {
+	wxValueTrue := NewWxString(valueTrue)
+	defer wxValueTrue.Free()
+	wxValueFalse := NewWxString(valueFalse)
+	defer wxValueFalse.Free()
+	cgo_wxGridCellBoolEditor_UseStringValues(wxValueTrue.Ptr(), wxValueFalse.Ptr())
+}
+
 func GridCellBoolEditor_Ctor() unsafe.Pointer {
 	return cgo_wxGridCellBoolEditor_Ctor()
 }

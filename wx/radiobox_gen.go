@@ -18,6 +18,31 @@ func RadioBoxFromPtr(ptr unsafe.Pointer) *RadioBox {
 	return obj
 }
 
+func (o *RadioBox) GetItemHelpText(n uint) string {
+	retPtr := cgo_wxRadioBox_GetItemHelpText(o.Ptr(), n)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *RadioBox) GetItemToolTip(item uint) unsafe.Pointer {
+	return cgo_wxRadioBox_GetItemToolTip(o.Ptr(), item)
+}
+
+func (o *RadioBox) HasToolTips() bool {
+	return cgo_wxRadioBox_HasToolTips(o.Ptr())
+}
+
+func (o *RadioBox) SetItemHelpText(n uint, helpText string) {
+	wxHelpText := NewWxString(helpText)
+	defer wxHelpText.Free()
+	cgo_wxRadioBox_SetItemHelpText(o.Ptr(), n, wxHelpText.Ptr())
+}
+
+func (o *RadioBox) SetItemToolTip(item uint, text string) {
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	cgo_wxRadioBox_SetItemToolTip(o.Ptr(), item, wxText.Ptr())
+}
+
 func NewRadioBox(parent unsafe.Pointer, id int, text string, left int, top int, width int, height int, strings []string, dimension int, style int) *RadioBox {
 	wxText := NewWxString(text)
 	defer wxText.Free()

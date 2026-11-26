@@ -35,8 +35,14 @@ func (o *ColourPickerEvent) Delete() {
 	cgo_wxColourPickerEvent_Delete(o.Ptr())
 }
 
-func (o *ColourPickerEvent) GetColour() unsafe.Pointer {
-	return cgo_wxColourPickerEvent_GetColour(o.Ptr())
+func (o *ColourPickerEvent) GetColour() *Colour {
+	ptr := cgo_wxColourPickerEvent_GetColour(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *ColourPickerEvent) SetColour(colour unsafe.Pointer) {

@@ -56,6 +56,121 @@ func NewMenuItemSeparator() *MenuItem {
 	return obj
 }
 
+func (o *MenuItem) GetBitmapChecked(checked bool) *Bitmap {
+	ptr := cgo_wxMenuItem_GetBitmapChecked(o.Ptr(), checked)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *MenuItem) GetBitmapBundle() *BitmapBundle {
+	ptr := cgo_wxMenuItem_GetBitmapBundle(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &BitmapBundle{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *MenuItem) GetBitmapBundleChecked(checked bool) *BitmapBundle {
+	ptr := cgo_wxMenuItem_GetBitmapBundleChecked(o.Ptr(), checked)
+	if ptr == nil {
+		return nil
+	}
+	obj := &BitmapBundle{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *MenuItem) GetDisabledBitmap() *Bitmap {
+	ptr := cgo_wxMenuItem_GetDisabledBitmap(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *MenuItem) GetDisabledBitmapBundle() *BitmapBundle {
+	ptr := cgo_wxMenuItem_GetDisabledBitmapBundle(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &BitmapBundle{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *MenuItem) GetFont() unsafe.Pointer {
+	return cgo_wxMenuItem_GetFont(o.Ptr())
+}
+
+func (o *MenuItem) GetTextColour() unsafe.Pointer {
+	return cgo_wxMenuItem_GetTextColour(o.Ptr())
+}
+
+func (o *MenuItem) GetBackgroundColour() unsafe.Pointer {
+	return cgo_wxMenuItem_GetBackgroundColour(o.Ptr())
+}
+
+func (o *MenuItem) GetMarginWidth() int {
+	return cgo_wxMenuItem_GetMarginWidth(o.Ptr())
+}
+
+func (o *MenuItem) SetMarginWidth(width int) {
+	cgo_wxMenuItem_SetMarginWidth(o.Ptr(), width)
+}
+
+func MenuItem_GetDefaultMarginWidth() int {
+	return cgo_wxMenuItem_GetDefaultMarginWidth()
+}
+
+func (o *MenuItem) MeasureAccelWidth() int {
+	return cgo_wxMenuItem_MeasureAccelWidth(o.Ptr())
+}
+
+func (o *MenuItem) IsOwnerDrawn() bool {
+	return cgo_wxMenuItem_IsOwnerDrawn(o.Ptr())
+}
+
+func (o *MenuItem) SetOwnerDrawn(ownerDrawn bool) {
+	cgo_wxMenuItem_SetOwnerDrawn(o.Ptr(), ownerDrawn)
+}
+
+func (o *MenuItem) GetName() string {
+	retPtr := cgo_wxMenuItem_GetName(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func MenuItem_GetAccelFromString(label string) *AcceleratorEntry {
+	wxLabel := NewWxString(label)
+	defer wxLabel.Free()
+	ptr := cgo_wxMenuItem_GetAccelFromString(wxLabel.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &AcceleratorEntry{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *MenuItem) ClearExtraAccels() {
+	cgo_wxMenuItem_ClearExtraAccels(o.Ptr())
+}
+
+func (o *MenuItem) SetFont(font unsafe.Pointer) {
+	cgo_wxMenuItem_SetFont(o.Ptr(), font)
+}
+
+func (o *MenuItem) SetTextColour(text_colour unsafe.Pointer) {
+	cgo_wxMenuItem_SetTextColour(o.Ptr(), text_colour)
+}
+
 func (o *MenuItem) Check(check bool) {
 	cgo_wxMenuItem_Check(o.Ptr(), check)
 }
@@ -185,8 +300,14 @@ func (o *MenuItem) SetBitmap(bmp unsafe.Pointer) {
 	cgo_wxMenuItem_SetBitmap(o.Ptr(), bmp)
 }
 
-func (o *MenuItem) GetBitmap() unsafe.Pointer {
-	return cgo_wxMenuItem_GetBitmap(o.Ptr())
+func (o *MenuItem) GetBitmap() *Bitmap {
+	ptr := cgo_wxMenuItem_GetBitmap(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *MenuItem) GetAccel() unsafe.Pointer {

@@ -18,6 +18,54 @@ func RibbonPageFromPtr(ptr unsafe.Pointer) *RibbonPage {
 	return obj
 }
 
+func (o *RibbonPage) GetIcon() *Bitmap {
+	ptr := cgo_wxRibbonPage_GetIcon(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *RibbonPage) GetIconBundle() *BitmapBundle {
+	ptr := cgo_wxRibbonPage_GetIconBundle(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &BitmapBundle{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *RibbonPage) GetMajorAxis() int {
+	return cgo_wxRibbonPage_GetMajorAxis(o.Ptr())
+}
+
+func (o *RibbonPage) ScrollSections(sections int) bool {
+	return cgo_wxRibbonPage_ScrollSections(o.Ptr(), sections)
+}
+
+func (o *RibbonPage) HideIfExpanded() {
+	cgo_wxRibbonPage_HideIfExpanded(o.Ptr())
+}
+
+func (o *RibbonPage) HasFocusableItems() bool {
+	return cgo_wxRibbonPage_HasFocusableItems(o.Ptr())
+}
+
+func (o *RibbonPage) FocusFirstItem() bool {
+	return cgo_wxRibbonPage_FocusFirstItem(o.Ptr())
+}
+
+func (o *RibbonPage) FocusLastItem() bool {
+	return cgo_wxRibbonPage_FocusLastItem(o.Ptr())
+}
+
+func (o *RibbonPage) ClearFocusedItem() {
+	cgo_wxRibbonPage_ClearFocusedItem(o.Ptr())
+}
+
 func NewRibbonPage(parent unsafe.Pointer, id int, label string, icon unsafe.Pointer, style int) *RibbonPage {
 	wxLabel := NewWxString(label)
 	defer wxLabel.Free()

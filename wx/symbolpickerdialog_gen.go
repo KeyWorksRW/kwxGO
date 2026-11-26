@@ -104,3 +104,39 @@ func (o *SymbolPickerDialog) SetNormalTextFontName(fontName string) {
 	cgo_wxSymbolPickerDialog_SetNormalTextFontName(o.Ptr(), wxFontName.Ptr())
 }
 
+func (o *SymbolPickerDialog) GetBitmapResource(name string) *Bitmap {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	ptr := cgo_wxSymbolPickerDialog_GetBitmapResource(o.Ptr(), wxName.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *SymbolPickerDialog) GetIconResource(name string) *Icon {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	ptr := cgo_wxSymbolPickerDialog_GetIconResource(o.Ptr(), wxName.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Icon{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *SymbolPickerDialog) UpdateSymbolDisplay(updateSymbolList bool, showAtSubset bool) {
+	cgo_wxSymbolPickerDialog_UpdateSymbolDisplay(o.Ptr(), updateSymbolList, showAtSubset)
+}
+
+func SymbolPickerDialog_SetShowToolTips(show bool) {
+	cgo_wxSymbolPickerDialog_SetShowToolTips(show)
+}
+
+func SymbolPickerDialog_ShowToolTips() bool {
+	return cgo_wxSymbolPickerDialog_ShowToolTips()
+}
+

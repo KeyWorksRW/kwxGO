@@ -18,6 +18,17 @@ func FileTypeFromPtr(ptr unsafe.Pointer) *FileType {
 	return obj
 }
 
+func (o *FileType) GetExpandedCommand(verb string, filename string, mime_type string) string {
+	wxVerb := NewWxString(verb)
+	defer wxVerb.Free()
+	wxFilename := NewWxString(filename)
+	defer wxFilename.Free()
+	wxMime_type := NewWxString(mime_type)
+	defer wxMime_type.Free()
+	retPtr := cgo_wxFileType_GetExpandedCommand(o.Ptr(), wxVerb.Ptr(), wxFilename.Ptr(), wxMime_type.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
 func (o *FileType) Delete() {
 	if o.Borrowed() {
 		return
@@ -58,5 +69,23 @@ func (o *FileType) GetOpenCommand(buffer unsafe.Pointer, params unsafe.Pointer) 
 
 func (o *FileType) GetPrintCommand(buffer unsafe.Pointer, params unsafe.Pointer) int {
 	return cgo_wxFileType_GetPrintCommand(o.Ptr(), buffer, params)
+}
+
+func (o *FileType) SetCommand(cmd string, verb string, overwriteprompt bool) bool {
+	wxCmd := NewWxString(cmd)
+	defer wxCmd.Free()
+	wxVerb := NewWxString(verb)
+	defer wxVerb.Free()
+	return cgo_wxFileType_SetCommand(o.Ptr(), wxCmd.Ptr(), wxVerb.Ptr(), overwriteprompt)
+}
+
+func (o *FileType) SetDefaultIcon(cmd string, index int) bool {
+	wxCmd := NewWxString(cmd)
+	defer wxCmd.Free()
+	return cgo_wxFileType_SetDefaultIcon(o.Ptr(), wxCmd.Ptr(), index)
+}
+
+func (o *FileType) Unassociate() bool {
+	return cgo_wxFileType_Unassociate(o.Ptr())
 }
 

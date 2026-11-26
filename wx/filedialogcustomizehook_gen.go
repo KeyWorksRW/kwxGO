@@ -35,3 +35,11 @@ func (o *FileDialogCustomizeHook) Delete() {
 	cgo_wxFileDialogCustomizeHook_Delete(o.Ptr())
 }
 
+func (o *FileDialogCustomizeHook) TransferDataFromCustomControls() {
+	cgo_wxFileDialogCustomizeHook_TransferDataFromCustomControls(o.Ptr())
+}
+
+func (o *FileDialogCustomizeHook) UpdateCustomControls() {
+	cgo_wxFileDialogCustomizeHook_UpdateCustomControls(o.Ptr())
+}
+

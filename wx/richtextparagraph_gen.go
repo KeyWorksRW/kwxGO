@@ -35,3 +35,70 @@ func (o *RichTextParagraph) Delete() {
 	cgo_wxRichTextParagraph_Delete(o.Ptr())
 }
 
+func (o *RichTextParagraph) AllocateLine(pos int) unsafe.Pointer {
+	return cgo_wxRichTextParagraph_AllocateLine(o.Ptr(), pos)
+}
+
+func (o *RichTextParagraph) ClearLines() {
+	cgo_wxRichTextParagraph_ClearLines(o.Ptr())
+}
+
+func (o *RichTextParagraph) ClearUnusedLines(lineCount int) bool {
+	return cgo_wxRichTextParagraph_ClearUnusedLines(o.Ptr(), lineCount)
+}
+
+func (o *RichTextParagraph) FindObjectAtPosition(position int) unsafe.Pointer {
+	return cgo_wxRichTextParagraph_FindObjectAtPosition(o.Ptr(), position)
+}
+
+func (o *RichTextParagraph) GetBulletText() string {
+	retPtr := cgo_wxRichTextParagraph_GetBulletText(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *RichTextParagraph) GetCombinedAttributes(includingBoxAttr bool) *RichTextAttr {
+	ptr := cgo_wxRichTextParagraph_GetCombinedAttributes(o.Ptr(), includingBoxAttr)
+	if ptr == nil {
+		return nil
+	}
+	obj := &RichTextAttr{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *RichTextParagraph) GetFirstLineBreakPosition(pos int) int {
+	return cgo_wxRichTextParagraph_GetFirstLineBreakPosition(o.Ptr(), pos)
+}
+
+func (o *RichTextParagraph) GetImpactedByFloatingObjects() int {
+	return cgo_wxRichTextParagraph_GetImpactedByFloatingObjects(o.Ptr())
+}
+
+func (o *RichTextParagraph) SetImpactedByFloatingObjects(impacted int) {
+	cgo_wxRichTextParagraph_SetImpactedByFloatingObjects(o.Ptr(), impacted)
+}
+
+func (o *RichTextParagraph) InsertText(pos int, text string) bool {
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	return cgo_wxRichTextParagraph_InsertText(o.Ptr(), pos, wxText.Ptr())
+}
+
+func RichTextParagraph_ClearDefaultTabs() {
+	cgo_wxRichTextParagraph_ClearDefaultTabs()
+}
+
+func RichTextParagraph_GetDefaultTabs() *ArrayInt {
+	ptr := cgo_wxRichTextParagraph_GetDefaultTabs()
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayInt{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func RichTextParagraph_InitDefaultTabs() {
+	cgo_wxRichTextParagraph_InitDefaultTabs()
+}
+

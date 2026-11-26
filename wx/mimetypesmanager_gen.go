@@ -56,3 +56,20 @@ func (o *MimeTypesManager) IsOfType(typ string, wildcard string) bool {
 	return cgo_wxMimeTypesManager_IsOfType(o.Ptr(), wxTyp.Ptr(), wxWildcard.Ptr())
 }
 
+func (o *MimeTypesManager) Delete() {
+	if o.Borrowed() {
+		return
+	}
+	cgo_wxMimeTypesManager_Delete(o.Ptr())
+}
+
+func (o *MimeTypesManager) ClearData() {
+	cgo_wxMimeTypesManager_ClearData(o.Ptr())
+}
+
+func (o *MimeTypesManager) Initialize(mailcapStyle int, extraDir string) {
+	wxExtraDir := NewWxString(extraDir)
+	defer wxExtraDir.Free()
+	cgo_wxMimeTypesManager_Initialize(o.Ptr(), mailcapStyle, wxExtraDir.Ptr())
+}
+

@@ -18,6 +18,10 @@ func HelpControllerBaseFromPtr(ptr unsafe.Pointer) *HelpControllerBase {
 	return obj
 }
 
+func (o *HelpControllerBase) GetParentWindow() unsafe.Pointer {
+	return cgo_wxHelpControllerBase_GetParentWindow(o.Ptr())
+}
+
 func (o *HelpControllerBase) DisplayContents() bool {
 	return cgo_wxHelpControllerBase_DisplayContents(o.Ptr())
 }

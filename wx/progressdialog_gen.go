@@ -69,3 +69,28 @@ func (o *ProgressDialog) Pulse(message string, skip unsafe.Pointer) bool {
 	return cgo_wxProgressDialog_Pulse(o.Ptr(), wxMessage.Ptr(), skip)
 }
 
+func (o *ProgressDialog) GetMessage() string {
+	retPtr := cgo_wxProgressDialog_GetMessage(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *ProgressDialog) GetRange() int {
+	return cgo_wxProgressDialog_GetRange(o.Ptr())
+}
+
+func (o *ProgressDialog) GetValue() int {
+	return cgo_wxProgressDialog_GetValue(o.Ptr())
+}
+
+func (o *ProgressDialog) SetRange(maximum int) {
+	cgo_wxProgressDialog_SetRange(o.Ptr(), maximum)
+}
+
+func (o *ProgressDialog) WasCancelled() bool {
+	return cgo_wxProgressDialog_WasCancelled(o.Ptr())
+}
+
+func (o *ProgressDialog) WasSkipped() bool {
+	return cgo_wxProgressDialog_WasSkipped(o.Ptr())
+}
+

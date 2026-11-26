@@ -39,3 +39,10 @@ func (o *SystemAppearance) GetName() string {
 	return WxStringToGoAndFree(retPtr)
 }
 
+func (o *SystemAppearance) Delete() {
+	if o.Borrowed() {
+		return
+	}
+	cgo_wxSystemAppearance_Delete(o.Ptr())
+}
+

@@ -52,3 +52,28 @@ func (o *TreeEvent) GetPoint() Point {
 	return pointFromPtr(retPtr)
 }
 
+func (o *TreeEvent) GetKeyCode() int {
+	return cgo_wxTreeEvent_GetKeyCode(o.Ptr())
+}
+
+func (o *TreeEvent) GetToolTip() string {
+	retPtr := cgo_wxTreeEvent_GetToolTip(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *TreeEvent) SetEditCanceled(editCancelled bool) {
+	cgo_wxTreeEvent_SetEditCanceled(o.Ptr(), editCancelled)
+}
+
+func (o *TreeEvent) SetLabel(label string) {
+	wxLabel := NewWxString(label)
+	defer wxLabel.Free()
+	cgo_wxTreeEvent_SetLabel(o.Ptr(), wxLabel.Ptr())
+}
+
+func (o *TreeEvent) SetToolTip(toolTip string) {
+	wxToolTip := NewWxString(toolTip)
+	defer wxToolTip.Free()
+	cgo_wxTreeEvent_SetToolTip(o.Ptr(), wxToolTip.Ptr())
+}
+

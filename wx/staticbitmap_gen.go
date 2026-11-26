@@ -28,6 +28,16 @@ func NewStaticBitmap(parent unsafe.Pointer, id int, bitmap unsafe.Pointer, left 
 	return obj
 }
 
+func NewStaticBitmapWithBundle(parent unsafe.Pointer, id int, bitmap unsafe.Pointer, left int, top int, width int, height int, style int) *StaticBitmap {
+	ptr := cgo_wxStaticBitmap_CreateWithBundle(parent, id, bitmap, left, top, width, height, style)
+	if ptr == nil {
+		return nil
+	}
+	obj := &StaticBitmap{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
 func (o *StaticBitmap) Delete() {
 	if o.Borrowed() {
 		return

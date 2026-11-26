@@ -38,3 +38,7 @@ func (o *MDIChildFrame) GetMDIParent() unsafe.Pointer {
 	return cgo_wxMDIChildFrame_GetMDIParent(o.Ptr())
 }
 
+func (o *MDIChildFrame) GetMDIParentFrame() unsafe.Pointer {
+	return cgo_wxMDIChildFrame_GetMDIParentFrame(o.Ptr())
+}
+

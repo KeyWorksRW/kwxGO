@@ -36,3 +36,11 @@ func (o *AuiToolBarEvent) GetToolId() int {
 	return cgo_wxAuiToolBarEvent_GetToolId(o.Ptr())
 }
 
+func (o *AuiToolBarEvent) SetDropDownClicked(c bool) {
+	cgo_wxAuiToolBarEvent_SetDropDownClicked(o.Ptr(), c)
+}
+
+func (o *AuiToolBarEvent) SetToolId(toolId int) {
+	cgo_wxAuiToolBarEvent_SetToolId(o.Ptr(), toolId)
+}
+

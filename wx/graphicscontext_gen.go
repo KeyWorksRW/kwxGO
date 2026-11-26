@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type GraphicsContext struct{ BaseObject }
+type GraphicsContext struct{ GraphicsObject }
 
 // GraphicsContextFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -26,16 +26,34 @@ func (o *GraphicsContext) BeginLayer(opacity float64) {
 	cgo_wxGraphicsContext_BeginLayer(o.Ptr(), opacity)
 }
 
-func (o *GraphicsContext) CreateBitmap(bitmap unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxGraphicsContext_CreateBitmap(o.Ptr(), bitmap)
+func (o *GraphicsContext) CreateBitmap(bitmap unsafe.Pointer) *GraphicsBitmap {
+	ptr := cgo_wxGraphicsContext_CreateBitmap(o.Ptr(), bitmap)
+	if ptr == nil {
+		return nil
+	}
+	obj := &GraphicsBitmap{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *GraphicsContext) CreateBitmapFromImage(image unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxGraphicsContext_CreateBitmapFromImage(o.Ptr(), image)
+func (o *GraphicsContext) CreateBitmapFromImage(image unsafe.Pointer) *GraphicsBitmap {
+	ptr := cgo_wxGraphicsContext_CreateBitmapFromImage(o.Ptr(), image)
+	if ptr == nil {
+		return nil
+	}
+	obj := &GraphicsBitmap{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *GraphicsContext) CreateFont(font unsafe.Pointer, col unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxGraphicsContext_CreateFont(o.Ptr(), font, col)
+func (o *GraphicsContext) CreateFont(font unsafe.Pointer, col unsafe.Pointer) *GraphicsFont {
+	ptr := cgo_wxGraphicsContext_CreateFont(o.Ptr(), font, col)
+	if ptr == nil {
+		return nil
+	}
+	obj := &GraphicsFont{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func NewGraphicsContextFromUnknownDC(dc unsafe.Pointer) *GraphicsContext {
@@ -48,32 +66,74 @@ func NewGraphicsContextFromUnknownDC(dc unsafe.Pointer) *GraphicsContext {
 	return obj
 }
 
-func (o *GraphicsContext) CreateLinearGradientBrush(x1 float64, y1 float64, x2 float64, y2 float64, c1 unsafe.Pointer, c2 unsafe.Pointer, matrix unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxGraphicsContext_CreateLinearGradientBrush(o.Ptr(), x1, y1, x2, y2, c1, c2, matrix)
+func (o *GraphicsContext) CreateLinearGradientBrush(x1 float64, y1 float64, x2 float64, y2 float64, c1 unsafe.Pointer, c2 unsafe.Pointer, matrix unsafe.Pointer) *GraphicsBrush {
+	ptr := cgo_wxGraphicsContext_CreateLinearGradientBrush(o.Ptr(), x1, y1, x2, y2, c1, c2, matrix)
+	if ptr == nil {
+		return nil
+	}
+	obj := &GraphicsBrush{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *GraphicsContext) CreatePen(pen unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxGraphicsContext_CreatePen(o.Ptr(), pen)
+func (o *GraphicsContext) CreatePen(pen unsafe.Pointer) *GraphicsPen {
+	ptr := cgo_wxGraphicsContext_CreatePen(o.Ptr(), pen)
+	if ptr == nil {
+		return nil
+	}
+	obj := &GraphicsPen{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *GraphicsContext) CreatePenFromInfo(info unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxGraphicsContext_CreatePenFromInfo(o.Ptr(), info)
+func (o *GraphicsContext) CreatePenFromInfo(info unsafe.Pointer) *GraphicsPen {
+	ptr := cgo_wxGraphicsContext_CreatePenFromInfo(o.Ptr(), info)
+	if ptr == nil {
+		return nil
+	}
+	obj := &GraphicsPen{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *GraphicsContext) CreateLinearGradientBrushFromStops(x1 float64, y1 float64, x2 float64, y2 float64, stops unsafe.Pointer, matrix unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxGraphicsContext_CreateLinearGradientBrushFromStops(o.Ptr(), x1, y1, x2, y2, stops, matrix)
+func (o *GraphicsContext) CreateLinearGradientBrushFromStops(x1 float64, y1 float64, x2 float64, y2 float64, stops unsafe.Pointer, matrix unsafe.Pointer) *GraphicsBrush {
+	ptr := cgo_wxGraphicsContext_CreateLinearGradientBrushFromStops(o.Ptr(), x1, y1, x2, y2, stops, matrix)
+	if ptr == nil {
+		return nil
+	}
+	obj := &GraphicsBrush{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *GraphicsContext) CreateRadialGradientBrushFromStops(startX float64, startY float64, endX float64, endY float64, radius float64, stops unsafe.Pointer, matrix unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxGraphicsContext_CreateRadialGradientBrushFromStops(o.Ptr(), startX, startY, endX, endY, radius, stops, matrix)
+func (o *GraphicsContext) CreateRadialGradientBrushFromStops(startX float64, startY float64, endX float64, endY float64, radius float64, stops unsafe.Pointer, matrix unsafe.Pointer) *GraphicsBrush {
+	ptr := cgo_wxGraphicsContext_CreateRadialGradientBrushFromStops(o.Ptr(), startX, startY, endX, endY, radius, stops, matrix)
+	if ptr == nil {
+		return nil
+	}
+	obj := &GraphicsBrush{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *GraphicsContext) CreateRadialGradientBrush(startX float64, startY float64, endX float64, endY float64, radius float64, oColor unsafe.Pointer, cColor unsafe.Pointer, matrix unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxGraphicsContext_CreateRadialGradientBrush(o.Ptr(), startX, startY, endX, endY, radius, oColor, cColor, matrix)
+func (o *GraphicsContext) CreateRadialGradientBrush(startX float64, startY float64, endX float64, endY float64, radius float64, oColor unsafe.Pointer, cColor unsafe.Pointer, matrix unsafe.Pointer) *GraphicsBrush {
+	ptr := cgo_wxGraphicsContext_CreateRadialGradientBrush(o.Ptr(), startX, startY, endX, endY, radius, oColor, cColor, matrix)
+	if ptr == nil {
+		return nil
+	}
+	obj := &GraphicsBrush{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *GraphicsContext) CreateSubBitmap(bitmap unsafe.Pointer, x float64, y float64, w float64, h float64) unsafe.Pointer {
-	return cgo_wxGraphicsContext_CreateSubBitmap(o.Ptr(), bitmap, x, y, w, h)
+func (o *GraphicsContext) CreateSubBitmap(bitmap unsafe.Pointer, x float64, y float64, w float64, h float64) *GraphicsBitmap {
+	ptr := cgo_wxGraphicsContext_CreateSubBitmap(o.Ptr(), bitmap, x, y, w, h)
+	if ptr == nil {
+		return nil
+	}
+	obj := &GraphicsBitmap{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *GraphicsContext) EndLayer() {
@@ -83,6 +143,10 @@ func (o *GraphicsContext) EndLayer() {
 func (o *GraphicsContext) FromDIP(sz unsafe.Pointer) Size {
 	retPtr := cgo_wxGraphicsContext_FromDIP(o.Ptr(), sz)
 	return sizeFromPtr(retPtr)
+}
+
+func (o *GraphicsContext) FromDIPInt(value int) int {
+	return cgo_wxGraphicsContext_FromDIPInt(o.Ptr(), value)
 }
 
 func (o *GraphicsContext) SetAntialiasMode(antialias int) bool {
@@ -111,8 +175,14 @@ func NewGraphicsContext(dc unsafe.Pointer) *GraphicsContext {
 	return obj
 }
 
-func (o *GraphicsContext) CreateDefaultMatrix() unsafe.Pointer {
-	return cgo_wxGraphicsContext_CreateDefaultMatrix(o.Ptr())
+func (o *GraphicsContext) CreateDefaultMatrix() *GraphicsMatrix {
+	ptr := cgo_wxGraphicsContext_CreateDefaultMatrix(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &GraphicsMatrix{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func NewGraphicsContextFromMemory(dc unsafe.Pointer) *GraphicsContext {
@@ -165,12 +235,24 @@ func NewGraphicsContextFromWindow(window unsafe.Pointer) *GraphicsContext {
 	return obj
 }
 
-func (o *GraphicsContext) CreateMatrix(a float64, b float64, c float64, d float64, tx float64, ty float64) unsafe.Pointer {
-	return cgo_wxGraphicsContext_CreateMatrix(o.Ptr(), a, b, c, d, tx, ty)
+func (o *GraphicsContext) CreateMatrix(a float64, b float64, c float64, d float64, tx float64, ty float64) *GraphicsMatrix {
+	ptr := cgo_wxGraphicsContext_CreateMatrix(o.Ptr(), a, b, c, d, tx, ty)
+	if ptr == nil {
+		return nil
+	}
+	obj := &GraphicsMatrix{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *GraphicsContext) CreatePath() unsafe.Pointer {
-	return cgo_wxGraphicsContext_CreatePath(o.Ptr())
+func (o *GraphicsContext) CreatePath() *GraphicsPath {
+	ptr := cgo_wxGraphicsContext_CreatePath(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &GraphicsPath{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *GraphicsContext) Delete() {
@@ -310,5 +392,67 @@ func (o *GraphicsContext) StrokePath(path unsafe.Pointer) {
 
 func (o *GraphicsContext) Translate(dx float64, dy float64) {
 	cgo_wxGraphicsContext_Translate(o.Ptr(), dx, dy)
+}
+
+func (o *GraphicsContext) DisableOffset() {
+	cgo_wxGraphicsContext_DisableOffset(o.Ptr())
+}
+
+func (o *GraphicsContext) EnableOffset(enable bool) {
+	cgo_wxGraphicsContext_EnableOffset(o.Ptr(), enable)
+}
+
+func (o *GraphicsContext) OffsetEnabled() bool {
+	return cgo_wxGraphicsContext_OffsetEnabled(o.Ptr())
+}
+
+func (o *GraphicsContext) ShouldOffset() bool {
+	return cgo_wxGraphicsContext_ShouldOffset(o.Ptr())
+}
+
+func (o *GraphicsContext) GetContentScaleFactor() float64 {
+	return cgo_wxGraphicsContext_GetContentScaleFactor(o.Ptr())
+}
+
+func (o *GraphicsContext) SetContentScaleFactor(factor float64) {
+	cgo_wxGraphicsContext_SetContentScaleFactor(o.Ptr(), factor)
+}
+
+func (o *GraphicsContext) GetWindow() unsafe.Pointer {
+	return cgo_wxGraphicsContext_GetWindow(o.Ptr())
+}
+
+func (o *GraphicsContext) ToDIP(value int) int {
+	return cgo_wxGraphicsContext_ToDIP(o.Ptr(), value)
+}
+
+func (o *GraphicsContext) EndDoc() {
+	cgo_wxGraphicsContext_EndDoc(o.Ptr())
+}
+
+func (o *GraphicsContext) EndPage() {
+	cgo_wxGraphicsContext_EndPage(o.Ptr())
+}
+
+func (o *GraphicsContext) Flush() {
+	cgo_wxGraphicsContext_Flush(o.Ptr())
+}
+
+func (o *GraphicsContext) GetAntialiasMode() int {
+	return cgo_wxGraphicsContext_GetAntialiasMode(o.Ptr())
+}
+
+func (o *GraphicsContext) GetCompositionMode() int {
+	return cgo_wxGraphicsContext_GetCompositionMode(o.Ptr())
+}
+
+func (o *GraphicsContext) GetInterpolationQuality() int {
+	return cgo_wxGraphicsContext_GetInterpolationQuality(o.Ptr())
+}
+
+func (o *GraphicsContext) StartDoc(message string) bool {
+	wxMessage := NewWxString(message)
+	defer wxMessage.Free()
+	return cgo_wxGraphicsContext_StartDoc(o.Ptr(), wxMessage.Ptr())
 }
 

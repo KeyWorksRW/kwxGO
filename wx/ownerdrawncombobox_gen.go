@@ -46,10 +46,12 @@ func NewOwnerDrawnComboBox(parent unsafe.Pointer, id int, value string, x int, y
 	return obj
 }
 
-func NewOwnerDrawnComboBoxWithChoices(parent unsafe.Pointer, id int, value string, x int, y int, width int, height int, count int, choices unsafe.Pointer, style int) *OwnerDrawnComboBox {
+func NewOwnerDrawnComboBoxWithChoices(parent unsafe.Pointer, id int, value string, x int, y int, width int, height int, choices []string, style int) *OwnerDrawnComboBox {
 	wxValue := NewWxString(value)
 	defer wxValue.Free()
-	ptr := cgo_wxOwnerDrawnComboBox_CreateWithChoices(parent, id, wxValue.Ptr(), x, y, width, height, count, choices, style)
+	choicesPtr, releaseChoices := wxStringTable(choices)
+	defer releaseChoices()
+	ptr := cgo_wxOwnerDrawnComboBox_CreateWithChoices(parent, id, wxValue.Ptr(), x, y, width, height, len(choices), choicesPtr, style)
 	if ptr == nil {
 		return nil
 	}
@@ -128,5 +130,17 @@ func (o *OwnerDrawnComboBox) SetStringSelection(str string) {
 	wxStr := NewWxString(str)
 	defer wxStr.Free()
 	cgo_wxOwnerDrawnComboBox_SetStringSelection(o.Ptr(), wxStr.Ptr())
+}
+
+func (o *OwnerDrawnComboBox) GetWidestItem() int {
+	return cgo_wxOwnerDrawnComboBox_GetWidestItem(o.Ptr())
+}
+
+func (o *OwnerDrawnComboBox) GetWidestItemWidth() int {
+	return cgo_wxOwnerDrawnComboBox_GetWidestItemWidth(o.Ptr())
+}
+
+func (o *OwnerDrawnComboBox) IsSorted() bool {
+	return cgo_wxOwnerDrawnComboBox_IsSorted(o.Ptr())
 }
 

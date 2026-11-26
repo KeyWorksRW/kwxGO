@@ -189,3 +189,253 @@ func RichTextBuffer_GetExtWildcard(combine bool, save bool, types unsafe.Pointer
 	return WxStringToGoAndFree(retPtr)
 }
 
+func (o *RichTextBuffer) BeginBold() bool {
+	return cgo_wxRichTextBuffer_BeginBold(o.Ptr())
+}
+
+func (o *RichTextBuffer) BeginCharacterStyle(characterStyle string) bool {
+	wxCharacterStyle := NewWxString(characterStyle)
+	defer wxCharacterStyle.Free()
+	return cgo_wxRichTextBuffer_BeginCharacterStyle(o.Ptr(), wxCharacterStyle.Ptr())
+}
+
+func (o *RichTextBuffer) BeginFontSize(pointSize int) bool {
+	return cgo_wxRichTextBuffer_BeginFontSize(o.Ptr(), pointSize)
+}
+
+func (o *RichTextBuffer) BeginItalic() bool {
+	return cgo_wxRichTextBuffer_BeginItalic(o.Ptr())
+}
+
+func (o *RichTextBuffer) BeginLeftIndent(leftIndent int, leftSubIndent int) bool {
+	return cgo_wxRichTextBuffer_BeginLeftIndent(o.Ptr(), leftIndent, leftSubIndent)
+}
+
+func (o *RichTextBuffer) BeginLineSpacing(lineSpacing int) bool {
+	return cgo_wxRichTextBuffer_BeginLineSpacing(o.Ptr(), lineSpacing)
+}
+
+func (o *RichTextBuffer) BeginListStyle(listStyle string, level int, number int) bool {
+	wxListStyle := NewWxString(listStyle)
+	defer wxListStyle.Free()
+	return cgo_wxRichTextBuffer_BeginListStyle(o.Ptr(), wxListStyle.Ptr(), level, number)
+}
+
+func (o *RichTextBuffer) BeginNumberedBullet(bulletNumber int, leftIndent int, leftSubIndent int, bulletStyle int) bool {
+	return cgo_wxRichTextBuffer_BeginNumberedBullet(o.Ptr(), bulletNumber, leftIndent, leftSubIndent, bulletStyle)
+}
+
+func (o *RichTextBuffer) BeginParagraphSpacing(before int, after int) bool {
+	return cgo_wxRichTextBuffer_BeginParagraphSpacing(o.Ptr(), before, after)
+}
+
+func (o *RichTextBuffer) BeginParagraphStyle(paragraphStyle string) bool {
+	wxParagraphStyle := NewWxString(paragraphStyle)
+	defer wxParagraphStyle.Free()
+	return cgo_wxRichTextBuffer_BeginParagraphStyle(o.Ptr(), wxParagraphStyle.Ptr())
+}
+
+func (o *RichTextBuffer) BeginRightIndent(rightIndent int) bool {
+	return cgo_wxRichTextBuffer_BeginRightIndent(o.Ptr(), rightIndent)
+}
+
+func (o *RichTextBuffer) BeginStandardBullet(bulletName string, leftIndent int, leftSubIndent int, bulletStyle int) bool {
+	wxBulletName := NewWxString(bulletName)
+	defer wxBulletName.Free()
+	return cgo_wxRichTextBuffer_BeginStandardBullet(o.Ptr(), wxBulletName.Ptr(), leftIndent, leftSubIndent, bulletStyle)
+}
+
+func (o *RichTextBuffer) BeginSymbolBullet(symbol string, leftIndent int, leftSubIndent int, bulletStyle int) bool {
+	wxSymbol := NewWxString(symbol)
+	defer wxSymbol.Free()
+	return cgo_wxRichTextBuffer_BeginSymbolBullet(o.Ptr(), wxSymbol.Ptr(), leftIndent, leftSubIndent, bulletStyle)
+}
+
+func (o *RichTextBuffer) BeginURL(url string, characterStyle string) bool {
+	wxUrl := NewWxString(url)
+	defer wxUrl.Free()
+	wxCharacterStyle := NewWxString(characterStyle)
+	defer wxCharacterStyle.Free()
+	return cgo_wxRichTextBuffer_BeginURL(o.Ptr(), wxUrl.Ptr(), wxCharacterStyle.Ptr())
+}
+
+func (o *RichTextBuffer) BeginUnderline() bool {
+	return cgo_wxRichTextBuffer_BeginUnderline(o.Ptr())
+}
+
+func (o *RichTextBuffer) EndAlignment() bool {
+	return cgo_wxRichTextBuffer_EndAlignment(o.Ptr())
+}
+
+func (o *RichTextBuffer) EndBold() bool {
+	return cgo_wxRichTextBuffer_EndBold(o.Ptr())
+}
+
+func (o *RichTextBuffer) EndCharacterStyle() bool {
+	return cgo_wxRichTextBuffer_EndCharacterStyle(o.Ptr())
+}
+
+func (o *RichTextBuffer) EndFont() bool {
+	return cgo_wxRichTextBuffer_EndFont(o.Ptr())
+}
+
+func (o *RichTextBuffer) EndFontSize() bool {
+	return cgo_wxRichTextBuffer_EndFontSize(o.Ptr())
+}
+
+func (o *RichTextBuffer) EndItalic() bool {
+	return cgo_wxRichTextBuffer_EndItalic(o.Ptr())
+}
+
+func (o *RichTextBuffer) EndLeftIndent() bool {
+	return cgo_wxRichTextBuffer_EndLeftIndent(o.Ptr())
+}
+
+func (o *RichTextBuffer) EndLineSpacing() bool {
+	return cgo_wxRichTextBuffer_EndLineSpacing(o.Ptr())
+}
+
+func (o *RichTextBuffer) EndListStyle() bool {
+	return cgo_wxRichTextBuffer_EndListStyle(o.Ptr())
+}
+
+func (o *RichTextBuffer) EndNumberedBullet() bool {
+	return cgo_wxRichTextBuffer_EndNumberedBullet(o.Ptr())
+}
+
+func (o *RichTextBuffer) EndParagraphSpacing() bool {
+	return cgo_wxRichTextBuffer_EndParagraphSpacing(o.Ptr())
+}
+
+func (o *RichTextBuffer) EndParagraphStyle() bool {
+	return cgo_wxRichTextBuffer_EndParagraphStyle(o.Ptr())
+}
+
+func (o *RichTextBuffer) EndRightIndent() bool {
+	return cgo_wxRichTextBuffer_EndRightIndent(o.Ptr())
+}
+
+func (o *RichTextBuffer) EndStandardBullet() bool {
+	return cgo_wxRichTextBuffer_EndStandardBullet(o.Ptr())
+}
+
+func (o *RichTextBuffer) EndSymbolBullet() bool {
+	return cgo_wxRichTextBuffer_EndSymbolBullet(o.Ptr())
+}
+
+func (o *RichTextBuffer) EndTextColour() bool {
+	return cgo_wxRichTextBuffer_EndTextColour(o.Ptr())
+}
+
+func (o *RichTextBuffer) EndURL() bool {
+	return cgo_wxRichTextBuffer_EndURL(o.Ptr())
+}
+
+func (o *RichTextBuffer) EndUnderline() bool {
+	return cgo_wxRichTextBuffer_EndUnderline(o.Ptr())
+}
+
+func (o *RichTextBuffer) EndAllStyles() bool {
+	return cgo_wxRichTextBuffer_EndAllStyles(o.Ptr())
+}
+
+func (o *RichTextBuffer) EndStyle() bool {
+	return cgo_wxRichTextBuffer_EndStyle(o.Ptr())
+}
+
+func (o *RichTextBuffer) ClearStyleStack() {
+	cgo_wxRichTextBuffer_ClearStyleStack(o.Ptr())
+}
+
+func (o *RichTextBuffer) GetStyleStackSize() int {
+	return cgo_wxRichTextBuffer_GetStyleStackSize(o.Ptr())
+}
+
+func (o *RichTextBuffer) ClearEventHandlers() {
+	cgo_wxRichTextBuffer_ClearEventHandlers(o.Ptr())
+}
+
+func (o *RichTextBuffer) GetCommandProcessor() unsafe.Pointer {
+	return cgo_wxRichTextBuffer_GetCommandProcessor(o.Ptr())
+}
+
+func (o *RichTextBuffer) GetScale() float64 {
+	return cgo_wxRichTextBuffer_GetScale(o.Ptr())
+}
+
+func (o *RichTextBuffer) SetScale(scale float64) {
+	cgo_wxRichTextBuffer_SetScale(o.Ptr(), scale)
+}
+
+func (o *RichTextBuffer) IsDirty() bool {
+	return cgo_wxRichTextBuffer_IsDirty(o.Ptr())
+}
+
+func (o *RichTextBuffer) IsModified() bool {
+	return cgo_wxRichTextBuffer_IsModified(o.Ptr())
+}
+
+func (o *RichTextBuffer) Modify(modify bool) {
+	cgo_wxRichTextBuffer_Modify(o.Ptr(), modify)
+}
+
+func (o *RichTextBuffer) CanPasteFromClipboard() bool {
+	return cgo_wxRichTextBuffer_CanPasteFromClipboard(o.Ptr())
+}
+
+func (o *RichTextBuffer) PasteFromClipboard(position int) bool {
+	return cgo_wxRichTextBuffer_PasteFromClipboard(o.Ptr(), position)
+}
+
+func RichTextBuffer_CleanUpDrawingHandlers() {
+	cgo_wxRichTextBuffer_CleanUpDrawingHandlers()
+}
+
+func RichTextBuffer_CleanUpFieldTypes() {
+	cgo_wxRichTextBuffer_CleanUpFieldTypes()
+}
+
+func RichTextBuffer_CleanUpHandlers() {
+	cgo_wxRichTextBuffer_CleanUpHandlers()
+}
+
+func RichTextBuffer_FindHandler(name string) unsafe.Pointer {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	return cgo_wxRichTextBuffer_FindHandler(wxName.Ptr())
+}
+
+func RichTextBuffer_RemoveHandler(name string) bool {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	return cgo_wxRichTextBuffer_RemoveHandler(wxName.Ptr())
+}
+
+func RichTextBuffer_InitStandardHandlers() {
+	cgo_wxRichTextBuffer_InitStandardHandlers()
+}
+
+func RichTextBuffer_GetBulletProportion() float32 {
+	return cgo_wxRichTextBuffer_GetBulletProportion()
+}
+
+func RichTextBuffer_GetBulletRightMargin() int {
+	return cgo_wxRichTextBuffer_GetBulletRightMargin()
+}
+
+func RichTextBuffer_SetBulletRightMargin(margin int) {
+	cgo_wxRichTextBuffer_SetBulletRightMargin(margin)
+}
+
+func RichTextBuffer_GetFloatingLayoutMode() bool {
+	return cgo_wxRichTextBuffer_GetFloatingLayoutMode()
+}
+
+func RichTextBuffer_SetFloatingLayoutMode(mode bool) {
+	cgo_wxRichTextBuffer_SetFloatingLayoutMode(mode)
+}
+
+func RichTextBuffer_GetRenderer() unsafe.Pointer {
+	return cgo_wxRichTextBuffer_GetRenderer()
+}
+

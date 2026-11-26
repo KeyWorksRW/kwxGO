@@ -18,6 +18,128 @@ func RibbonBarFromPtr(ptr unsafe.Pointer) *RibbonBar {
 	return obj
 }
 
+func (o *RibbonBar) AreKeyTipsShown() bool {
+	return cgo_wxRibbonBar_AreKeyTipsShown(o.Ptr())
+}
+
+func (o *RibbonBar) ShowKeyTips() bool {
+	return cgo_wxRibbonBar_ShowKeyTips(o.Ptr())
+}
+
+func (o *RibbonBar) HideKeyTips() {
+	cgo_wxRibbonBar_HideKeyTips(o.Ptr())
+}
+
+func (o *RibbonBar) SetKeyTipsTriggerKey(key_code int, modifiers int) {
+	cgo_wxRibbonBar_SetKeyTipsTriggerKey(o.Ptr(), key_code, modifiers)
+}
+
+func (o *RibbonBar) AddKeyTipsTriggerKey(key_code int, modifiers int) {
+	cgo_wxRibbonBar_AddKeyTipsTriggerKey(o.Ptr(), key_code, modifiers)
+}
+
+func (o *RibbonBar) ClearKeyTipsTriggerKeys() {
+	cgo_wxRibbonBar_ClearKeyTipsTriggerKeys(o.Ptr())
+}
+
+func (o *RibbonBar) GetDisplayMode() int {
+	return cgo_wxRibbonBar_GetDisplayMode(o.Ptr())
+}
+
+func (o *RibbonBar) HidePanels() {
+	cgo_wxRibbonBar_HidePanels(o.Ptr())
+}
+
+func (o *RibbonBar) IsPageShown(page int) bool {
+	return cgo_wxRibbonBar_IsPageShown(o.Ptr(), page)
+}
+
+func (o *RibbonBar) IsPageHighlighted(page int) bool {
+	return cgo_wxRibbonBar_IsPageHighlighted(o.Ptr(), page)
+}
+
+func (o *RibbonBar) RemovePageHighlight(page int) {
+	cgo_wxRibbonBar_RemovePageHighlight(o.Ptr(), page)
+}
+
+func (o *RibbonBar) SetActivePageIndex(page int) bool {
+	return cgo_wxRibbonBar_SetActivePageIndex(o.Ptr(), page)
+}
+
+func (o *RibbonBar) ShowBackstage(show bool) {
+	cgo_wxRibbonBar_ShowBackstage(o.Ptr(), show)
+}
+
+func (o *RibbonBar) IsBackstageShown() bool {
+	return cgo_wxRibbonBar_IsBackstageShown(o.Ptr())
+}
+
+func (o *RibbonBar) StyleBackstageTab(style bool) {
+	cgo_wxRibbonBar_StyleBackstageTab(o.Ptr(), style)
+}
+
+func (o *RibbonBar) IsBackstageTabStyled() bool {
+	return cgo_wxRibbonBar_IsBackstageTabStyled(o.Ptr())
+}
+
+func (o *RibbonBar) GetBackstageTabColour() *Colour {
+	ptr := cgo_wxRibbonBar_GetBackstageTabColour(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *RibbonBar) UpdateBackstageColours() {
+	cgo_wxRibbonBar_UpdateBackstageColours(o.Ptr())
+}
+
+func (o *RibbonBar) GetBackstagePage() unsafe.Pointer {
+	return cgo_wxRibbonBar_GetBackstagePage(o.Ptr())
+}
+
+func (o *RibbonBar) SetBackstagePage(page unsafe.Pointer) {
+	cgo_wxRibbonBar_SetBackstagePage(o.Ptr(), page)
+}
+
+func (o *RibbonBar) SetBackstage(backstage unsafe.Pointer, content unsafe.Pointer) {
+	cgo_wxRibbonBar_SetBackstage(o.Ptr(), backstage, content)
+}
+
+func (o *RibbonBar) IsToggleButtonHovered() bool {
+	return cgo_wxRibbonBar_IsToggleButtonHovered(o.Ptr())
+}
+
+func (o *RibbonBar) IsHelpButtonHovered() bool {
+	return cgo_wxRibbonBar_IsHelpButtonHovered(o.Ptr())
+}
+
+func (o *RibbonBar) IsTabRowFocused() bool {
+	return cgo_wxRibbonBar_IsTabRowFocused(o.Ptr())
+}
+
+func (o *RibbonBar) HideIfExpanded() {
+	cgo_wxRibbonBar_HideIfExpanded(o.Ptr())
+}
+
+func (o *RibbonBar) HasFocusableItems() bool {
+	return cgo_wxRibbonBar_HasFocusableItems(o.Ptr())
+}
+
+func (o *RibbonBar) FocusFirstItem() bool {
+	return cgo_wxRibbonBar_FocusFirstItem(o.Ptr())
+}
+
+func (o *RibbonBar) FocusLastItem() bool {
+	return cgo_wxRibbonBar_FocusLastItem(o.Ptr())
+}
+
+func (o *RibbonBar) ClearFocusedItem() {
+	cgo_wxRibbonBar_ClearFocusedItem(o.Ptr())
+}
+
 func NewRibbonBar(parent unsafe.Pointer, id int, x int, y int, width int, height int, style int) *RibbonBar {
 	ptr := cgo_wxRibbonBar_Create(parent, id, x, y, width, height, style)
 	if ptr == nil {

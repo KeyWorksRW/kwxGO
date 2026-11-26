@@ -486,6 +486,264 @@ func (o *RichTextCtrl) GetFirstVisiblePoint(x unsafe.Pointer, y unsafe.Pointer) 
 	cgo_wxRichTextCtrl_GetFirstVisiblePoint(o.Ptr(), x, y)
 }
 
+func (o *RichTextCtrl) CalcScrolledPosition(x int, y int, xx unsafe.Pointer, yy unsafe.Pointer) {
+	cgo_wxRichTextCtrl_CalcScrolledPosition(o.Ptr(), x, y, xx, yy)
+}
+
+func (o *RichTextCtrl) CalcUnscrolledPosition(x int, y int, xx unsafe.Pointer, yy unsafe.Pointer) {
+	cgo_wxRichTextCtrl_CalcUnscrolledPosition(o.Ptr(), x, y, xx, yy)
+}
+
+func (o *RichTextCtrl) DisableAutoScrollOutside() {
+	cgo_wxRichTextCtrl_DisableAutoScrollOutside(o.Ptr())
+}
+
+func (o *RichTextCtrl) DisableAutoscrollWithoutCapture() {
+	cgo_wxRichTextCtrl_DisableAutoscrollWithoutCapture(o.Ptr())
+}
+
+func (o *RichTextCtrl) DisableKeyboardScrolling() {
+	cgo_wxRichTextCtrl_DisableKeyboardScrolling(o.Ptr())
+}
+
+func (o *RichTextCtrl) EnableAutoscrollWithoutCapture() {
+	cgo_wxRichTextCtrl_EnableAutoscrollWithoutCapture(o.Ptr())
+}
+
+func (o *RichTextCtrl) EnableScrolling(x_scrolling bool, y_scrolling bool) {
+	cgo_wxRichTextCtrl_EnableScrolling(o.Ptr(), x_scrolling, y_scrolling)
+}
+
+func (o *RichTextCtrl) GetScrollLines(orient int) int {
+	return cgo_wxRichTextCtrl_GetScrollLines(o.Ptr(), orient)
+}
+
+func (o *RichTextCtrl) GetScrollPageSize(orient int) int {
+	return cgo_wxRichTextCtrl_GetScrollPageSize(o.Ptr(), orient)
+}
+
+func (o *RichTextCtrl) GetScrollPixelsPerUnit(pixelsPerUnitX unsafe.Pointer, pixelsPerUnitY unsafe.Pointer) {
+	cgo_wxRichTextCtrl_GetScrollPixelsPerUnit(o.Ptr(), pixelsPerUnitX, pixelsPerUnitY)
+}
+
+func (o *RichTextCtrl) GetTargetRect() Rect {
+	retPtr := cgo_wxRichTextCtrl_GetTargetRect(o.Ptr())
+	return rectFromPtr(retPtr)
+}
+
+func (o *RichTextCtrl) GetTargetWindow() unsafe.Pointer {
+	return cgo_wxRichTextCtrl_GetTargetWindow(o.Ptr())
+}
+
+func (o *RichTextCtrl) GetViewStart(x unsafe.Pointer, y unsafe.Pointer) {
+	cgo_wxRichTextCtrl_GetViewStart(o.Ptr(), x, y)
+}
+
+func (o *RichTextCtrl) GetViewStartPoint() Point {
+	retPtr := cgo_wxRichTextCtrl_GetViewStartPoint(o.Ptr())
+	return pointFromPtr(retPtr)
+}
+
+func (o *RichTextCtrl) IsAutoScrolling() bool {
+	return cgo_wxRichTextCtrl_IsAutoScrolling(o.Ptr())
+}
+
+func (o *RichTextCtrl) IsScrollbarShown(orient int) bool {
+	return cgo_wxRichTextCtrl_IsScrollbarShown(o.Ptr(), orient)
+}
+
+func (o *RichTextCtrl) Scroll(x int, y int) {
+	cgo_wxRichTextCtrl_Scroll(o.Ptr(), x, y)
+}
+
+func (o *RichTextCtrl) SetScaleXY(xs float64, ys float64) {
+	cgo_wxRichTextCtrl_SetScaleXY(o.Ptr(), xs, ys)
+}
+
+func (o *RichTextCtrl) GetScaleX() float64 {
+	return cgo_wxRichTextCtrl_GetScaleX(o.Ptr())
+}
+
+func (o *RichTextCtrl) GetScaleY() float64 {
+	return cgo_wxRichTextCtrl_GetScaleY(o.Ptr())
+}
+
+func (o *RichTextCtrl) SetScrollPageSize(orient int, pageSize int) {
+	cgo_wxRichTextCtrl_SetScrollPageSize(o.Ptr(), orient, pageSize)
+}
+
+func (o *RichTextCtrl) SetScrollRate(xstep int, ystep int) {
+	cgo_wxRichTextCtrl_SetScrollRate(o.Ptr(), xstep, ystep)
+}
+
+func (o *RichTextCtrl) SetScrollbars(pixelsPerUnitX int, pixelsPerUnitY int, noUnitsX int, noUnitsY int, xPos int, yPos int, noRefresh bool) {
+	cgo_wxRichTextCtrl_SetScrollbars(o.Ptr(), pixelsPerUnitX, pixelsPerUnitY, noUnitsX, noUnitsY, xPos, yPos, noRefresh)
+}
+
+func (o *RichTextCtrl) StopAutoScrolling() {
+	cgo_wxRichTextCtrl_StopAutoScrolling(o.Ptr())
+}
+
+func (o *RichTextCtrl) AdjustScrollbars() {
+	cgo_wxRichTextCtrl_AdjustScrollbars(o.Ptr())
+}
+
+func (o *RichTextCtrl) GetBufferBitmap() unsafe.Pointer {
+	return cgo_wxRichTextCtrl_GetBufferBitmap(o.Ptr())
+}
+
+func (o *RichTextCtrl) GetCaretPositionForDefaultStyle() int {
+	return cgo_wxRichTextCtrl_GetCaretPositionForDefaultStyle(o.Ptr())
+}
+
+func (o *RichTextCtrl) SetCaretPositionForDefaultStyle(pos int) {
+	cgo_wxRichTextCtrl_SetCaretPositionForDefaultStyle(o.Ptr(), pos)
+}
+
+func (o *RichTextCtrl) IsDefaultStyleShowing() bool {
+	return cgo_wxRichTextCtrl_IsDefaultStyleShowing(o.Ptr())
+}
+
+func (o *RichTextCtrl) EnableImages(enable bool) {
+	cgo_wxRichTextCtrl_EnableImages(o.Ptr(), enable)
+}
+
+func (o *RichTextCtrl) GetImagesEnabled() bool {
+	return cgo_wxRichTextCtrl_GetImagesEnabled(o.Ptr())
+}
+
+func (o *RichTextCtrl) EnableDelayedImageLoading(enable bool) {
+	cgo_wxRichTextCtrl_EnableDelayedImageLoading(o.Ptr(), enable)
+}
+
+func (o *RichTextCtrl) GetDelayedImageLoading() bool {
+	return cgo_wxRichTextCtrl_GetDelayedImageLoading(o.Ptr())
+}
+
+func (o *RichTextCtrl) ProcessDelayedImageLoading(refresh bool) bool {
+	return cgo_wxRichTextCtrl_ProcessDelayedImageLoading(o.Ptr(), refresh)
+}
+
+func (o *RichTextCtrl) RequestDelayedImageProcessing() {
+	cgo_wxRichTextCtrl_RequestDelayedImageProcessing(o.Ptr())
+}
+
+func (o *RichTextCtrl) GetVisibleLineForCaretPosition(caretPosition int) unsafe.Pointer {
+	return cgo_wxRichTextCtrl_GetVisibleLineForCaretPosition(o.Ptr(), caretPosition)
+}
+
+func (o *RichTextCtrl) MoveCaretBack(oldPosition int) {
+	cgo_wxRichTextCtrl_MoveCaretBack(o.Ptr(), oldPosition)
+}
+
+func (o *RichTextCtrl) MoveCaretForward(oldPosition int) {
+	cgo_wxRichTextCtrl_MoveCaretForward(o.Ptr(), oldPosition)
+}
+
+func (o *RichTextCtrl) PositionToCoords(pos int) Point {
+	retPtr := cgo_wxRichTextCtrl_PositionToCoords(o.Ptr(), pos)
+	return pointFromPtr(retPtr)
+}
+
+func (o *RichTextCtrl) Invalidate() {
+	cgo_wxRichTextCtrl_Invalidate(o.Ptr())
+}
+
+func (o *RichTextCtrl) SetModified(modified bool) {
+	cgo_wxRichTextCtrl_SetModified(o.Ptr(), modified)
+}
+
+func (o *RichTextCtrl) EmptyUndoBuffer() {
+	cgo_wxRichTextCtrl_EmptyUndoBuffer(o.Ptr())
+}
+
+func (o *RichTextCtrl) BeginBatchUndo(cmdName string) bool {
+	wxCmdName := NewWxString(cmdName)
+	defer wxCmdName.Free()
+	return cgo_wxRichTextCtrl_BeginBatchUndo(o.Ptr(), wxCmdName.Ptr())
+}
+
+func (o *RichTextCtrl) EndBatchUndo() bool {
+	return cgo_wxRichTextCtrl_EndBatchUndo(o.Ptr())
+}
+
+func (o *RichTextCtrl) BatchingUndo() bool {
+	return cgo_wxRichTextCtrl_BatchingUndo(o.Ptr())
+}
+
+func (o *RichTextCtrl) SuppressingUndo() bool {
+	return cgo_wxRichTextCtrl_SuppressingUndo(o.Ptr())
+}
+
+func (o *RichTextCtrl) DeleteSelectedContent(newPos unsafe.Pointer) bool {
+	return cgo_wxRichTextCtrl_DeleteSelectedContent(o.Ptr(), newPos)
+}
+
+func (o *RichTextCtrl) ExtendSelection(oldPosition int, newPosition int, flags int) bool {
+	return cgo_wxRichTextCtrl_ExtendSelection(o.Ptr(), oldPosition, newPosition, flags)
+}
+
+func (o *RichTextCtrl) KeyboardNavigate(keyCode int, flags int) bool {
+	return cgo_wxRichTextCtrl_KeyboardNavigate(o.Ptr(), keyCode, flags)
+}
+
+func (o *RichTextCtrl) IsRTFSupported() bool {
+	return cgo_wxRichTextCtrl_IsRTFSupported(o.Ptr())
+}
+
+func (o *RichTextCtrl) GetRTFValue() string {
+	retPtr := cgo_wxRichTextCtrl_GetRTFValue(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *RichTextCtrl) SetRTFValue(value string) {
+	wxValue := NewWxString(value)
+	defer wxValue.Free()
+	cgo_wxRichTextCtrl_SetRTFValue(o.Ptr(), wxValue.Ptr())
+}
+
+func (o *RichTextCtrl) GetLineHeight() int {
+	return cgo_wxRichTextCtrl_GetLineHeight(o.Ptr())
+}
+
+func (o *RichTextCtrl) SetLineHeight(height int) {
+	cgo_wxRichTextCtrl_SetLineHeight(o.Ptr(), height)
+}
+
+func (o *RichTextCtrl) GetTextCursor() *Cursor {
+	ptr := cgo_wxRichTextCtrl_GetTextCursor(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Cursor{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *RichTextCtrl) GetURLCursor() *Cursor {
+	ptr := cgo_wxRichTextCtrl_GetURLCursor(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Cursor{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func RichTextCtrl_GetAvailableFontNames() *ArrayString {
+	ptr := cgo_wxRichTextCtrl_GetAvailableFontNames()
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayString{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func RichTextCtrl_ClearAvailableFontNames() {
+	cgo_wxRichTextCtrl_ClearAvailableFontNames()
+}
+
 func NewRichTextCtrl(parent unsafe.Pointer, id int, x int, y int, width int, height int, style int) *RichTextCtrl {
 	ptr := cgo_wxRichTextCtrl_Create(parent, id, x, y, width, height, style)
 	if ptr == nil {
@@ -691,8 +949,14 @@ func (o *RichTextCtrl) SetDefaultStyle(style unsafe.Pointer) bool {
 	return cgo_wxRichTextCtrl_SetDefaultStyle(o.Ptr(), style)
 }
 
-func (o *RichTextCtrl) GetDefaultStyle() unsafe.Pointer {
-	return cgo_wxRichTextCtrl_GetDefaultStyle(o.Ptr())
+func (o *RichTextCtrl) GetDefaultStyle() *TextAttr {
+	ptr := cgo_wxRichTextCtrl_GetDefaultStyle(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &TextAttr{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *RichTextCtrl) SetFont(font unsafe.Pointer) bool {

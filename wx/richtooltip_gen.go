@@ -52,6 +52,10 @@ func (o *RichToolTip) SetIconBitmap(icon unsafe.Pointer) {
 	cgo_wxRichToolTip_SetIconBitmap(o.Ptr(), icon)
 }
 
+func (o *RichToolTip) SetIconBundle(icon unsafe.Pointer) {
+	cgo_wxRichToolTip_SetIconBundle(o.Ptr(), icon)
+}
+
 func (o *RichToolTip) SetTimeout(milliseconds uint, show_delay uint) {
 	cgo_wxRichToolTip_SetTimeout(o.Ptr(), milliseconds, show_delay)
 }

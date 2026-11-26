@@ -18,6 +18,14 @@ func OutputStreamFromPtr(ptr unsafe.Pointer) *OutputStream {
 	return obj
 }
 
+func (o *OutputStream) Close() bool {
+	return cgo_wxOutputStream_Close(o.Ptr())
+}
+
+func (o *OutputStream) TellO() int64 {
+	return cgo_wxOutputStream_TellO(o.Ptr())
+}
+
 func (o *OutputStream) Delete() {
 	if o.Borrowed() {
 		return

@@ -106,3 +106,87 @@ func (o *HeaderColumnSimple) SetWidth(width int) {
 	cgo_wxHeaderColumnSimple_SetWidth(o.Ptr(), width)
 }
 
+func (o *HeaderColumnSimple) ChangeFlag(flag int, set bool) {
+	cgo_wxHeaderColumnSimple_ChangeFlag(o.Ptr(), flag, set)
+}
+
+func (o *HeaderColumnSimple) ClearFlag(flag int) {
+	cgo_wxHeaderColumnSimple_ClearFlag(o.Ptr(), flag)
+}
+
+func (o *HeaderColumnSimple) GetBitmap() *Bitmap {
+	ptr := cgo_wxHeaderColumnSimple_GetBitmap(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *HeaderColumnSimple) GetBitmapBundle() *BitmapBundle {
+	ptr := cgo_wxHeaderColumnSimple_GetBitmapBundle(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &BitmapBundle{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *HeaderColumnSimple) HasFlag(flag int) bool {
+	return cgo_wxHeaderColumnSimple_HasFlag(o.Ptr(), flag)
+}
+
+func (o *HeaderColumnSimple) IsShown() bool {
+	return cgo_wxHeaderColumnSimple_IsShown(o.Ptr())
+}
+
+func (o *HeaderColumnSimple) IsHidden() bool {
+	return cgo_wxHeaderColumnSimple_IsHidden(o.Ptr())
+}
+
+func (o *HeaderColumnSimple) IsReorderable() bool {
+	return cgo_wxHeaderColumnSimple_IsReorderable(o.Ptr())
+}
+
+func (o *HeaderColumnSimple) IsResizeable() bool {
+	return cgo_wxHeaderColumnSimple_IsResizeable(o.Ptr())
+}
+
+func (o *HeaderColumnSimple) IsSortable() bool {
+	return cgo_wxHeaderColumnSimple_IsSortable(o.Ptr())
+}
+
+func (o *HeaderColumnSimple) SetFlag(flag int) {
+	cgo_wxHeaderColumnSimple_SetFlag(o.Ptr(), flag)
+}
+
+func (o *HeaderColumnSimple) SetHidden(hidden bool) {
+	cgo_wxHeaderColumnSimple_SetHidden(o.Ptr(), hidden)
+}
+
+func (o *HeaderColumnSimple) SetReorderable(reorderable bool) {
+	cgo_wxHeaderColumnSimple_SetReorderable(o.Ptr(), reorderable)
+}
+
+func (o *HeaderColumnSimple) SetResizeable(resizable bool) {
+	cgo_wxHeaderColumnSimple_SetResizeable(o.Ptr(), resizable)
+}
+
+func (o *HeaderColumnSimple) SetSortable(sortable bool) {
+	cgo_wxHeaderColumnSimple_SetSortable(o.Ptr(), sortable)
+}
+
+func (o *HeaderColumnSimple) ToggleFlag(flag int) {
+	cgo_wxHeaderColumnSimple_ToggleFlag(o.Ptr(), flag)
+}
+
+func (o *HeaderColumnSimple) ToggleSortOrder() {
+	cgo_wxHeaderColumnSimple_ToggleSortOrder(o.Ptr())
+}
+
+func (o *HeaderColumnSimple) UnsetAsSortKey() {
+	cgo_wxHeaderColumnSimple_UnsetAsSortKey(o.Ptr())
+}
+

@@ -18,6 +18,34 @@ func HtmlHelpControllerFromPtr(ptr unsafe.Pointer) *HtmlHelpController {
 	return obj
 }
 
+func (o *HtmlHelpController) FindTopLevelWindow() unsafe.Pointer {
+	return cgo_wxHtmlHelpController_FindTopLevelWindow(o.Ptr())
+}
+
+func (o *HtmlHelpController) GetParentWindow() unsafe.Pointer {
+	return cgo_wxHtmlHelpController_GetParentWindow(o.Ptr())
+}
+
+func (o *HtmlHelpController) GetDialog() unsafe.Pointer {
+	return cgo_wxHtmlHelpController_GetDialog(o.Ptr())
+}
+
+func (o *HtmlHelpController) GetHelpData() unsafe.Pointer {
+	return cgo_wxHtmlHelpController_GetHelpData(o.Ptr())
+}
+
+func (o *HtmlHelpController) GetHelpWindow() unsafe.Pointer {
+	return cgo_wxHtmlHelpController_GetHelpWindow(o.Ptr())
+}
+
+func (o *HtmlHelpController) MakeModalIfNeeded() {
+	cgo_wxHtmlHelpController_MakeModalIfNeeded(o.Ptr())
+}
+
+func (o *HtmlHelpController) SetHelpWindow(help_window unsafe.Pointer) {
+	cgo_wxHtmlHelpController_SetHelpWindow(o.Ptr(), help_window)
+}
+
 func (o *HtmlHelpController) AddBook(book unsafe.Pointer, show_wait_msg int) bool {
 	return cgo_wxHtmlHelpController_AddBook(o.Ptr(), book, show_wait_msg)
 }

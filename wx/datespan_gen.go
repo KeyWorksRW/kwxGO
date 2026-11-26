@@ -151,3 +151,87 @@ func (o *DateSpan) IsEqualTo(other unsafe.Pointer) bool {
 	return cgo_wxDateSpan_IsEqualTo(o.Ptr(), other)
 }
 
+func DateSpan_Day() *DateSpan {
+	ptr := cgo_wxDateSpan_Day()
+	if ptr == nil {
+		return nil
+	}
+	obj := &DateSpan{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func DateSpan_Days(days int) *DateSpan {
+	ptr := cgo_wxDateSpan_Days(days)
+	if ptr == nil {
+		return nil
+	}
+	obj := &DateSpan{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func DateSpan_Month() *DateSpan {
+	ptr := cgo_wxDateSpan_Month()
+	if ptr == nil {
+		return nil
+	}
+	obj := &DateSpan{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func DateSpan_Months(months int) *DateSpan {
+	ptr := cgo_wxDateSpan_Months(months)
+	if ptr == nil {
+		return nil
+	}
+	obj := &DateSpan{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func DateSpan_Week() *DateSpan {
+	ptr := cgo_wxDateSpan_Week()
+	if ptr == nil {
+		return nil
+	}
+	obj := &DateSpan{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func DateSpan_Weeks(weeks int) *DateSpan {
+	ptr := cgo_wxDateSpan_Weeks(weeks)
+	if ptr == nil {
+		return nil
+	}
+	obj := &DateSpan{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func DateSpan_Year() *DateSpan {
+	ptr := cgo_wxDateSpan_Year()
+	if ptr == nil {
+		return nil
+	}
+	obj := &DateSpan{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func DateSpan_Years(years int) *DateSpan {
+	ptr := cgo_wxDateSpan_Years(years)
+	if ptr == nil {
+		return nil
+	}
+	obj := &DateSpan{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *DateSpan) Neg() {
+	cgo_wxDateSpan_Neg(o.Ptr())
+}
+

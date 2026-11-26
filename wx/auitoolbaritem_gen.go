@@ -221,3 +221,23 @@ func (o *AuiToolBarItem) GetAlignment() int {
 	return cgo_wxAuiToolBarItem_GetAlignment(o.Ptr())
 }
 
+func (o *AuiToolBarItem) CanBeToggled() bool {
+	return cgo_wxAuiToolBarItem_CanBeToggled(o.Ptr())
+}
+
+func (o *AuiToolBarItem) GetBitmapBundle() unsafe.Pointer {
+	return cgo_wxAuiToolBarItem_GetBitmapBundle(o.Ptr())
+}
+
+func (o *AuiToolBarItem) GetDisabledBitmapBundle() unsafe.Pointer {
+	return cgo_wxAuiToolBarItem_GetDisabledBitmapBundle(o.Ptr())
+}
+
+func (o *AuiToolBarItem) GetHoverBitmapBundle() unsafe.Pointer {
+	return cgo_wxAuiToolBarItem_GetHoverBitmapBundle(o.Ptr())
+}
+
+func (o *AuiToolBarItem) GetClientData() unsafe.Pointer {
+	return cgo_wxAuiToolBarItem_GetClientData(o.Ptr())
+}
+

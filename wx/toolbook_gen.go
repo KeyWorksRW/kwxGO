@@ -107,3 +107,15 @@ func (o *Toolbook) SetSelection(nPage int) int {
 	return cgo_wxToolbook_SetSelection(o.Ptr(), nPage)
 }
 
+func (o *Toolbook) EnablePage(page int, enable bool) bool {
+	return cgo_wxToolbook_EnablePage(o.Ptr(), page, enable)
+}
+
+func (o *Toolbook) Realize() {
+	cgo_wxToolbook_Realize(o.Ptr())
+}
+
+func (o *Toolbook) SetFocusIgnoringChildren() {
+	cgo_wxToolbook_SetFocusIgnoringChildren(o.Ptr())
+}
+

@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type PropertyGridEvent struct{ NotifyEvent }
+type PropertyGridEvent struct{ CommandEvent }
 
 // PropertyGridEventFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -32,6 +32,41 @@ func (o *PropertyGridEvent) GetValidationFailureBehavior() int {
 	return cgo_wxPropertyGridEvent_GetValidationFailureBehavior(o.Ptr())
 }
 
+func (o *PropertyGridEvent) GetMainParent() unsafe.Pointer {
+	return cgo_wxPropertyGridEvent_GetMainParent(o.Ptr())
+}
+
+func (o *PropertyGridEvent) GetPropertyName() string {
+	retPtr := cgo_wxPropertyGridEvent_GetPropertyName(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *PropertyGridEvent) GetPropertyValue() *Variant {
+	ptr := cgo_wxPropertyGridEvent_GetPropertyValue(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Variant{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *PropertyGridEvent) GetValidationInfo() unsafe.Pointer {
+	return cgo_wxPropertyGridEvent_GetValidationInfo(o.Ptr())
+}
+
+func (o *PropertyGridEvent) SetCanVeto(can_veto bool) {
+	cgo_wxPropertyGridEvent_SetCanVeto(o.Ptr(), can_veto)
+}
+
+func (o *PropertyGridEvent) SetColumn(column uint) {
+	cgo_wxPropertyGridEvent_SetColumn(o.Ptr(), column)
+}
+
+func (o *PropertyGridEvent) WasVetoed() bool {
+	return cgo_wxPropertyGridEvent_WasVetoed(o.Ptr())
+}
+
 func (o *PropertyGridEvent) HasProperty() bool {
 	return cgo_wxPropertyGridEvent_HasProperty(o.Ptr())
 }
@@ -44,8 +79,14 @@ func (o *PropertyGridEvent) GetColumn() uint {
 	return cgo_wxPropertyGridEvent_GetColumn(o.Ptr())
 }
 
-func (o *PropertyGridEvent) GetValue() unsafe.Pointer {
-	return cgo_wxPropertyGridEvent_GetValue(o.Ptr())
+func (o *PropertyGridEvent) GetValue() *Variant {
+	ptr := cgo_wxPropertyGridEvent_GetValue(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Variant{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *PropertyGridEvent) Veto(veto bool) {

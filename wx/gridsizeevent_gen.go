@@ -18,6 +18,50 @@ func GridSizeEventFromPtr(ptr unsafe.Pointer) *GridSizeEvent {
 	return obj
 }
 
+func (o *GridSizeEvent) Clone() unsafe.Pointer {
+	return cgo_wxGridSizeEvent_Clone(o.Ptr())
+}
+
+func (o *GridSizeEvent) CmdDown() bool {
+	return cgo_wxGridSizeEvent_CmdDown(o.Ptr())
+}
+
+func (o *GridSizeEvent) GetModifiers() int {
+	return cgo_wxGridSizeEvent_GetModifiers(o.Ptr())
+}
+
+func (o *GridSizeEvent) HasAnyModifiers() bool {
+	return cgo_wxGridSizeEvent_HasAnyModifiers(o.Ptr())
+}
+
+func (o *GridSizeEvent) HasModifiers() bool {
+	return cgo_wxGridSizeEvent_HasModifiers(o.Ptr())
+}
+
+func (o *GridSizeEvent) RawControlDown() bool {
+	return cgo_wxGridSizeEvent_RawControlDown(o.Ptr())
+}
+
+func (o *GridSizeEvent) SetAltDown(down bool) {
+	cgo_wxGridSizeEvent_SetAltDown(o.Ptr(), down)
+}
+
+func (o *GridSizeEvent) SetControlDown(down bool) {
+	cgo_wxGridSizeEvent_SetControlDown(o.Ptr(), down)
+}
+
+func (o *GridSizeEvent) SetMetaDown(down bool) {
+	cgo_wxGridSizeEvent_SetMetaDown(o.Ptr(), down)
+}
+
+func (o *GridSizeEvent) SetRawControlDown(down bool) {
+	cgo_wxGridSizeEvent_SetRawControlDown(o.Ptr(), down)
+}
+
+func (o *GridSizeEvent) SetShiftDown(down bool) {
+	cgo_wxGridSizeEvent_SetShiftDown(o.Ptr(), down)
+}
+
 func (o *GridSizeEvent) GetRowOrCol() int {
 	return cgo_wxGridSizeEvent_GetRowOrCol(o.Ptr())
 }

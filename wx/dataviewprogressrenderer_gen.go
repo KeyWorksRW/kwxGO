@@ -30,3 +30,8 @@ func NewDataViewProgressRenderer(label string, variantType string, mode int, ali
 	return obj
 }
 
+func DataViewProgressRenderer_GetDefaultType() string {
+	retPtr := cgo_wxDataViewProgressRenderer_GetDefaultType()
+	return CStringToGoAndFree(retPtr)
+}
+

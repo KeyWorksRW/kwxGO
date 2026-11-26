@@ -70,6 +70,10 @@ func (o *Process) IsInputOpened() bool {
 	return cgo_wxProcess_IsInputOpened(o.Ptr())
 }
 
+func (o *Process) SetPid(pid int) {
+	cgo_wxProcess_SetPid(o.Ptr(), pid)
+}
+
 func (o *Process) CloseOutput() {
 	cgo_wxProcess_CloseOutput(o.Ptr())
 }

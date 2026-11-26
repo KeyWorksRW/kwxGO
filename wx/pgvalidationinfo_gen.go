@@ -54,7 +54,13 @@ func (o *PGValidationInfo) SetFailureMessage(message string) {
 	cgo_wxPGValidationInfo_SetFailureMessage(o.Ptr(), wxMessage.Ptr())
 }
 
-func (o *PGValidationInfo) GetValue() unsafe.Pointer {
-	return cgo_wxPGValidationInfo_GetValue(o.Ptr())
+func (o *PGValidationInfo) GetValue() *Variant {
+	ptr := cgo_wxPGValidationInfo_GetValue(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Variant{}
+	obj.SetPtr(ptr)
+	return obj
 }
 

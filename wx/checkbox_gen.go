@@ -57,6 +57,10 @@ func (o *CheckBox) GetValue() bool {
 	return cgo_wxCheckBox_GetValue(o.Ptr())
 }
 
+func (o *CheckBox) IsChecked() bool {
+	return cgo_wxCheckBox_IsChecked(o.Ptr())
+}
+
 func (o *CheckBox) SetValue(value int) {
 	cgo_wxCheckBox_SetValue(o.Ptr(), value)
 }

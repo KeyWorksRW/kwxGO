@@ -22,3 +22,7 @@ func (o *ActivateEvent) GetActive() bool {
 	return cgo_wxActivateEvent_GetActive(o.Ptr())
 }
 
+func (o *ActivateEvent) GetActivationReason() int {
+	return cgo_wxActivateEvent_GetActivationReason(o.Ptr())
+}
+

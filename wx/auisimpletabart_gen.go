@@ -91,3 +91,31 @@ func (o *AuiSimpleTabArt) GetBestTabCtrlSize(window unsafe.Pointer, pages unsafe
 	return cgo_wxAuiSimpleTabArt_GetBestTabCtrlSize(o.Ptr(), window, pages, width, height)
 }
 
+func (o *AuiSimpleTabArt) GetNormalFont() *Font {
+	ptr := cgo_wxAuiSimpleTabArt_GetNormalFont(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Font{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *AuiSimpleTabArt) GetSelectedFont() *Font {
+	ptr := cgo_wxAuiSimpleTabArt_GetSelectedFont(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Font{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *AuiSimpleTabArt) UpdateColoursFromSystem() {
+	cgo_wxAuiSimpleTabArt_UpdateColoursFromSystem(o.Ptr())
+}
+
+func (o *AuiSimpleTabArt) UpdateDpi() {
+	cgo_wxAuiSimpleTabArt_UpdateDpi(o.Ptr())
+}
+

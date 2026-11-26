@@ -39,3 +39,7 @@ func (o *GenericFontDialog) Delete() {
 	cgo_wxGenericFontDialog_Delete(o.Ptr())
 }
 
+func (o *GenericFontDialog) InitializeFont() {
+	cgo_wxGenericFontDialog_InitializeFont(o.Ptr())
+}
+

@@ -137,3 +137,25 @@ func (o *GenericDirCtrl) GetPathForItem(item unsafe.Pointer) string {
 	return WxStringToGoAndFree(retPtr)
 }
 
+func (o *GenericDirCtrl) GetRootId() *TreeItemId {
+	ptr := cgo_wxGenericDirCtrl_GetRootId(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &TreeItemId{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *GenericDirCtrl) GetShowHidden() bool {
+	return cgo_wxGenericDirCtrl_GetShowHidden(o.Ptr())
+}
+
+func (o *GenericDirCtrl) Init() {
+	cgo_wxGenericDirCtrl_Init(o.Ptr())
+}
+
+func (o *GenericDirCtrl) SetupSections() {
+	cgo_wxGenericDirCtrl_SetupSections(o.Ptr())
+}
+

@@ -105,3 +105,51 @@ func (o *RichTextFormattingDialog) TransferDataFromWindow() bool {
 	return cgo_wxRichTextFormattingDialog_TransferDataFromWindow(o.Ptr())
 }
 
+func (o *RichTextFormattingDialog) AddPageId(id int) {
+	cgo_wxRichTextFormattingDialog_AddPageId(o.Ptr(), id)
+}
+
+func RichTextFormattingDialog_GetColourData(ref unsafe.Pointer) {
+	cgo_wxRichTextFormattingDialog_GetColourData(ref)
+}
+
+func (o *RichTextFormattingDialog) GetImageCount() int {
+	return cgo_wxRichTextFormattingDialog_GetImageCount(o.Ptr())
+}
+
+func (o *RichTextFormattingDialog) GetImageList() unsafe.Pointer {
+	return cgo_wxRichTextFormattingDialog_GetImageList(o.Ptr())
+}
+
+func RichTextFormattingDialog_GetLastPage() int {
+	return cgo_wxRichTextFormattingDialog_GetLastPage()
+}
+
+func RichTextFormattingDialog_GetRestoreLastPage() int {
+	return cgo_wxRichTextFormattingDialog_GetRestoreLastPage()
+}
+
+func (o *RichTextFormattingDialog) HasImages() bool {
+	return cgo_wxRichTextFormattingDialog_HasImages(o.Ptr())
+}
+
+func RichTextFormattingDialog_SetLastPage(lastPage int) {
+	cgo_wxRichTextFormattingDialog_SetLastPage(lastPage)
+}
+
+func RichTextFormattingDialog_SetRestoreLastPage(restore bool) {
+	cgo_wxRichTextFormattingDialog_SetRestoreLastPage(restore)
+}
+
+func RichTextFormattingDialog_SetShowToolTips(show bool) {
+	cgo_wxRichTextFormattingDialog_SetShowToolTips(show)
+}
+
+func RichTextFormattingDialog_ShowToolTips() bool {
+	return cgo_wxRichTextFormattingDialog_ShowToolTips()
+}
+
+func (o *RichTextFormattingDialog) TakeOwnership() {
+	cgo_wxRichTextFormattingDialog_TakeOwnership(o.Ptr())
+}
+

@@ -112,3 +112,27 @@ func (o *RegEx) ReplaceFirst(text string, replacement string) int {
 	return cgo_wxRegEx_ReplaceFirst(o.Ptr(), wxText.Ptr(), wxReplacement.Ptr())
 }
 
+func RegEx_QuoteMeta(str string) string {
+	wxStr := NewWxString(str)
+	defer wxStr.Free()
+	retPtr := cgo_wxRegEx_QuoteMeta(wxStr.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func RegEx_ConvertFromBasic(basic_expr string) string {
+	wxBasic_expr := NewWxString(basic_expr)
+	defer wxBasic_expr.Free()
+	retPtr := cgo_wxRegEx_ConvertFromBasic(wxBasic_expr.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func RegEx_GetLibraryVersionInfo() *VersionInfo {
+	ptr := cgo_wxRegEx_GetLibraryVersionInfo()
+	if ptr == nil {
+		return nil
+	}
+	obj := &VersionInfo{}
+	obj.SetPtr(ptr)
+	return obj
+}
+

@@ -18,6 +18,10 @@ func SimplebookFromPtr(ptr unsafe.Pointer) *Simplebook {
 	return obj
 }
 
+func (o *Simplebook) SetFocusIgnoringChildren() {
+	cgo_wxSimplebook_SetFocusIgnoringChildren(o.Ptr())
+}
+
 func (o *Simplebook) AddPage(pPage unsafe.Pointer, strText string, bSelect bool, imageId int) bool {
 	wxStrText := NewWxString(strText)
 	defer wxStrText.Free()

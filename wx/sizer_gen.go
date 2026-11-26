@@ -77,6 +77,29 @@ func (o *Sizer) SetContainingWindow(window unsafe.Pointer) {
 	cgo_wxSizer_SetContainingWindow(o.Ptr(), window)
 }
 
+func (o *Sizer) DetachItem(index int) *SizerItem {
+	ptr := cgo_wxSizer_DetachItem(o.Ptr(), index)
+	if ptr == nil {
+		return nil
+	}
+	obj := &SizerItem{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *Sizer) GetClientObject() unsafe.Pointer {
+	return cgo_wxSizer_GetClientObject(o.Ptr())
+}
+
+func (o *Sizer) GetClientData() unsafe.Pointer {
+	return cgo_wxSizer_GetClientData(o.Ptr())
+}
+
+func (o *Sizer) CalcMinSizeFromKnownDirection(direction int, size int, availableOtherDir int) Size {
+	retPtr := cgo_wxSizer_CalcMinSizeFromKnownDirection(o.Ptr(), direction, size, availableOtherDir)
+	return sizeFromPtr(retPtr)
+}
+
 func (o *Sizer) Add(width int, height int, option int, flag int, border int, userData unsafe.Pointer) {
 	cgo_wxSizer_Add(o.Ptr(), width, height, option, flag, border, userData)
 }

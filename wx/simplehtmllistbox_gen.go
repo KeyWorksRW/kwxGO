@@ -105,3 +105,13 @@ func (o *SimpleHtmlListBox) GetItemCount() int {
 	return cgo_wxSimpleHtmlListBox_GetItemCount(o.Ptr())
 }
 
+func (o *SimpleHtmlListBox) GetStrings() *ArrayString {
+	ptr := cgo_wxSimpleHtmlListBox_GetStrings(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayString{}
+	obj.SetPtr(ptr)
+	return obj
+}
+

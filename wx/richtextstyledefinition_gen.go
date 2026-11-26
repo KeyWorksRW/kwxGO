@@ -75,3 +75,13 @@ func (o *RichTextStyleDefinition) SetProperties(props unsafe.Pointer) {
 	cgo_wxRichTextStyleDefinition_SetProperties(o.Ptr(), props)
 }
 
+func (o *RichTextStyleDefinition) Clone() *RichTextStyleDefinition {
+	ptr := cgo_wxRichTextStyleDefinition_Clone(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &RichTextStyleDefinition{}
+	obj.SetPtr(ptr)
+	return obj
+}
+

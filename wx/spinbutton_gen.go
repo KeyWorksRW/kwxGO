@@ -18,6 +18,26 @@ func SpinButtonFromPtr(ptr unsafe.Pointer) *SpinButton {
 	return obj
 }
 
+func (o *SpinButton) GetRange(minVal unsafe.Pointer, maxVal unsafe.Pointer) {
+	cgo_wxSpinButton_GetRange(o.Ptr(), minVal, maxVal)
+}
+
+func (o *SpinButton) IsVertical() bool {
+	return cgo_wxSpinButton_IsVertical(o.Ptr())
+}
+
+func (o *SpinButton) GetIncrement() int {
+	return cgo_wxSpinButton_GetIncrement(o.Ptr())
+}
+
+func (o *SpinButton) SetMin(minVal int) {
+	cgo_wxSpinButton_SetMin(o.Ptr(), minVal)
+}
+
+func (o *SpinButton) SetMax(maxVal int) {
+	cgo_wxSpinButton_SetMax(o.Ptr(), maxVal)
+}
+
 func NewSpinButton(parent unsafe.Pointer, id int, left int, top int, width int, height int, style int) *SpinButton {
 	ptr := cgo_wxSpinButton_Create(parent, id, left, top, width, height, style)
 	if ptr == nil {

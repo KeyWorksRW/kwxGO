@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type GenericDragImage struct{ BaseObject }
+type GenericDragImage struct{ Object }
 
 // GenericDragImageFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -39,5 +39,17 @@ func (o *GenericDragImage) GetImageRect(x_pos int, y_pos int) Rect {
 
 func (o *GenericDragImage) UpdateBackingFromWindow(windowDC unsafe.Pointer, destDC unsafe.Pointer, x int, y int, width int, height int, xdest int, ydest int, destWidth int, destHeight int) bool {
 	return cgo_wxGenericDragImage_UpdateBackingFromWindow(o.Ptr(), windowDC, destDC, x, y, width, height, xdest, ydest, destWidth, destHeight)
+}
+
+func (o *GenericDragImage) EndDrag() bool {
+	return cgo_wxGenericDragImage_EndDrag(o.Ptr())
+}
+
+func (o *GenericDragImage) Hide() bool {
+	return cgo_wxGenericDragImage_Hide(o.Ptr())
+}
+
+func (o *GenericDragImage) Show() bool {
+	return cgo_wxGenericDragImage_Show(o.Ptr())
 }
 

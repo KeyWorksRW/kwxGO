@@ -45,3 +45,7 @@ func (o *ModalDialogHook) Delete() {
 	cgo_wxModalDialogHook_Delete(o.Ptr())
 }
 
+func ModalDialogHook_GetOpenCount() int {
+	return cgo_wxModalDialogHook_GetOpenCount()
+}
+

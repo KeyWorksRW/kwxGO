@@ -18,6 +18,10 @@ func ListbookFromPtr(ptr unsafe.Pointer) *Listbook {
 	return obj
 }
 
+func (o *Listbook) SetFocusIgnoringChildren() {
+	cgo_wxListbook_SetFocusIgnoringChildren(o.Ptr())
+}
+
 func (o *Listbook) AddPage(pPage unsafe.Pointer, strText string, bSelect bool, imageId int) bool {
 	wxStrText := NewWxString(strText)
 	defer wxStrText.Free()

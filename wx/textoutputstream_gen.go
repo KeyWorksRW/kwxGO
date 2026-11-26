@@ -41,3 +41,19 @@ func (o *TextOutputStream) WriteString(txt string) {
 	cgo_wxTextOutputStream_WriteString(o.Ptr(), wxTxt.Ptr())
 }
 
+func (o *TextOutputStream) Flush() {
+	cgo_wxTextOutputStream_Flush(o.Ptr())
+}
+
+func (o *TextOutputStream) GetMode() int {
+	return cgo_wxTextOutputStream_GetMode(o.Ptr())
+}
+
+func (o *TextOutputStream) GetOutputStream() unsafe.Pointer {
+	return cgo_wxTextOutputStream_GetOutputStream(o.Ptr())
+}
+
+func (o *TextOutputStream) WriteDouble(value float64) {
+	cgo_wxTextOutputStream_WriteDouble(o.Ptr(), value)
+}
+

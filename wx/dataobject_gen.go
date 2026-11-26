@@ -18,8 +18,14 @@ func DataObjectFromPtr(ptr unsafe.Pointer) *DataObject {
 	return obj
 }
 
-func (o *DataObject) GetPreferredFormat(direction int) unsafe.Pointer {
-	return cgo_wxDataObject_GetPreferredFormat(o.Ptr(), direction)
+func (o *DataObject) GetPreferredFormat(direction int) *DataFormat {
+	ptr := cgo_wxDataObject_GetPreferredFormat(o.Ptr(), direction)
+	if ptr == nil {
+		return nil
+	}
+	obj := &DataFormat{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *DataObject) GetFormatCount(direction int) int {
@@ -40,5 +46,9 @@ func (o *DataObject) GetDataHere(format unsafe.Pointer, buffer unsafe.Pointer) b
 
 func (o *DataObject) SetData(format unsafe.Pointer, length int, buffer unsafe.Pointer) bool {
 	return cgo_wxDataObject_SetData(o.Ptr(), format, length, buffer)
+}
+
+func (o *DataObject) GetAllFormats(formats unsafe.Pointer, direction int) {
+	cgo_wxDataObject_GetAllFormats(o.Ptr(), formats, direction)
 }
 

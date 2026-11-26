@@ -47,3 +47,15 @@ func (o *BusyInfo) Delete() {
 	cgo_wxBusyInfo_Delete(o.Ptr())
 }
 
+func (o *BusyInfo) UpdateLabel(str string) {
+	wxStr := NewWxString(str)
+	defer wxStr.Free()
+	cgo_wxBusyInfo_UpdateLabel(o.Ptr(), wxStr.Ptr())
+}
+
+func (o *BusyInfo) UpdateText(str string) {
+	wxStr := NewWxString(str)
+	defer wxStr.Free()
+	cgo_wxBusyInfo_UpdateText(o.Ptr(), wxStr.Ptr())
+}
+

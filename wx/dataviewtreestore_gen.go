@@ -94,16 +94,28 @@ func (o *DataViewTreeStore) SetItemIcon(item unsafe.Pointer, icon unsafe.Pointer
 	cgo_wxDataViewTreeStore_SetItemIcon(o.Ptr(), item, icon)
 }
 
-func (o *DataViewTreeStore) GetItemIcon(item unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxDataViewTreeStore_GetItemIcon(o.Ptr(), item)
+func (o *DataViewTreeStore) GetItemIcon(item unsafe.Pointer) *Icon {
+	ptr := cgo_wxDataViewTreeStore_GetItemIcon(o.Ptr(), item)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Icon{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *DataViewTreeStore) SetItemExpandedIcon(item unsafe.Pointer, icon unsafe.Pointer) {
 	cgo_wxDataViewTreeStore_SetItemExpandedIcon(o.Ptr(), item, icon)
 }
 
-func (o *DataViewTreeStore) GetItemExpandedIcon(item unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxDataViewTreeStore_GetItemExpandedIcon(o.Ptr(), item)
+func (o *DataViewTreeStore) GetItemExpandedIcon(item unsafe.Pointer) *Icon {
+	ptr := cgo_wxDataViewTreeStore_GetItemExpandedIcon(o.Ptr(), item)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Icon{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *DataViewTreeStore) SetItemData(item unsafe.Pointer, data unsafe.Pointer) {

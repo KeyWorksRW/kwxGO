@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type PopupWindow struct{ Window }
+type PopupWindow struct{ NonOwnedWindow }
 
 // PopupWindowFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.

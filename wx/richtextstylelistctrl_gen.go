@@ -71,3 +71,7 @@ func (o *RichTextStyleListCtrl) GetStyleChoice() unsafe.Pointer {
 	return cgo_wxRichTextStyleListCtrl_GetStyleChoice(o.Ptr())
 }
 
+func (o *RichTextStyleListCtrl) StyleIndexToType(index int) int {
+	return cgo_wxRichTextStyleListCtrl_StyleIndexToType(o.Ptr(), index)
+}
+

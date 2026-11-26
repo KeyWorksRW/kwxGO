@@ -42,3 +42,26 @@ func (o *GLContext) SetCurrent(win unsafe.Pointer) bool {
 	return cgo_wxGLContext_SetCurrent(o.Ptr(), win)
 }
 
+func (o *GLContext) IsOK() bool {
+	return cgo_wxGLContext_IsOK(o.Ptr())
+}
+
+func (o *GLContext) Delete() {
+	if o.Borrowed() {
+		return
+	}
+	cgo_wxGLContext_Delete(o.Ptr())
+}
+
+func (o *GLContext) GetGLRC() unsafe.Pointer {
+	return cgo_wxGLContext_GetGLRC(o.Ptr())
+}
+
+func (o *GLContext) UnShare() {
+	cgo_wxGLContext_UnShare(o.Ptr())
+}
+
+func GLContext_ClearCurrent() {
+	cgo_wxGLContext_ClearCurrent()
+}
+

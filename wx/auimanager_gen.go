@@ -223,3 +223,8 @@ func (o *AuiManager) UpdateHint(rect unsafe.Pointer) {
 	cgo_wxAuiManager_UpdateHint(o.Ptr(), rect)
 }
 
+func (o *AuiManager) GetMinPaneSize() Size {
+	retPtr := cgo_wxAuiManager_GetMinPaneSize(o.Ptr())
+	return sizeFromPtr(retPtr)
+}
+

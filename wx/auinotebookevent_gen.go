@@ -32,3 +32,11 @@ func (o *AuiNotebookEvent) GetDragSource() unsafe.Pointer {
 	return cgo_wxAuiNotebookEvent_GetDragSource(o.Ptr())
 }
 
+func (o *AuiNotebookEvent) SetOldSelection(nOldSel int) {
+	cgo_wxAuiNotebookEvent_SetOldSelection(o.Ptr(), nOldSel)
+}
+
+func (o *AuiNotebookEvent) SetSelection(nSel int) {
+	cgo_wxAuiNotebookEvent_SetSelection(o.Ptr(), nSel)
+}
+

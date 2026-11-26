@@ -35,8 +35,14 @@ func (o *TreeItemData) Delete() {
 	cgo_wxTreeItemData_Delete(o.Ptr())
 }
 
-func (o *TreeItemData) GetId() unsafe.Pointer {
-	return cgo_wxTreeItemData_GetId(o.Ptr())
+func (o *TreeItemData) GetId() *TreeItemId {
+	ptr := cgo_wxTreeItemData_GetId(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &TreeItemId{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *TreeItemData) SetId(id unsafe.Pointer) {

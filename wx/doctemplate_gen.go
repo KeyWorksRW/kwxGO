@@ -18,6 +18,26 @@ func DocTemplateFromPtr(ptr unsafe.Pointer) *DocTemplate {
 	return obj
 }
 
+func (o *DocTemplate) IsVisible() bool {
+	return cgo_wxDocTemplate_IsVisible(o.Ptr())
+}
+
+func (o *DocTemplate) SetDefaultExtension(extension string) {
+	wxExtension := NewWxString(extension)
+	defer wxExtension.Free()
+	cgo_wxDocTemplate_SetDefaultExtension(o.Ptr(), wxExtension.Ptr())
+}
+
+func (o *DocTemplate) SetDescription(descr string) {
+	wxDescr := NewWxString(descr)
+	defer wxDescr.Free()
+	cgo_wxDocTemplate_SetDescription(o.Ptr(), wxDescr.Ptr())
+}
+
+func (o *DocTemplate) SetFlags(flags int) {
+	cgo_wxDocTemplate_SetFlags(o.Ptr(), flags)
+}
+
 func (o *DocTemplate) GetDescription() string {
 	retPtr := cgo_wxDocTemplate_GetDescription(o.Ptr())
 	return WxStringToGoAndFree(retPtr)
