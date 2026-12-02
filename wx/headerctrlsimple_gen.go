@@ -48,6 +48,14 @@ func (o *HeaderCtrlSimple) RemoveSortIndicator() {
 	cgo_wxHeaderCtrlSimple_RemoveSortIndicator(o.Ptr())
 }
 
+func (o *HeaderCtrlSimple) AddColumn(col unsafe.Pointer) {
+	cgo_wxHeaderCtrlSimple_AddColumn(o.Ptr(), col)
+}
+
+func (o *HeaderCtrlSimple) SetColumn(idx uint, col unsafe.Pointer) {
+	cgo_wxHeaderCtrlSimple_SetColumn(o.Ptr(), idx, col)
+}
+
 func (o *HeaderCtrlSimple) ShowColumn(idx uint, show bool) {
 	cgo_wxHeaderCtrlSimple_ShowColumn(o.Ptr(), idx, show)
 }

@@ -36,6 +36,7 @@ func (o *ProgressDialog) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxProgressDialog_Delete(o.Ptr())
 }
 

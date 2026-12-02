@@ -141,3 +141,32 @@ func (o *RadioBox) GetCount() int {
 	return cgo_wxRadioBox_GetCount(o.Ptr())
 }
 
+func (o *RadioBox) SetString(item int, label string) {
+	wxLabel := NewWxString(label)
+	defer wxLabel.Free()
+	cgo_wxRadioBox_SetString(o.Ptr(), item, wxLabel.Ptr())
+}
+
+func (o *RadioBox) IsEmpty() bool {
+	return cgo_wxItemContainerImmutable_IsEmpty(o.Ptr())
+}
+
+func (o *RadioBox) GetString(n uint) string {
+	retPtr := cgo_wxItemContainerImmutable_GetString(o.Ptr(), n)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *RadioBox) GetStrings() *ArrayString {
+	ptr := cgo_wxItemContainerImmutable_GetStrings(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayString{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *RadioBox) Select(n int) {
+	cgo_wxItemContainerImmutable_Select(o.Ptr(), n)
+}
+

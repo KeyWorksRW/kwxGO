@@ -72,7 +72,7 @@ func (o *ComboBox) Cut() {
 	cgo_wxComboBox_Cut(o.Ptr())
 }
 
-func (o *ComboBox) Delete(index int) {
+func (o *ComboBox) DeleteItem(index int) {
 	cgo_wxComboBox_Delete(o.Ptr(), index)
 }
 
@@ -82,8 +82,8 @@ func (o *ComboBox) FindString(str string) int {
 	return cgo_wxComboBox_FindString(o.Ptr(), wxStr.Ptr())
 }
 
-func (o *ComboBox) GetClientData(index int) unsafe.Pointer {
-	return cgo_wxComboBox_GetClientData(o.Ptr(), index)
+func (o *ComboBox) GetClientData(index int) *ClientData {
+	return ClientDataFromPtr(cgo_wxComboBox_GetClientData(o.Ptr(), index))
 }
 
 func (o *ComboBox) GetCount() int {
@@ -137,8 +137,8 @@ func (o *ComboBox) Replace(from int, toPos int, value string) {
 	cgo_wxComboBox_Replace(o.Ptr(), from, toPos, wxValue.Ptr())
 }
 
-func (o *ComboBox) SetClientData(index int, clientData unsafe.Pointer) {
-	cgo_wxComboBox_SetClientData(o.Ptr(), index, clientData)
+func (o *ComboBox) SetClientData(index int, clientData *ClientData) {
+	cgo_wxComboBox_SetClientData(o.Ptr(), index, clientDataPtr(clientData))
 }
 
 func (o *ComboBox) SetEditable(editable bool) {
@@ -165,5 +165,239 @@ func (o *ComboBox) SetString(index int, str string) {
 
 func (o *ComboBox) SetTextSelection(from int, toPos int) {
 	cgo_wxComboBox_SetTextSelection(o.Ptr(), from, toPos)
+}
+
+func (o *ComboBox) ConvertToUpperCase() {
+	cgo_wxTextEntry_ConvertToUpperCase(o.Ptr())
+}
+
+func (o *ComboBox) ForwardEnableTextChangedEvents(enable bool) {
+	cgo_wxTextEntry_ForwardEnableTextChangedEvents(o.Ptr(), enable)
+}
+
+func (o *ComboBox) ChangeValue(value string) {
+	wxValue := NewWxString(value)
+	defer wxValue.Free()
+	cgo_wxTextEntry_ChangeValue(o.Ptr(), wxValue.Ptr())
+}
+
+func (o *ComboBox) GetRange(from int, to int) string {
+	retPtr := cgo_wxTextEntry_GetRange(o.Ptr(), from, to)
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *ComboBox) IsEmpty() bool {
+	return cgo_wxTextEntry_IsEmpty(o.Ptr())
+}
+
+func (o *ComboBox) WriteText(text string) {
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	cgo_wxTextEntry_WriteText(o.Ptr(), wxText.Ptr())
+}
+
+func (o *ComboBox) AppendText(text string) {
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	cgo_wxTextEntry_AppendText(o.Ptr(), wxText.Ptr())
+}
+
+func (o *ComboBox) RemoveSelection() {
+	cgo_wxTextEntry_RemoveSelection(o.Ptr())
+}
+
+func (o *ComboBox) CanCopy() bool {
+	return cgo_wxTextEntry_CanCopy(o.Ptr())
+}
+
+func (o *ComboBox) CanCut() bool {
+	return cgo_wxTextEntry_CanCut(o.Ptr())
+}
+
+func (o *ComboBox) CanPaste() bool {
+	return cgo_wxTextEntry_CanPaste(o.Ptr())
+}
+
+func (o *ComboBox) Undo() {
+	cgo_wxTextEntry_Undo(o.Ptr())
+}
+
+func (o *ComboBox) Redo() {
+	cgo_wxTextEntry_Redo(o.Ptr())
+}
+
+func (o *ComboBox) CanUndo() bool {
+	return cgo_wxTextEntry_CanUndo(o.Ptr())
+}
+
+func (o *ComboBox) CanRedo() bool {
+	return cgo_wxTextEntry_CanRedo(o.Ptr())
+}
+
+func (o *ComboBox) SelectAll() {
+	cgo_wxTextEntry_SelectAll(o.Ptr())
+}
+
+func (o *ComboBox) SelectNone() {
+	cgo_wxTextEntry_SelectNone(o.Ptr())
+}
+
+func (o *ComboBox) HasSelection() bool {
+	return cgo_wxTextEntry_HasSelection(o.Ptr())
+}
+
+func (o *ComboBox) IsEditable() bool {
+	return cgo_wxTextEntry_IsEditable(o.Ptr())
+}
+
+func (o *ComboBox) SetMaxLength(len uint) {
+	cgo_wxTextEntry_SetMaxLength(o.Ptr(), len)
+}
+
+func (o *ComboBox) ForceUpper() {
+	cgo_wxTextEntry_ForceUpper(o.Ptr())
+}
+
+func (o *ComboBox) SetHint(hint string) bool {
+	wxHint := NewWxString(hint)
+	defer wxHint.Free()
+	return cgo_wxTextEntry_SetHint(o.Ptr(), wxHint.Ptr())
+}
+
+func (o *ComboBox) GetHint() string {
+	retPtr := cgo_wxTextEntry_GetHint(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *ComboBox) SetMargins(left int, top int) bool {
+	return cgo_wxTextEntry_SetMargins(o.Ptr(), left, top)
+}
+
+func (o *ComboBox) GetMargins(left unsafe.Pointer, top unsafe.Pointer) {
+	cgo_wxTextEntry_GetMargins(o.Ptr(), left, top)
+}
+
+func (o *ComboBox) AutoComplete(count int, items unsafe.Pointer) bool {
+	return cgo_wxTextEntry_AutoComplete(o.Ptr(), count, items)
+}
+
+func (o *ComboBox) AutoCompleteStrings(items unsafe.Pointer) bool {
+	return cgo_wxTextEntry_AutoCompleteStrings(o.Ptr(), items)
+}
+
+func (o *ComboBox) AutoCompleteFileNames() bool {
+	return cgo_wxTextEntry_AutoCompleteFileNames(o.Ptr())
+}
+
+func (o *ComboBox) AutoCompleteDirectories() bool {
+	return cgo_wxTextEntry_AutoCompleteDirectories(o.Ptr())
+}
+
+func (o *ComboBox) AutoCompleteCompleter(completer unsafe.Pointer) bool {
+	return cgo_wxTextEntry_AutoCompleteCompleter(o.Ptr(), completer)
+}
+
+func (o *ComboBox) SetCompleter(completer unsafe.Pointer) {
+	cgo_wxTextEntry_SetCompleter(o.Ptr(), completer)
+}
+
+func (o *ComboBox) AppendString(item string) {
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	cgo_wxItemContainer_AppendString(o.Ptr(), wxItem.Ptr())
+}
+
+func (o *ComboBox) SetClientObject(n uint, clientData *ClientData) {
+	cgo_wxItemContainer_SetClientObject(o.Ptr(), n, clientDataPtr(clientData))
+}
+
+func (o *ComboBox) GetClientObject(n uint) *ClientData {
+	return ClientDataFromPtr(cgo_wxItemContainer_GetClientObject(o.Ptr(), n))
+}
+
+func (o *ComboBox) DetachClientObject(n uint) *ClientData {
+	return ClientDataFromPtr(cgo_wxItemContainer_DetachClientObject(o.Ptr(), n))
+}
+
+func (o *ComboBox) GetClientDataType() int {
+	return cgo_wxItemContainer_GetClientDataType(o.Ptr())
+}
+
+func (o *ComboBox) HasClientObjectData() bool {
+	return cgo_wxItemContainer_HasClientObjectData(o.Ptr())
+}
+
+func (o *ComboBox) HasClientUntypedData() bool {
+	return cgo_wxItemContainer_HasClientUntypedData(o.Ptr())
+}
+
+func (o *ComboBox) GetStrings() *ArrayString {
+	ptr := cgo_wxItemContainer_GetStrings(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayString{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *ComboBox) SetStringSelection(s string) bool {
+	wxS := NewWxString(s)
+	defer wxS.Free()
+	return cgo_wxItemContainer_SetStringSelection(o.Ptr(), wxS.Ptr())
+}
+
+func (o *ComboBox) Select(n int) {
+	cgo_wxItemContainer_Select(o.Ptr(), n)
+}
+
+func (o *ComboBox) AppendItems(count int, items unsafe.Pointer) int {
+	return cgo_wxItemContainer_AppendItems(o.Ptr(), count, items)
+}
+
+func (o *ComboBox) AppendItemsWithData(count int, items unsafe.Pointer, data unsafe.Pointer) int {
+	return cgo_wxItemContainer_AppendItemsWithData(o.Ptr(), count, items, data)
+}
+
+func (o *ComboBox) AppendItemsWithClientObject(count int, items unsafe.Pointer, clientObjects unsafe.Pointer) int {
+	return cgo_wxItemContainer_AppendItemsWithClientObject(o.Ptr(), count, items, clientObjects)
+}
+
+func (o *ComboBox) Insert(item string, pos uint) int {
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	return cgo_wxItemContainer_Insert(o.Ptr(), wxItem.Ptr(), pos)
+}
+
+func (o *ComboBox) InsertItems(count int, items unsafe.Pointer, pos uint) int {
+	return cgo_wxItemContainer_InsertItems(o.Ptr(), count, items, pos)
+}
+
+func (o *ComboBox) InsertStrings(items []string, pos uint) {
+	itemsPtr, releaseItems := wxStringTable(items)
+	defer releaseItems()
+	cgo_wxItemContainer_InsertStrings(o.Ptr(), len(items), itemsPtr, pos)
+}
+
+func (o *ComboBox) Set(count int, items unsafe.Pointer) {
+	cgo_wxItemContainer_Set(o.Ptr(), count, items)
+}
+
+func (o *ComboBox) SetStrings(items []string) {
+	itemsPtr, releaseItems := wxStringTable(items)
+	defer releaseItems()
+	cgo_wxItemContainer_SetStrings(o.Ptr(), len(items), itemsPtr)
+}
+
+func (o *ComboBox) Delete(pos uint) {
+	cgo_wxItemContainer_Delete(o.Ptr(), pos)
+}
+
+func (o *ComboBox) IsSorted() bool {
+	return cgo_wxItemContainer_IsSorted(o.Ptr())
+}
+
+func (o *ComboBox) HasClientData() bool {
+	return cgo_wxItemContainer_HasClientData(o.Ptr())
 }
 

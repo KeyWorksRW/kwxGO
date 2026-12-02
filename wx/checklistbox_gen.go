@@ -38,6 +38,7 @@ func (o *CheckListBox) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxCheckListBox_Delete(o.Ptr())
 }
 
@@ -47,5 +48,157 @@ func (o *CheckListBox) GetCheckedItems(checkedItems unsafe.Pointer, allocated in
 
 func (o *CheckListBox) IsChecked(item int) bool {
 	return cgo_wxCheckListBox_IsChecked(o.Ptr(), item)
+}
+
+func (o *CheckListBox) AppendString(item string) {
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	cgo_wxItemContainer_AppendString(o.Ptr(), wxItem.Ptr())
+}
+
+func (o *CheckListBox) SetClientObject(n uint, clientData *ClientData) {
+	cgo_wxItemContainer_SetClientObject(o.Ptr(), n, clientDataPtr(clientData))
+}
+
+func (o *CheckListBox) GetClientObject(n uint) *ClientData {
+	return ClientDataFromPtr(cgo_wxItemContainer_GetClientObject(o.Ptr(), n))
+}
+
+func (o *CheckListBox) DetachClientObject(n uint) *ClientData {
+	return ClientDataFromPtr(cgo_wxItemContainer_DetachClientObject(o.Ptr(), n))
+}
+
+func (o *CheckListBox) GetClientDataType() int {
+	return cgo_wxItemContainer_GetClientDataType(o.Ptr())
+}
+
+func (o *CheckListBox) HasClientObjectData() bool {
+	return cgo_wxItemContainer_HasClientObjectData(o.Ptr())
+}
+
+func (o *CheckListBox) HasClientUntypedData() bool {
+	return cgo_wxItemContainer_HasClientUntypedData(o.Ptr())
+}
+
+func (o *CheckListBox) GetStrings() *ArrayString {
+	ptr := cgo_wxItemContainer_GetStrings(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayString{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *CheckListBox) GetCount() uint {
+	return cgo_wxItemContainer_GetCount(o.Ptr())
+}
+
+func (o *CheckListBox) IsEmpty() bool {
+	return cgo_wxItemContainer_IsEmpty(o.Ptr())
+}
+
+func (o *CheckListBox) GetString(n uint) string {
+	retPtr := cgo_wxItemContainer_GetString(o.Ptr(), n)
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *CheckListBox) SetString(n uint, s string) {
+	wxS := NewWxString(s)
+	defer wxS.Free()
+	cgo_wxItemContainer_SetString(o.Ptr(), n, wxS.Ptr())
+}
+
+func (o *CheckListBox) FindString(s string, caseSensitive bool) int {
+	wxS := NewWxString(s)
+	defer wxS.Free()
+	return cgo_wxItemContainer_FindString(o.Ptr(), wxS.Ptr(), caseSensitive)
+}
+
+func (o *CheckListBox) SetSelection(n int) {
+	cgo_wxItemContainer_SetSelection(o.Ptr(), n)
+}
+
+func (o *CheckListBox) GetSelection() int {
+	return cgo_wxItemContainer_GetSelection(o.Ptr())
+}
+
+func (o *CheckListBox) SetStringSelection(s string) bool {
+	wxS := NewWxString(s)
+	defer wxS.Free()
+	return cgo_wxItemContainer_SetStringSelection(o.Ptr(), wxS.Ptr())
+}
+
+func (o *CheckListBox) GetStringSelection() string {
+	retPtr := cgo_wxItemContainer_GetStringSelection(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *CheckListBox) Select(n int) {
+	cgo_wxItemContainer_Select(o.Ptr(), n)
+}
+
+func (o *CheckListBox) Append(item string) int {
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	return cgo_wxItemContainer_Append(o.Ptr(), wxItem.Ptr())
+}
+
+func (o *CheckListBox) AppendItems(count int, items unsafe.Pointer) int {
+	return cgo_wxItemContainer_AppendItems(o.Ptr(), count, items)
+}
+
+func (o *CheckListBox) AppendItemsWithData(count int, items unsafe.Pointer, data unsafe.Pointer) int {
+	return cgo_wxItemContainer_AppendItemsWithData(o.Ptr(), count, items, data)
+}
+
+func (o *CheckListBox) AppendItemsWithClientObject(count int, items unsafe.Pointer, clientObjects unsafe.Pointer) int {
+	return cgo_wxItemContainer_AppendItemsWithClientObject(o.Ptr(), count, items, clientObjects)
+}
+
+func (o *CheckListBox) Insert(item string, pos uint) int {
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	return cgo_wxItemContainer_Insert(o.Ptr(), wxItem.Ptr(), pos)
+}
+
+func (o *CheckListBox) InsertItems(count int, items unsafe.Pointer, pos uint) int {
+	return cgo_wxItemContainer_InsertItems(o.Ptr(), count, items, pos)
+}
+
+func (o *CheckListBox) InsertStrings(items []string, pos uint) {
+	itemsPtr, releaseItems := wxStringTable(items)
+	defer releaseItems()
+	cgo_wxItemContainer_InsertStrings(o.Ptr(), len(items), itemsPtr, pos)
+}
+
+func (o *CheckListBox) Set(count int, items unsafe.Pointer) {
+	cgo_wxItemContainer_Set(o.Ptr(), count, items)
+}
+
+func (o *CheckListBox) SetStrings(items []string) {
+	itemsPtr, releaseItems := wxStringTable(items)
+	defer releaseItems()
+	cgo_wxItemContainer_SetStrings(o.Ptr(), len(items), itemsPtr)
+}
+
+func (o *CheckListBox) Clear() {
+	cgo_wxItemContainer_Clear(o.Ptr())
+}
+
+func (o *CheckListBox) IsSorted() bool {
+	return cgo_wxItemContainer_IsSorted(o.Ptr())
+}
+
+func (o *CheckListBox) SetClientData(n uint, clientData unsafe.Pointer) {
+	cgo_wxItemContainer_SetClientData(o.Ptr(), n, clientData)
+}
+
+func (o *CheckListBox) GetClientData(n uint) unsafe.Pointer {
+	return cgo_wxItemContainer_GetClientData(o.Ptr(), n)
+}
+
+func (o *CheckListBox) HasClientData() bool {
+	return cgo_wxItemContainer_HasClientData(o.Ptr())
 }
 

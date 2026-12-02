@@ -46,6 +46,7 @@ func (o *AuiToolBar) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxAuiToolBar_Delete(o.Ptr())
 }
 

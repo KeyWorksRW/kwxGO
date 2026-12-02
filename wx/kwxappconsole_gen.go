@@ -32,6 +32,7 @@ func (o *KwxAppConsole) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_kwxAppConsole_Delete(o.Ptr())
 }
 

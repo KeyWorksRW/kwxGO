@@ -34,6 +34,7 @@ func (o *EditableListBox) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxEditableListBox_Delete(o.Ptr())
 }
 

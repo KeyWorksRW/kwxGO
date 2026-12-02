@@ -293,7 +293,7 @@ func (o *GenericTreeCtrl) AddRoot(text string, image int, selectedImage int, dat
 	return obj
 }
 
-func (o *GenericTreeCtrl) Delete(item unsafe.Pointer) {
+func (o *GenericTreeCtrl) DeleteItem(item unsafe.Pointer) {
 	cgo_wxGenericTreeCtrl_Delete(o.Ptr(), item)
 }
 

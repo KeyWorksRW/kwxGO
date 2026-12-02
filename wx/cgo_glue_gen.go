@@ -138,6 +138,7 @@ extern int expwxSL_SELRANGE(void);
 extern int expwxSL_INVERSE(void);
 extern int expwxSL_MIN_MAX_LABELS(void);
 extern int expwxSL_VALUE_LABEL(void);
+extern int expwxSL_TICKS(void);
 extern int expwxBU_AUTODRAW(void);
 extern int expwxBU_NOAUTODRAW(void);
 extern int expwxBU_LEFT(void);
@@ -2863,32 +2864,6 @@ extern int expwxUSER_ATTENTION_INFO(void);
 extern void* expwxVERSION_STRING(void);
 extern int expwxWINDOW_VARIANT_MAX(void);
 extern int expwxWS_EX_BLOCK_EVENTS(void);
-extern int expTab_Stop(void);
-extern int expTab_Wrap(void);
-extern int expTab_Leave(void);
-extern int expGridActivationProgram(void);
-extern int expGridActivationKey(void);
-extern int expGridActivationMouse(void);
-extern int expGridActivationIgnore(void);
-extern int expGridActivationChange(void);
-extern int expGridActivationShowEditor(void);
-extern int expRIBBON_BAR_DEFAULT_STYLE(void);
-extern int expRIBBON_BAR_FOLDBAR_STYLE(void);
-extern int expRIBBON_BAR_SHOW_PAGE_LABELS(void);
-extern int expRIBBON_BAR_SHOW_PAGE_ICONS(void);
-extern int expRIBBON_BAR_FLOW_HORIZONTAL(void);
-extern int expRIBBON_BAR_FLOW_VERTICAL(void);
-extern int expRIBBON_BAR_SHOW_PANEL_EXT_BUTTONS(void);
-extern int expRIBBON_BAR_SHOW_PANEL_MINIMISE_BUTTONS(void);
-extern int expRIBBON_BAR_ALWAYS_SHOW_TABS(void);
-extern int expRIBBON_BAR_SHOW_TOGGLE_BUTTON(void);
-extern int expRIBBON_BAR_SHOW_HELP_BUTTON(void);
-extern int expRIBBON_PANEL_DEFAULT_STYLE(void);
-extern int expRIBBON_PANEL_NO_AUTO_MINIMISE(void);
-extern int expRIBBON_PANEL_EXT_BUTTON(void);
-extern int expRIBBON_PANEL_MINIMISE_BUTTON(void);
-extern int expRIBBON_PANEL_STRETCH(void);
-extern int expRIBBON_PANEL_FLEXIBLE(void);
 extern int expwxRIBBON_BUTTON_NORMAL(void);
 extern int expwxRIBBON_BUTTON_DROPDOWN(void);
 extern int expwxRIBBON_BUTTON_HYBRID(void);
@@ -2905,17 +2880,7 @@ extern int expwxANIMATION_TYPE_GIF(void);
 extern int expwxANIMATION_TYPE_ANI(void);
 extern int expwxANIMATION_TYPE_WEBP(void);
 extern int expwxANIMATION_TYPE_ANY(void);
-extern int expCP_DEFAULT_STYLE(void);
-extern int expCP_NO_TLW_RESIZE(void);
-extern int expPGMAN_DEFAULT_STYLE(void);
-extern int expTL_SINGLE(void);
-extern int expTL_NO_HEADER(void);
-extern int expWEBVIEW_NAV_ACTION_NONE(void);
-extern int expWEBVIEW_NAV_ACTION_OTHER(void);
-extern int expWEBVIEW_RELOAD_DEFAULT(void);
-extern int expWEBVIEW_RELOAD_NO_CACHE(void);
 extern int expwxTP_DEFAULT(void);
-extern int expPU_CONTAINS_CONTROLS(void);
 */
 import "C"
 
@@ -2940,8 +2905,12 @@ func cgo_NewWxString(s string) unsafe.Pointer {
 func cgo_FreeWxString(ptr unsafe.Pointer) { C.wxString_Delete(ptr) }
 
 // cgo_WxStringToGoAndFree extracts a Go string from a wxString pointer
-// via a transient UTF-8 buffer, then frees both objects.
+// via a transient UTF-8 buffer, then frees both objects. A NULL pointer is
+// a C wrapper's absent result and becomes the empty string.
 func cgo_WxStringToGoAndFree(ptr unsafe.Pointer) string {
+	if ptr == nil {
+		return ""
+	}
 	buf := C.kwxUtf8Buffer_Create(ptr)
 	s := C.GoString(C.kwxUtf8Buffer_Data(buf))
 	C.kwxUtf8Buffer_Delete(buf)
@@ -3783,6 +3752,10 @@ func cgo_wxColourPickerCtrl_OnColourChange(self unsafe.Pointer, value unsafe.Poi
 
 func cgo_wxColourPickerCtrl_SetFocusIgnoringChildren(self unsafe.Pointer) {
 	C.wxColourPickerCtrl_SetFocusIgnoringChildren(self)
+}
+
+func cgo_wxColourPickerCtrl_New(parent unsafe.Pointer, id int, col unsafe.Pointer, x int, y int, width int, height int, style int) unsafe.Pointer {
+	return unsafe.Pointer(C.wxColourPickerCtrl_New(parent, C.int(id), col, C.int(x), C.int(y), C.int(width), C.int(height), C.long(style)))
 }
 
 func cgo_wxDatagramSocket_Create(addr unsafe.Pointer, flags int) unsafe.Pointer {
@@ -10099,6 +10072,10 @@ func cgo_wxWindow_ScrollWindowRect(self unsafe.Pointer, dx int, dy int, x int, y
 	C.wxWindow_ScrollWindowRect(self, C.int(dx), C.int(dy), C.int(x), C.int(y), C.int(width), C.int(height))
 }
 
+func cgo_wxWindow_SetOnDoGetBestClientSize(self unsafe.Pointer, pFunction unsafe.Pointer) {
+	C.wxWindow_SetOnDoGetBestClientSize(self, pFunction)
+}
+
 func cgo_wxWindow_SetAcceleratorTable(self unsafe.Pointer, accel unsafe.Pointer) {
 	C.wxWindow_SetAcceleratorTable(self, accel)
 }
@@ -12283,8 +12260,10 @@ func cgo_wxDateTime_Now(self unsafe.Pointer) {
 	C.wxDateTime_Now(self)
 }
 
-func cgo_wxDateTime_ParseDate(self unsafe.Pointer, date unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.wxDateTime_ParseDate(self, date))
+func cgo_wxDateTime_ParseDate(self unsafe.Pointer, date string) unsafe.Pointer {
+	cDate := C.CString(date)
+	defer C.free(unsafe.Pointer(cDate))
+	return unsafe.Pointer(C.wxDateTime_ParseDate(self, cDate))
 }
 
 func cgo_wxDateTime_ParseDateTime(self unsafe.Pointer, datetime unsafe.Pointer) unsafe.Pointer {
@@ -13123,6 +13102,14 @@ func cgo_wxEvent_SetCallbackUserData(self unsafe.Pointer, objValue unsafe.Pointe
 	C.wxEvent_SetCallbackUserData(self, objValue)
 }
 
+func cgo_wxEvent_AltDown(self unsafe.Pointer) bool {
+	return C.wxEvent_AltDown(self) != 0
+}
+
+func cgo_wxEvent_ControlDown(self unsafe.Pointer) bool {
+	return C.wxEvent_ControlDown(self) != 0
+}
+
 func cgo_wxEvent_GetEventObject(self unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(C.wxEvent_GetEventObject(self))
 }
@@ -13153,6 +13140,10 @@ func cgo_wxEvent_IsOfClass(self unsafe.Pointer, className string) bool {
 	return C.wxEvent_IsOfClass(self, cClassName) != 0
 }
 
+func cgo_wxEvent_MetaDown(self unsafe.Pointer) bool {
+	return C.wxEvent_MetaDown(self) != 0
+}
+
 func cgo_wxEvent_NewEventType() int {
 	return int(C.wxEvent_NewEventType())
 }
@@ -13171,6 +13162,10 @@ func cgo_wxEvent_SetId(self unsafe.Pointer, Id int) {
 
 func cgo_wxEvent_SetTimestamp(self unsafe.Pointer, timestamp int) {
 	C.wxEvent_SetTimestamp(self, C.int(timestamp))
+}
+
+func cgo_wxEvent_ShiftDown(self unsafe.Pointer) bool {
+	return C.wxEvent_ShiftDown(self) != 0
 }
 
 func cgo_wxEvent_Skip(self unsafe.Pointer, skip bool) {
@@ -13677,6 +13672,10 @@ func cgo_wxGenericDirCtrl_SetFilterIndex(self unsafe.Pointer, index int) {
 
 func cgo_wxGenericDirCtrl_SetPath(self unsafe.Pointer, path unsafe.Pointer) {
 	C.wxGenericDirCtrl_SetPath(self, path)
+}
+
+func cgo_wxGenericDirCtrl_SetFlags(self unsafe.Pointer, flags int) {
+	C.wxGenericDirCtrl_SetFlags(self, C.long(flags))
 }
 
 func cgo_wxGenericDirCtrl_ShowHidden(self unsafe.Pointer, show bool) {
@@ -14555,6 +14554,54 @@ func cgo_wxGridCellTextEnterEditor_Ctor() unsafe.Pointer {
 	return unsafe.Pointer(C.wxGridCellTextEnterEditor_Ctor())
 }
 
+func cgo_wxHeaderColumn_GetAlignment(self unsafe.Pointer) int {
+	return int(C.wxHeaderColumn_GetAlignment(self))
+}
+
+func cgo_wxHeaderColumn_GetFlags(self unsafe.Pointer) int {
+	return int(C.wxHeaderColumn_GetFlags(self))
+}
+
+func cgo_wxHeaderColumn_GetMinWidth(self unsafe.Pointer) int {
+	return int(C.wxHeaderColumn_GetMinWidth(self))
+}
+
+func cgo_wxHeaderColumn_GetTitle(self unsafe.Pointer) unsafe.Pointer {
+	return unsafe.Pointer(C.wxHeaderColumn_GetTitle(self))
+}
+
+func cgo_wxHeaderColumn_GetWidth(self unsafe.Pointer) int {
+	return int(C.wxHeaderColumn_GetWidth(self))
+}
+
+func cgo_wxHeaderColumn_IsHidden(self unsafe.Pointer) bool {
+	return C.wxHeaderColumn_IsHidden(self) != 0
+}
+
+func cgo_wxHeaderColumn_IsReorderable(self unsafe.Pointer) bool {
+	return C.wxHeaderColumn_IsReorderable(self) != 0
+}
+
+func cgo_wxHeaderColumn_IsResizeable(self unsafe.Pointer) bool {
+	return C.wxHeaderColumn_IsResizeable(self) != 0
+}
+
+func cgo_wxHeaderColumn_IsShown(self unsafe.Pointer) bool {
+	return C.wxHeaderColumn_IsShown(self) != 0
+}
+
+func cgo_wxHeaderColumn_IsSortable(self unsafe.Pointer) bool {
+	return C.wxHeaderColumn_IsSortable(self) != 0
+}
+
+func cgo_wxHeaderColumn_IsSortKey(self unsafe.Pointer) bool {
+	return C.wxHeaderColumn_IsSortKey(self) != 0
+}
+
+func cgo_wxHeaderColumn_IsSortOrderAscending(self unsafe.Pointer) bool {
+	return C.wxHeaderColumn_IsSortOrderAscending(self) != 0
+}
+
 func cgo_wxHeaderColumnSimple_Create(title unsafe.Pointer, width int, align int, flags int) unsafe.Pointer {
 	return unsafe.Pointer(C.wxHeaderColumnSimple_Create(title, C.int(width), C.int(align), C.int(flags)))
 }
@@ -14749,6 +14796,14 @@ func cgo_wxHeaderCtrlSimple_InsertColumn(self unsafe.Pointer, col unsafe.Pointer
 
 func cgo_wxHeaderCtrlSimple_RemoveSortIndicator(self unsafe.Pointer) {
 	C.wxHeaderCtrlSimple_RemoveSortIndicator(self)
+}
+
+func cgo_wxHeaderCtrlSimple_AddColumn(self unsafe.Pointer, col unsafe.Pointer) {
+	C.wxHeaderCtrlSimple_AddColumn(self, col)
+}
+
+func cgo_wxHeaderCtrlSimple_SetColumn(self unsafe.Pointer, idx uint, col unsafe.Pointer) {
+	C.wxHeaderCtrlSimple_SetColumn(self, C.uint(idx), col)
 }
 
 func cgo_wxHeaderCtrlSimple_ShowColumn(self unsafe.Pointer, idx uint, show bool) {
@@ -17701,6 +17756,10 @@ func cgo_wxOwnerDrawnComboBox_AppendWithClientData(self unsafe.Pointer, item uns
 	return int(C.wxOwnerDrawnComboBox_AppendWithClientData(self, item, clientData))
 }
 
+func cgo_wxOwnerDrawnComboBox_AppendWithClientObject(self unsafe.Pointer, item unsafe.Pointer, clientObject unsafe.Pointer) int {
+	return int(C.wxOwnerDrawnComboBox_AppendWithClientObject(self, item, clientObject))
+}
+
 func cgo_wxOwnerDrawnComboBox_Clear(self unsafe.Pointer) {
 	C.wxOwnerDrawnComboBox_Clear(self)
 }
@@ -17725,6 +17784,10 @@ func cgo_wxOwnerDrawnComboBox_GetClientData(self unsafe.Pointer, index uint) uns
 	return unsafe.Pointer(C.wxOwnerDrawnComboBox_GetClientData(self, C.uint(index)))
 }
 
+func cgo_wxOwnerDrawnComboBox_GetClientObject(self unsafe.Pointer, index uint) unsafe.Pointer {
+	return unsafe.Pointer(C.wxOwnerDrawnComboBox_GetClientObject(self, C.uint(index)))
+}
+
 func cgo_wxOwnerDrawnComboBox_GetCount(self unsafe.Pointer) uint {
 	return uint(C.wxOwnerDrawnComboBox_GetCount(self))
 }
@@ -17739,6 +17802,10 @@ func cgo_wxOwnerDrawnComboBox_GetString(self unsafe.Pointer, index uint) unsafe.
 
 func cgo_wxOwnerDrawnComboBox_GetStringSelection(self unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(C.wxOwnerDrawnComboBox_GetStringSelection(self))
+}
+
+func cgo_wxOwnerDrawnComboBox_HasClientObjectData(self unsafe.Pointer) bool {
+	return C.wxOwnerDrawnComboBox_HasClientObjectData(self) != 0
 }
 
 func cgo_wxOwnerDrawnComboBox_Insert(self unsafe.Pointer, item unsafe.Pointer, pos uint) int {
@@ -17761,6 +17828,10 @@ func cgo_wxOwnerDrawnComboBox_SetClientData(self unsafe.Pointer, index uint, dat
 	C.wxOwnerDrawnComboBox_SetClientData(self, C.uint(index), data)
 }
 
+func cgo_wxOwnerDrawnComboBox_SetClientObject(self unsafe.Pointer, index uint, data unsafe.Pointer) {
+	C.wxOwnerDrawnComboBox_SetClientObject(self, C.uint(index), data)
+}
+
 func cgo_wxOwnerDrawnComboBox_SetSelection(self unsafe.Pointer, index int) {
 	C.wxOwnerDrawnComboBox_SetSelection(self, C.int(index))
 }
@@ -17771,6 +17842,10 @@ func cgo_wxOwnerDrawnComboBox_SetString(self unsafe.Pointer, index uint, str uns
 
 func cgo_wxOwnerDrawnComboBox_SetStringSelection(self unsafe.Pointer, str unsafe.Pointer) {
 	C.wxOwnerDrawnComboBox_SetStringSelection(self, str)
+}
+
+func cgo_wxOwnerDrawnComboBox_SetPopupControl(self unsafe.Pointer, popup unsafe.Pointer) {
+	C.wxOwnerDrawnComboBox_SetPopupControl(self, popup)
 }
 
 func cgo_wxOwnerDrawnComboBox_GetWidestItem(self unsafe.Pointer) int {
@@ -22775,8 +22850,8 @@ func cgo_wxToolBar_OnMouseEnter(self unsafe.Pointer, toolid int) {
 	C.wxToolBar_OnMouseEnter(self, C.int(toolid))
 }
 
-func cgo_wxToolBar_AddControl(self unsafe.Pointer, ctrl unsafe.Pointer) bool {
-	return C.wxToolBar_AddControl(self, ctrl) != 0
+func cgo_wxToolBar_AddControl(self unsafe.Pointer, ctrl unsafe.Pointer, label unsafe.Pointer) unsafe.Pointer {
+	return unsafe.Pointer(C.wxToolBar_AddControl(self, ctrl, label))
 }
 
 func cgo_wxToolBar_AddSeparator(self unsafe.Pointer) unsafe.Pointer {
@@ -22785,6 +22860,10 @@ func cgo_wxToolBar_AddSeparator(self unsafe.Pointer) unsafe.Pointer {
 
 func cgo_wxToolBar_AddTool(self unsafe.Pointer, toolid int, label unsafe.Pointer, bitmap unsafe.Pointer, bmpDisabled unsafe.Pointer, kind int, shortHelp unsafe.Pointer, longHelp unsafe.Pointer, data unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(C.wxToolBar_AddTool(self, C.int(toolid), label, bitmap, bmpDisabled, C.int(kind), shortHelp, longHelp, data))
+}
+
+func cgo_wxToolBar_AddToolBundle(self unsafe.Pointer, toolid int, label unsafe.Pointer, bitmap unsafe.Pointer, bmpDisabled unsafe.Pointer, kind int, shortHelp unsafe.Pointer, longHelp unsafe.Pointer, data unsafe.Pointer) unsafe.Pointer {
+	return unsafe.Pointer(C.wxToolBar_AddToolBundle(self, C.int(toolid), label, bitmap, bmpDisabled, C.int(kind), shortHelp, longHelp, data))
 }
 
 func cgo_wxToolBar_Create(parent unsafe.Pointer, id int, left int, top int, width int, height int, style int) unsafe.Pointer {
@@ -22797,6 +22876,10 @@ func cgo_wxToolBar_Delete(self unsafe.Pointer) {
 
 func cgo_wxToolBar_DeleteTool(self unsafe.Pointer, id int) bool {
 	return C.wxToolBar_DeleteTool(self, C.int(id)) != 0
+}
+
+func cgo_wxToolBar_DeleteDetachedTool(self unsafe.Pointer, tool unsafe.Pointer) {
+	C.wxToolBar_DeleteDetachedTool(self, tool)
 }
 
 func cgo_wxToolBar_DeleteToolByPos(self unsafe.Pointer, pos int) bool {
@@ -22857,6 +22940,10 @@ func cgo_wxToolBar_Realize(self unsafe.Pointer) bool {
 
 func cgo_wxToolBar_RemoveTool(self unsafe.Pointer, id int) unsafe.Pointer {
 	return unsafe.Pointer(C.wxToolBar_RemoveTool(self, C.int(id)))
+}
+
+func cgo_wxToolBar_AddDetachedTool(self unsafe.Pointer, tool unsafe.Pointer) unsafe.Pointer {
+	return unsafe.Pointer(C.wxToolBar_AddDetachedTool(self, tool))
 }
 
 func cgo_wxToolBar_SetMargins(self unsafe.Pointer, x int, y int) {
@@ -24343,6 +24430,26 @@ func cgo_kwxOwnerDrawnComboBox_SetOnMeasureItemWidth(self unsafe.Pointer, pFunct
 	C.kwxOwnerDrawnComboBox_SetOnMeasureItemWidth(self, pFunction)
 }
 
+func cgo_kwxOwnerDrawnComboBox_SetOnDrawItemWithData(self unsafe.Pointer, pFunction unsafe.Pointer, data unsafe.Pointer) {
+	C.kwxOwnerDrawnComboBox_SetOnDrawItemWithData(self, pFunction, data)
+}
+
+func cgo_kwxOwnerDrawnComboBox_SetOnDrawBackgroundWithData(self unsafe.Pointer, pFunction unsafe.Pointer, data unsafe.Pointer) {
+	C.kwxOwnerDrawnComboBox_SetOnDrawBackgroundWithData(self, pFunction, data)
+}
+
+func cgo_kwxOwnerDrawnComboBox_GetPendingItem(self unsafe.Pointer) int {
+	return int(C.kwxOwnerDrawnComboBox_GetPendingItem(self))
+}
+
+func cgo_kwxOwnerDrawnComboBox_GetPendingFlags(self unsafe.Pointer) int {
+	return int(C.kwxOwnerDrawnComboBox_GetPendingFlags(self))
+}
+
+func cgo_kwxOwnerDrawnComboBox_CallBaseOnDrawBackground(self unsafe.Pointer, dc unsafe.Pointer, x int, y int, width int, height int) {
+	C.kwxOwnerDrawnComboBox_CallBaseOnDrawBackground(self, dc, C.int(x), C.int(y), C.int(width), C.int(height))
+}
+
 func cgo_kwxListViewComboPopup_Create() unsafe.Pointer {
 	return unsafe.Pointer(C.kwxListViewComboPopup_Create())
 }
@@ -24365,6 +24472,118 @@ func cgo_kwxTreeCtrlComboPopup_AddRoot(self unsafe.Pointer, text unsafe.Pointer,
 
 func cgo_kwxTreeCtrlComboPopup_AppendItem(self unsafe.Pointer, parent unsafe.Pointer, text unsafe.Pointer, result unsafe.Pointer) {
 	C.kwxTreeCtrlComboPopup_AppendItem(self, parent, text, result)
+}
+
+func cgo_wxVListBoxComboPopup_Create() unsafe.Pointer {
+	return unsafe.Pointer(C.wxVListBoxComboPopup_Create())
+}
+
+func cgo_wxVListBoxComboPopup_Delete(self unsafe.Pointer) {
+	C.wxVListBoxComboPopup_Delete(self)
+}
+
+func cgo_wxVListBoxComboPopup_Append(self unsafe.Pointer, item unsafe.Pointer) int {
+	return int(C.wxVListBoxComboPopup_Append(self, item))
+}
+
+func cgo_wxVListBoxComboPopup_Insert(self unsafe.Pointer, item unsafe.Pointer, pos int) {
+	C.wxVListBoxComboPopup_Insert(self, item, C.int(pos))
+}
+
+func cgo_wxVListBoxComboPopup_Clear(self unsafe.Pointer) {
+	C.wxVListBoxComboPopup_Clear(self)
+}
+
+func cgo_wxVListBoxComboPopup_Remove(self unsafe.Pointer, item uint) {
+	C.wxVListBoxComboPopup_Remove(self, C.uint(item))
+}
+
+func cgo_wxVListBoxComboPopup_GetCount(self unsafe.Pointer) uint {
+	return uint(C.wxVListBoxComboPopup_GetCount(self))
+}
+
+func cgo_wxVListBoxComboPopup_GetString(self unsafe.Pointer, item uint) unsafe.Pointer {
+	return unsafe.Pointer(C.wxVListBoxComboPopup_GetString(self, C.uint(item)))
+}
+
+func cgo_wxVListBoxComboPopup_SetString(self unsafe.Pointer, item uint, text unsafe.Pointer) {
+	C.wxVListBoxComboPopup_SetString(self, C.uint(item), text)
+}
+
+func cgo_wxVListBoxComboPopup_FindString(self unsafe.Pointer, item unsafe.Pointer, case_sensitive bool) bool {
+	return C.wxVListBoxComboPopup_FindString(self, item, boolToInt(case_sensitive)) != 0
+}
+
+func cgo_wxVListBoxComboPopup_SetSelection(self unsafe.Pointer, item int) {
+	C.wxVListBoxComboPopup_SetSelection(self, C.int(item))
+}
+
+func cgo_wxVListBoxComboPopup_GetSelection(self unsafe.Pointer) int {
+	return int(C.wxVListBoxComboPopup_GetSelection(self))
+}
+
+func cgo_wxVListBoxComboPopup_SetStringValue(self unsafe.Pointer, value unsafe.Pointer) {
+	C.wxVListBoxComboPopup_SetStringValue(self, value)
+}
+
+func cgo_wxVListBoxComboPopup_GetStringValue(self unsafe.Pointer) unsafe.Pointer {
+	return unsafe.Pointer(C.wxVListBoxComboPopup_GetStringValue(self))
+}
+
+func cgo_kwxVListBoxComboPopup_Create(pObject unsafe.Pointer) unsafe.Pointer {
+	return unsafe.Pointer(C.kwxVListBoxComboPopup_Create(pObject))
+}
+
+func cgo_kwxVListBoxComboPopup_Delete(self unsafe.Pointer) {
+	C.kwxVListBoxComboPopup_Delete(self)
+}
+
+func cgo_kwxVListBoxComboPopup_SetOnDrawItem(self unsafe.Pointer, pFunction unsafe.Pointer) {
+	C.kwxVListBoxComboPopup_SetOnDrawItem(self, pFunction)
+}
+
+func cgo_kwxVListBoxComboPopup_SetOnDrawBackground(self unsafe.Pointer, pFunction unsafe.Pointer) {
+	C.kwxVListBoxComboPopup_SetOnDrawBackground(self, pFunction)
+}
+
+func cgo_kwxVListBoxComboPopup_SetOnMeasureItem(self unsafe.Pointer, pFunction unsafe.Pointer) {
+	C.kwxVListBoxComboPopup_SetOnMeasureItem(self, pFunction)
+}
+
+func cgo_kwxVListBoxComboPopup_SetOnMeasureItemWidth(self unsafe.Pointer, pFunction unsafe.Pointer) {
+	C.kwxVListBoxComboPopup_SetOnMeasureItemWidth(self, pFunction)
+}
+
+func cgo_kwxVListBoxComboPopup_SetOnDrawItemWithData(self unsafe.Pointer, pFunction unsafe.Pointer, data unsafe.Pointer) {
+	C.kwxVListBoxComboPopup_SetOnDrawItemWithData(self, pFunction, data)
+}
+
+func cgo_kwxVListBoxComboPopup_SetOnDrawBackgroundWithData(self unsafe.Pointer, pFunction unsafe.Pointer, data unsafe.Pointer) {
+	C.kwxVListBoxComboPopup_SetOnDrawBackgroundWithData(self, pFunction, data)
+}
+
+func cgo_kwxVListBoxComboPopup_SetOnMeasureItemWithData(self unsafe.Pointer, pFunction unsafe.Pointer, data unsafe.Pointer) {
+	C.kwxVListBoxComboPopup_SetOnMeasureItemWithData(self, pFunction, data)
+}
+
+func cgo_kwxVListBoxComboPopup_SetOnMeasureItemWidthWithData(self unsafe.Pointer, pFunction unsafe.Pointer, data unsafe.Pointer) {
+	C.kwxVListBoxComboPopup_SetOnMeasureItemWidthWithData(self, pFunction, data)
+}
+
+func cgo_kwxVListBoxComboPopup_SetMeasureItemResult(self unsafe.Pointer, height int) {
+	C.kwxVListBoxComboPopup_SetMeasureItemResult(self, C.int(height))
+}
+
+func cgo_kwxVListBoxComboPopup_SetMeasureItemWidthResult(self unsafe.Pointer, width int) {
+	C.kwxVListBoxComboPopup_SetMeasureItemWidthResult(self, C.int(width))
+}
+
+func cgo_kwxVListBoxComboPopup_GetPendingItem(self unsafe.Pointer) int {
+	return int(C.kwxVListBoxComboPopup_GetPendingItem(self))
+}
+
+func cgo_kwxVListBoxComboPopup_GetPendingFlags(self unsafe.Pointer) int {
+	return int(C.kwxVListBoxComboPopup_GetPendingFlags(self))
 }
 
 func cgo_wxPlatformInfo_Create() unsafe.Pointer {
@@ -27525,6 +27744,46 @@ func cgo_wxNumValidator_Delete(self unsafe.Pointer) {
 	C.wxNumValidator_Delete(self)
 }
 
+func cgo_wxIntegerValidator_Create(min_value uint32, max_value uint32, style int) unsafe.Pointer {
+	return unsafe.Pointer(C.wxIntegerValidator_Create(C.uint32_t(min_value), C.uint32_t(max_value), C.int(style)))
+}
+
+func cgo_wxIntegerValidator_CreateWithValue(value unsafe.Pointer, min_value uint32, max_value uint32, style int) unsafe.Pointer {
+	return unsafe.Pointer(C.wxIntegerValidator_CreateWithValue((*C.uint)(value), C.uint32_t(min_value), C.uint32_t(max_value), C.int(style)))
+}
+
+func cgo_wxIntegerValidator_CreateWithInt(value unsafe.Pointer, min_value int, max_value int, style int) unsafe.Pointer {
+	return unsafe.Pointer(C.wxIntegerValidator_CreateWithInt((*C.int)(value), C.int(min_value), C.int(max_value), C.int(style)))
+}
+
+func cgo_wxIntegerValidator_CreateWithUShort(value unsafe.Pointer, min_value uint16, max_value uint16, style int) unsafe.Pointer {
+	return unsafe.Pointer(C.wxIntegerValidator_CreateWithUShort((*C.ushort)(value), C.ushort(min_value), C.ushort(max_value), C.int(style)))
+}
+
+func cgo_wxIntegerValidator_Delete(self unsafe.Pointer) {
+	C.wxIntegerValidator_Delete(self)
+}
+
+func cgo_wxIntegerValidator_GetStyle(self unsafe.Pointer) int {
+	return int(C.wxIntegerValidator_GetStyle(self))
+}
+
+func cgo_wxIntegerValidator_GetValue(self unsafe.Pointer) uint32 {
+	return uint32(C.wxIntegerValidator_GetValue(self))
+}
+
+func cgo_wxIntegerValidator_SetRange(self unsafe.Pointer, min_value uint32, max_value uint32) {
+	C.wxIntegerValidator_SetRange(self, C.uint32_t(min_value), C.uint32_t(max_value))
+}
+
+func cgo_wxIntegerValidator_SetStyle(self unsafe.Pointer, style int) {
+	C.wxIntegerValidator_SetStyle(self, C.int(style))
+}
+
+func cgo_wxIntegerValidator_SetValue(self unsafe.Pointer, value uint32) {
+	C.wxIntegerValidator_SetValue(self, C.uint32_t(value))
+}
+
 func cgo_wxRichToolTip_Create(title unsafe.Pointer, message unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(C.wxRichToolTip_Create(title, message))
 }
@@ -29873,6 +30132,18 @@ func cgo_kwxObject_SetOnGetClassInfo(self unsafe.Pointer, pFunction unsafe.Point
 	C.kwxObject_SetOnGetClassInfo(self, pFunction)
 }
 
+func cgo_kwxWindow_Create(pObject unsafe.Pointer, parent unsafe.Pointer, id int, x int, y int, width int, height int, style int) unsafe.Pointer {
+	return unsafe.Pointer(C.kwxWindow_Create(pObject, parent, C.int(id), C.int(x), C.int(y), C.int(width), C.int(height), C.long(style)))
+}
+
+func cgo_kwxWindow_Delete(self unsafe.Pointer) {
+	C.kwxWindow_Delete(self)
+}
+
+func cgo_kwxWindow_SetOnDoGetBestClientSize(self unsafe.Pointer, pFunction unsafe.Pointer) {
+	C.kwxWindow_SetOnDoGetBestClientSize(self, pFunction)
+}
+
 func cgo_kwxPanel_Create(pObject unsafe.Pointer, parent unsafe.Pointer, id int, x int, y int, width int, height int, style int) unsafe.Pointer {
 	return unsafe.Pointer(C.kwxPanel_Create(pObject, parent, C.int(id), C.int(x), C.int(y), C.int(width), C.int(height), C.long(style)))
 }
@@ -29941,12 +30212,36 @@ func cgo_kwxNativeWindow_Create(pObject unsafe.Pointer, parent unsafe.Pointer, i
 	return unsafe.Pointer(C.kwxNativeWindow_Create(pObject, parent, C.int(id), handle))
 }
 
+func cgo_kwxNativeWindow_CreateWithSplitButton(pObject unsafe.Pointer, parent unsafe.Pointer, id int, text unsafe.Pointer, width int, height int) unsafe.Pointer {
+	return unsafe.Pointer(C.kwxNativeWindow_CreateWithSplitButton(pObject, parent, C.int(id), text, C.int(width), C.int(height)))
+}
+
+func cgo_kwxNativeWindow_MakeNativeHandle(parent unsafe.Pointer, class_name unsafe.Pointer, caption unsafe.Pointer, x int, y int, width int, height int, style int, id int) unsafe.Pointer {
+	return unsafe.Pointer(C.kwxNativeWindow_MakeNativeHandle(parent, class_name, caption, C.int(x), C.int(y), C.int(width), C.int(height), C.int(style), C.int(id)))
+}
+
+func cgo_kwxNativeWindow_DestroyNativeHandle(handle unsafe.Pointer) {
+	C.kwxNativeWindow_DestroyNativeHandle(handle)
+}
+
 func cgo_kwxNativeWindow_Delete(self unsafe.Pointer) {
 	C.kwxNativeWindow_Delete(self)
 }
 
 func cgo_kwxNativeWindow_SetOnMSWNotify(self unsafe.Pointer, pFunction unsafe.Pointer) {
 	C.kwxNativeWindow_SetOnMSWNotify(self, pFunction)
+}
+
+func cgo_kwxNativeWindow_GetNotifyCode(self unsafe.Pointer, lParam unsafe.Pointer) int {
+	return int(C.kwxNativeWindow_GetNotifyCode(self, lParam))
+}
+
+func cgo_kwxNativeWindow_GetNotifyButtonRect(self unsafe.Pointer, lParam unsafe.Pointer, x unsafe.Pointer, y unsafe.Pointer, width unsafe.Pointer, height unsafe.Pointer) {
+	C.kwxNativeWindow_GetNotifyButtonRect(self, lParam, (*C.int)(x), (*C.int)(y), (*C.int)(width), (*C.int)(height))
+}
+
+func cgo_kwxNativeWindow_SetNotifyResult(self unsafe.Pointer, result unsafe.Pointer, value uintptr) {
+	C.kwxNativeWindow_SetNotifyResult(self, result, C.uintptr_t(value))
 }
 
 func cgo_kwxEvtHandler_Create(pObject unsafe.Pointer) unsafe.Pointer {
@@ -30583,6 +30878,30 @@ func cgo_wxTextCompleterSimple_Start(self unsafe.Pointer, prefix unsafe.Pointer)
 
 func cgo_wxTextCompleterSimple_GetNext(self unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(C.wxTextCompleterSimple_GetNext(self))
+}
+
+func cgo_kwxClientData_CreateTracked(pObject unsafe.Pointer) unsafe.Pointer {
+	return unsafe.Pointer(C.kwxClientData_CreateTracked(pObject))
+}
+
+func cgo_kwxClientData_SetOnDelete(self unsafe.Pointer, pFunction unsafe.Pointer) {
+	C.kwxClientData_SetOnDelete(self, pFunction)
+}
+
+func cgo_kwxClientData_DeleteTracked(self unsafe.Pointer) {
+	C.kwxClientData_DeleteTracked(self)
+}
+
+func cgo_wxClientData_SetOnDelete(self unsafe.Pointer, pFunction unsafe.Pointer) {
+	C.wxClientData_SetOnDelete(self, pFunction)
+}
+
+func cgo_wxClientData_Create() unsafe.Pointer {
+	return unsafe.Pointer(C.wxClientData_Create())
+}
+
+func cgo_wxClientData_Delete(self unsafe.Pointer) {
+	C.wxClientData_Delete(self)
 }
 
 func cgo_kwxHtmlTagsModule_Create(pObject unsafe.Pointer) unsafe.Pointer {
@@ -35837,6 +36156,10 @@ func cgo_wxTextEntry_AutoCompleteCompleter(self unsafe.Pointer, completer unsafe
 	return C.wxTextEntry_AutoCompleteCompleter(self, completer) != 0
 }
 
+func cgo_wxTextEntry_SetCompleter(self unsafe.Pointer, completer unsafe.Pointer) {
+	C.wxTextEntry_SetCompleter(self, completer)
+}
+
 func cgo_wxItemContainer_AppendString(self unsafe.Pointer, item unsafe.Pointer) {
 	C.wxItemContainer_AppendString(self, item)
 }
@@ -35917,6 +36240,14 @@ func cgo_wxItemContainer_AppendItems(self unsafe.Pointer, count int, items unsaf
 	return int(C.wxItemContainer_AppendItems(self, C.int(count), items))
 }
 
+func cgo_wxItemContainer_AppendItemsWithData(self unsafe.Pointer, count int, items unsafe.Pointer, data unsafe.Pointer) int {
+	return int(C.wxItemContainer_AppendItemsWithData(self, C.int(count), items, data))
+}
+
+func cgo_wxItemContainer_AppendItemsWithClientObject(self unsafe.Pointer, count int, items unsafe.Pointer, clientObjects unsafe.Pointer) int {
+	return int(C.wxItemContainer_AppendItemsWithClientObject(self, C.int(count), items, clientObjects))
+}
+
 func cgo_wxItemContainer_Insert(self unsafe.Pointer, item unsafe.Pointer, pos uint) int {
 	return int(C.wxItemContainer_Insert(self, item, C.uint(pos)))
 }
@@ -35925,8 +36256,16 @@ func cgo_wxItemContainer_InsertItems(self unsafe.Pointer, count int, items unsaf
 	return int(C.wxItemContainer_InsertItems(self, C.int(count), items, C.uint(pos)))
 }
 
+func cgo_wxItemContainer_InsertStrings(self unsafe.Pointer, count int, items unsafe.Pointer, pos uint) {
+	C.wxItemContainer_InsertStrings(self, C.int(count), (**C.char)(items), C.uint(pos))
+}
+
 func cgo_wxItemContainer_Set(self unsafe.Pointer, count int, items unsafe.Pointer) {
 	C.wxItemContainer_Set(self, C.int(count), items)
+}
+
+func cgo_wxItemContainer_SetStrings(self unsafe.Pointer, count int, items unsafe.Pointer) {
+	C.wxItemContainer_SetStrings(self, C.int(count), (**C.char)(items))
 }
 
 func cgo_wxItemContainer_Clear(self unsafe.Pointer) {
@@ -37485,6 +37824,18 @@ func cgo_wxListBox_GetCountPerPage(self unsafe.Pointer) int {
 	return int(C.wxListBox_GetCountPerPage(self))
 }
 
+func cgo_wxListBox_Sort(self unsafe.Pointer) {
+	C.wxListBox_Sort(self)
+}
+
+func cgo_wxListBox_SetStrings(self unsafe.Pointer, strings unsafe.Pointer) {
+	C.wxListBox_SetStrings(self, strings)
+}
+
+func cgo_wxListBox_Set(self unsafe.Pointer, items unsafe.Pointer) {
+	C.wxListBox_Set(self, items)
+}
+
 func cgo_wxComboBox_IsTextEmpty(self unsafe.Pointer) bool {
 	return C.wxComboBox_IsTextEmpty(self) != 0
 }
@@ -37707,6 +38058,10 @@ func cgo_wxRadioBox_IsItemShown(self unsafe.Pointer, item int) bool {
 
 func cgo_wxRadioBox_GetCount(self unsafe.Pointer) int {
 	return int(C.wxRadioBox_GetCount(self))
+}
+
+func cgo_wxRadioBox_SetString(self unsafe.Pointer, item int, label unsafe.Pointer) {
+	C.wxRadioBox_SetString(self, C.int(item), label)
 }
 
 func cgo_wxFontInfo_AllFlags(self unsafe.Pointer, flags int) {
@@ -51321,6 +51676,10 @@ func cgo_wxBitmapBundle_MakeDisabled(self unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(C.wxBitmapBundle_MakeDisabled(self))
 }
 
+func cgo_wxBitmapBundle_FromImplFactory(callbacks unsafe.Pointer, userData unsafe.Pointer) unsafe.Pointer {
+	return unsafe.Pointer(C.wxBitmapBundle_FromImplFactory((*C.wxBitmapBundleImplCallbacks)(unsafe.Pointer(callbacks)), userData))
+}
+
 func cgo_wxAppConsoleBase_CheckBuildOptions(options_signature string, component_name string) bool {
 	cOptions_signature := C.CString(options_signature)
 	cComponent_name := C.CString(component_name)
@@ -51587,6 +51946,18 @@ func cgo_wxApp_GetTraits(self unsafe.Pointer) unsafe.Pointer {
 
 func cgo_wxApp_ExitMainLoop(self unsafe.Pointer) {
 	C.wxApp_ExitMainLoop(self)
+}
+
+func cgo_wxApp_GetArgc(self unsafe.Pointer) int {
+	return int(C.wxApp_GetArgc(self))
+}
+
+func cgo_wxApp_GetCommandLine(self unsafe.Pointer) unsafe.Pointer {
+	return unsafe.Pointer(C.wxApp_GetCommandLine(self))
+}
+
+func cgo_wxApp_GetArgvArray(self unsafe.Pointer) unsafe.Pointer {
+	return unsafe.Pointer(C.wxApp_GetArgvArray(self))
 }
 
 func cgo_wxApp_OnInit(self unsafe.Pointer) bool {
@@ -52663,6 +53034,10 @@ func cgo_kwxCommand_Delete(self unsafe.Pointer) {
 
 func cgo_kwxCommand_GetName(self unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(C.kwxCommand_GetName(self))
+}
+
+func cgo_kwxCommand_SetDoResult(self unsafe.Pointer, result bool) {
+	C.kwxCommand_SetDoResult(self, boolToInt(result))
 }
 
 func cgo_kwxConnection_Advise(self unsafe.Pointer, item unsafe.Pointer, data unsafe.Pointer, size int, format int) int {
@@ -56837,14 +57212,6 @@ func cgo_wxClientDC_Delete(self unsafe.Pointer) {
 	C.wxClientDC_Delete(self)
 }
 
-func cgo_wxClientData_Create() unsafe.Pointer {
-	return unsafe.Pointer(C.wxClientData_Create())
-}
-
-func cgo_wxClientData_Delete(self unsafe.Pointer) {
-	C.wxClientData_Delete(self)
-}
-
 func cgo_wxClientDataContainer_Create() unsafe.Pointer {
 	return unsafe.Pointer(C.wxClientDataContainer_Create())
 }
@@ -57967,6 +58334,10 @@ func cgo_wxFFile_Tell(self unsafe.Pointer) int64 {
 	return int64(C.wxFFile_Tell(self))
 }
 
+func cgo_wxFFile_Write(self unsafe.Pointer, text unsafe.Pointer) bool {
+	return C.wxFFile_Write(self, text) != 0
+}
+
 func cgo_wxFFileInputStream_Create(fileName unsafe.Pointer, mode unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(C.wxFFileInputStream_Create(fileName, mode))
 }
@@ -58585,6 +58956,10 @@ func cgo_wxGenericValidator_CreateInt(value unsafe.Pointer) unsafe.Pointer {
 
 func cgo_wxGenericValidator_CreateBool(value unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(C.wxGenericValidator_CreateBool((*C.int)(value)))
+}
+
+func cgo_wxGenericValidator_CreateBoolPointer(value unsafe.Pointer) unsafe.Pointer {
+	return unsafe.Pointer(C.wxGenericValidator_CreateBoolPointer(value))
 }
 
 func cgo_wxGenericValidator_CreateString(value unsafe.Pointer) unsafe.Pointer {
@@ -61893,6 +62268,12 @@ func cgo_wxStreamToTextRedirector_Delete(self unsafe.Pointer) {
 	C.wxStreamToTextRedirector_Delete(self)
 }
 
+func cgo_wxStreamToTextRedirector_WriteString(self unsafe.Pointer, buffer string, len int) {
+	cBuffer := C.CString(buffer)
+	defer C.free(unsafe.Pointer(cBuffer))
+	C.wxStreamToTextRedirector_WriteString(self, cBuffer, C.int(len))
+}
+
 func cgo_wxString_Create(buffer string) unsafe.Pointer {
 	cBuffer := C.CString(buffer)
 	defer C.free(unsafe.Pointer(cBuffer))
@@ -63225,6 +63606,30 @@ func cgo_wxWizardPageSimple_CreateWithBundle(parent unsafe.Pointer, prev unsafe.
 	return unsafe.Pointer(C.wxWizardPageSimple_CreateWithBundle(parent, prev, next, bitmap))
 }
 
+func cgo_wxBitmapBundleImplCallbacks_Create() unsafe.Pointer {
+	return unsafe.Pointer(C.wxBitmapBundleImplCallbacks_Create())
+}
+
+func cgo_wxBitmapBundleImplCallbacks_Delete(self unsafe.Pointer) {
+	C.wxBitmapBundleImplCallbacks_Delete(self)
+}
+
+func cgo_wxBitmapBundleImplCallbacks_SetGetDefaultSize(self unsafe.Pointer, pFunction unsafe.Pointer) {
+	C.wxBitmapBundleImplCallbacks_SetGetDefaultSize(self, pFunction)
+}
+
+func cgo_wxBitmapBundleImplCallbacks_SetGetPreferredSize(self unsafe.Pointer, pFunction unsafe.Pointer) {
+	C.wxBitmapBundleImplCallbacks_SetGetPreferredSize(self, pFunction)
+}
+
+func cgo_wxBitmapBundleImplCallbacks_SetGetBitmap(self unsafe.Pointer, pFunction unsafe.Pointer) {
+	C.wxBitmapBundleImplCallbacks_SetGetBitmap(self, pFunction)
+}
+
+func cgo_wxBitmapBundleImplCallbacks_SetDestroy(self unsafe.Pointer, pFunction unsafe.Pointer) {
+	C.wxBitmapBundleImplCallbacks_SetDestroy(self, pFunction)
+}
+
 // ----------------------------------------------------------------------
 // Free function glue
 // ----------------------------------------------------------------------
@@ -63681,6 +64086,12 @@ func cgo_wxCheckCast(objValue unsafe.Pointer, class_info unsafe.Pointer) unsafe.
 	return unsafe.Pointer(C.wxCheckCast(objValue, class_info))
 }
 
+func cgo_wxDynamicCast(objValue unsafe.Pointer, class_name string) unsafe.Pointer {
+	cClass_name := C.CString(class_name)
+	defer C.free(unsafe.Pointer(cClass_name))
+	return unsafe.Pointer(C.wxDynamicCast(objValue, cClass_name))
+}
+
 func cgo_wxGetApp() unsafe.Pointer {
 	return unsafe.Pointer(C.wxGetApp())
 }
@@ -63919,6 +64330,18 @@ func cgo_wxFloatingPointValidator_GetMax(validator unsafe.Pointer) float64 {
 
 func cgo_wxFloatingPointValidator_SetRange(validator unsafe.Pointer, min float64, max float64) {
 	C.wxFloatingPointValidator_SetRange(validator, C.double(min), C.double(max))
+}
+
+func cgo_wxFloatingPointValidatorFloat_Create(value unsafe.Pointer, style int) unsafe.Pointer {
+	return unsafe.Pointer(C.wxFloatingPointValidatorFloat_Create((*C.float)(value), C.int(style)))
+}
+
+func cgo_wxFloatingPointValidatorFloat_SetPrecision(validator unsafe.Pointer, precision int) {
+	C.wxFloatingPointValidatorFloat_SetPrecision(validator, C.int(precision))
+}
+
+func cgo_wxFloatingPointValidatorFloat_SetFactor(validator unsafe.Pointer, factor float64) {
+	C.wxFloatingPointValidatorFloat_SetFactor(validator, C.double(factor))
 }
 
 func cgo_wxMutexGuiEnter() {
@@ -64715,6 +65138,7 @@ func cgo_exp_wxEVT_DROP_FILES() int { return int(C.exp_wxEVT_DROP_FILES()) }
 func cgo_exp_wxEVT_INIT_DIALOG() int { return int(C.exp_wxEVT_INIT_DIALOG()) }
 func cgo_exp_wxEVT_IDLE() int { return int(C.exp_wxEVT_IDLE()) }
 func cgo_exp_wxEVT_UPDATE_UI() int { return int(C.exp_wxEVT_UPDATE_UI()) }
+func cgo_exp_wxEVT_UPDATE_UI_RANGE() int { return int(C.exp_wxEVT_UPDATE_UI_RANGE()) }
 func cgo_exp_wxEVT_SIZING() int { return int(C.exp_wxEVT_SIZING()) }
 func cgo_exp_wxEVT_MOVING() int { return int(C.exp_wxEVT_MOVING()) }
 func cgo_exp_wxEVT_MOVE_START() int { return int(C.exp_wxEVT_MOVE_START()) }
@@ -65263,6 +65687,7 @@ func cgo_expwxSL_SELRANGE() int { return int(C.expwxSL_SELRANGE()) }
 func cgo_expwxSL_INVERSE() int { return int(C.expwxSL_INVERSE()) }
 func cgo_expwxSL_MIN_MAX_LABELS() int { return int(C.expwxSL_MIN_MAX_LABELS()) }
 func cgo_expwxSL_VALUE_LABEL() int { return int(C.expwxSL_VALUE_LABEL()) }
+func cgo_expwxSL_TICKS() int { return int(C.expwxSL_TICKS()) }
 func cgo_expwxBU_AUTODRAW() int { return int(C.expwxBU_AUTODRAW()) }
 func cgo_expwxBU_NOAUTODRAW() int { return int(C.expwxBU_NOAUTODRAW()) }
 func cgo_expwxBU_LEFT() int { return int(C.expwxBU_LEFT()) }
@@ -68041,4 +68466,15 @@ func cgo_expWEBVIEW_RELOAD_DEFAULT() int { return int(C.expWEBVIEW_RELOAD_DEFAUL
 func cgo_expWEBVIEW_RELOAD_NO_CACHE() int { return int(C.expWEBVIEW_RELOAD_NO_CACHE()) }
 func cgo_expwxTP_DEFAULT() int { return int(C.expwxTP_DEFAULT()) }
 func cgo_expPU_CONTAINS_CONTROLS() int { return int(C.expPU_CONTAINS_CONTROLS()) }
+func cgo_expLOG_FatalError() int { return int(C.expLOG_FatalError()) }
+func cgo_expLOG_Error() int { return int(C.expLOG_Error()) }
+func cgo_expLOG_Warning() int { return int(C.expLOG_Warning()) }
+func cgo_expLOG_Message() int { return int(C.expLOG_Message()) }
+func cgo_expLOG_Status() int { return int(C.expLOG_Status()) }
+func cgo_expLOG_Info() int { return int(C.expLOG_Info()) }
+func cgo_expLOG_Debug() int { return int(C.expLOG_Debug()) }
+func cgo_expLOG_Trace() int { return int(C.expLOG_Trace()) }
+func cgo_expLOG_Progress() int { return int(C.expLOG_Progress()) }
+func cgo_expLOG_User() int { return int(C.expLOG_User()) }
+func cgo_expLOG_Max() int { return int(C.expLOG_Max()) }
 

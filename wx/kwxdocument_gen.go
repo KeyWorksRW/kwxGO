@@ -32,6 +32,7 @@ func (o *KwxDocument) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_kwxDocument_Delete(o.Ptr())
 }
 

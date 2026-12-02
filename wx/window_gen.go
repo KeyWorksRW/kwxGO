@@ -702,8 +702,8 @@ func (o *Window) GetScrollHelper() unsafe.Pointer {
 	return cgo_wxWindow_GetScrollHelper(o.Ptr())
 }
 
-func (o *Window) GetClientObject() unsafe.Pointer {
-	return cgo_wxWindow_GetClientObject(o.Ptr())
+func (o *Window) GetClientObject() *ClientData {
+	return ClientDataFromPtr(cgo_wxWindow_GetClientObject(o.Ptr()))
 }
 
 func (o *Window) GetCursorBundle() *CursorBundle {
@@ -913,8 +913,8 @@ func (o *Window) GetChildren(result unsafe.Pointer, count int) int {
 	return cgo_wxWindow_GetChildren(o.Ptr(), result, count)
 }
 
-func (o *Window) GetClientData() unsafe.Pointer {
-	return cgo_wxWindow_GetClientData(o.Ptr())
+func (o *Window) GetClientData() *ClientData {
+	return ClientDataFromPtr(cgo_wxWindow_GetClientData(o.Ptr()))
 }
 
 func (o *Window) GetClientSize() Size {
@@ -1157,6 +1157,10 @@ func (o *Window) ScrollWindowRect(dx int, dy int, x int, y int, width int, heigh
 	cgo_wxWindow_ScrollWindowRect(o.Ptr(), dx, dy, x, y, width, height)
 }
 
+func (o *Window) SetOnDoGetBestClientSize(pFunction unsafe.Pointer) {
+	cgo_wxWindow_SetOnDoGetBestClientSize(o.Ptr(), pFunction)
+}
+
 func (o *Window) SetAcceleratorTable(accel unsafe.Pointer) {
 	cgo_wxWindow_SetAcceleratorTable(o.Ptr(), accel)
 }
@@ -1173,12 +1177,12 @@ func (o *Window) SetCaret(caret unsafe.Pointer) {
 	cgo_wxWindow_SetCaret(o.Ptr(), caret)
 }
 
-func (o *Window) SetClientData(data unsafe.Pointer) {
-	cgo_wxWindow_SetClientData(o.Ptr(), data)
+func (o *Window) SetClientData(data *ClientData) {
+	cgo_wxWindow_SetClientData(o.Ptr(), clientDataPtr(data))
 }
 
-func (o *Window) SetClientObject(data unsafe.Pointer) {
-	cgo_wxWindow_SetClientObject(o.Ptr(), data)
+func (o *Window) SetClientObject(data *ClientData) {
+	cgo_wxWindow_SetClientObject(o.Ptr(), clientDataPtr(data))
 }
 
 func (o *Window) SetClientSize(width int, height int) {

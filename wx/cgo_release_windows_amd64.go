@@ -4,6 +4,7 @@ package wx
 
 // Release-mode cgo linking against a self-contained kwxGO bundle.
 //
+// This file carries link flags only — it declares no wxWidgets lifecycle.
 // Enabled only with -tags kwxrelease so that ordinary development builds,
 // which receive their flags from the CMake go_program() helper via
 // CGO_CFLAGS/CGO_LDFLAGS, are unaffected.

@@ -120,6 +120,7 @@ func (o *GenericFileDialog) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxGenericFileDialog_Delete(o.Ptr())
 }
 

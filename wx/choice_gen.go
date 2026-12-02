@@ -30,10 +30,10 @@ func (o *Choice) AppendWithClientData(item string, clientData unsafe.Pointer) in
 	return cgo_wxChoice_AppendWithClientData(o.Ptr(), wxItem.Ptr(), clientData)
 }
 
-func (o *Choice) AppendWithClientObject(item string, clientData unsafe.Pointer) int {
+func (o *Choice) AppendWithClientObject(item string, clientData *ClientData) int {
 	wxItem := NewWxString(item)
 	defer wxItem.Free()
-	return cgo_wxChoice_AppendWithClientObject(o.Ptr(), wxItem.Ptr(), clientData)
+	return cgo_wxChoice_AppendWithClientObject(o.Ptr(), wxItem.Ptr(), clientDataPtr(clientData))
 }
 
 func (o *Choice) Clear() {
@@ -52,7 +52,7 @@ func NewChoice(parent unsafe.Pointer, id int, left int, top int, width int, heig
 	return obj
 }
 
-func (o *Choice) Delete(index int) {
+func (o *Choice) DeleteItem(index int) {
 	cgo_wxChoice_Delete(o.Ptr(), index)
 }
 
@@ -101,5 +101,116 @@ func (o *Choice) GetColumns() int {
 
 func (o *Choice) GetCurrentSelection() int {
 	return cgo_wxChoice_GetCurrentSelection(o.Ptr())
+}
+
+func (o *Choice) AppendString(item string) {
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	cgo_wxItemContainer_AppendString(o.Ptr(), wxItem.Ptr())
+}
+
+func (o *Choice) SetClientObject(n uint, clientData *ClientData) {
+	cgo_wxItemContainer_SetClientObject(o.Ptr(), n, clientDataPtr(clientData))
+}
+
+func (o *Choice) GetClientObject(n uint) *ClientData {
+	return ClientDataFromPtr(cgo_wxItemContainer_GetClientObject(o.Ptr(), n))
+}
+
+func (o *Choice) DetachClientObject(n uint) *ClientData {
+	return ClientDataFromPtr(cgo_wxItemContainer_DetachClientObject(o.Ptr(), n))
+}
+
+func (o *Choice) GetClientDataType() int {
+	return cgo_wxItemContainer_GetClientDataType(o.Ptr())
+}
+
+func (o *Choice) HasClientObjectData() bool {
+	return cgo_wxItemContainer_HasClientObjectData(o.Ptr())
+}
+
+func (o *Choice) HasClientUntypedData() bool {
+	return cgo_wxItemContainer_HasClientUntypedData(o.Ptr())
+}
+
+func (o *Choice) GetStrings() *ArrayString {
+	ptr := cgo_wxItemContainer_GetStrings(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayString{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *Choice) IsEmpty() bool {
+	return cgo_wxItemContainer_IsEmpty(o.Ptr())
+}
+
+func (o *Choice) GetStringSelection() string {
+	retPtr := cgo_wxItemContainer_GetStringSelection(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *Choice) Select(n int) {
+	cgo_wxItemContainer_Select(o.Ptr(), n)
+}
+
+func (o *Choice) AppendItems(count int, items unsafe.Pointer) int {
+	return cgo_wxItemContainer_AppendItems(o.Ptr(), count, items)
+}
+
+func (o *Choice) AppendItemsWithData(count int, items unsafe.Pointer, data unsafe.Pointer) int {
+	return cgo_wxItemContainer_AppendItemsWithData(o.Ptr(), count, items, data)
+}
+
+func (o *Choice) AppendItemsWithClientObject(count int, items unsafe.Pointer, clientObjects unsafe.Pointer) int {
+	return cgo_wxItemContainer_AppendItemsWithClientObject(o.Ptr(), count, items, clientObjects)
+}
+
+func (o *Choice) Insert(item string, pos uint) int {
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	return cgo_wxItemContainer_Insert(o.Ptr(), wxItem.Ptr(), pos)
+}
+
+func (o *Choice) InsertItems(count int, items unsafe.Pointer, pos uint) int {
+	return cgo_wxItemContainer_InsertItems(o.Ptr(), count, items, pos)
+}
+
+func (o *Choice) InsertStrings(items []string, pos uint) {
+	itemsPtr, releaseItems := wxStringTable(items)
+	defer releaseItems()
+	cgo_wxItemContainer_InsertStrings(o.Ptr(), len(items), itemsPtr, pos)
+}
+
+func (o *Choice) Set(count int, items unsafe.Pointer) {
+	cgo_wxItemContainer_Set(o.Ptr(), count, items)
+}
+
+func (o *Choice) SetStrings(items []string) {
+	itemsPtr, releaseItems := wxStringTable(items)
+	defer releaseItems()
+	cgo_wxItemContainer_SetStrings(o.Ptr(), len(items), itemsPtr)
+}
+
+func (o *Choice) Delete(pos uint) {
+	cgo_wxItemContainer_Delete(o.Ptr(), pos)
+}
+
+func (o *Choice) IsSorted() bool {
+	return cgo_wxItemContainer_IsSorted(o.Ptr())
+}
+
+func (o *Choice) SetClientData(n uint, clientData unsafe.Pointer) {
+	cgo_wxItemContainer_SetClientData(o.Ptr(), n, clientData)
+}
+
+func (o *Choice) GetClientData(n uint) unsafe.Pointer {
+	return cgo_wxItemContainer_GetClientData(o.Ptr(), n)
+}
+
+func (o *Choice) HasClientData() bool {
+	return cgo_wxItemContainer_HasClientData(o.Ptr())
 }
 

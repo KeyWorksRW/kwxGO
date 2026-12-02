@@ -38,6 +38,16 @@ func NewGenericValidatorBool(value unsafe.Pointer) *GenericValidator {
 	return obj
 }
 
+func NewGenericValidatorBoolPointer(value unsafe.Pointer) *GenericValidator {
+	ptr := cgo_wxGenericValidator_CreateBoolPointer(value)
+	if ptr == nil {
+		return nil
+	}
+	obj := &GenericValidator{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
 func NewGenericValidatorString(value unsafe.Pointer) *GenericValidator {
 	ptr := cgo_wxGenericValidator_CreateString(value)
 	if ptr == nil {
@@ -122,6 +132,7 @@ func (o *GenericValidator) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxGenericValidator_Delete(o.Ptr())
 }
 

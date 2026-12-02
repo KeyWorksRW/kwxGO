@@ -22,3 +22,159 @@ func (o *ControlWithItems) ShouldInheritColours() bool {
 	return cgo_wxControlWithItems_ShouldInheritColours(o.Ptr())
 }
 
+func (o *ControlWithItems) AppendString(item string) {
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	cgo_wxItemContainer_AppendString(o.Ptr(), wxItem.Ptr())
+}
+
+func (o *ControlWithItems) SetClientObject(n uint, clientData *ClientData) {
+	cgo_wxItemContainer_SetClientObject(o.Ptr(), n, clientDataPtr(clientData))
+}
+
+func (o *ControlWithItems) GetClientObject(n uint) *ClientData {
+	return ClientDataFromPtr(cgo_wxItemContainer_GetClientObject(o.Ptr(), n))
+}
+
+func (o *ControlWithItems) DetachClientObject(n uint) *ClientData {
+	return ClientDataFromPtr(cgo_wxItemContainer_DetachClientObject(o.Ptr(), n))
+}
+
+func (o *ControlWithItems) GetClientDataType() int {
+	return cgo_wxItemContainer_GetClientDataType(o.Ptr())
+}
+
+func (o *ControlWithItems) HasClientObjectData() bool {
+	return cgo_wxItemContainer_HasClientObjectData(o.Ptr())
+}
+
+func (o *ControlWithItems) HasClientUntypedData() bool {
+	return cgo_wxItemContainer_HasClientUntypedData(o.Ptr())
+}
+
+func (o *ControlWithItems) GetStrings() *ArrayString {
+	ptr := cgo_wxItemContainer_GetStrings(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayString{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *ControlWithItems) GetCount() uint {
+	return cgo_wxItemContainer_GetCount(o.Ptr())
+}
+
+func (o *ControlWithItems) IsEmpty() bool {
+	return cgo_wxItemContainer_IsEmpty(o.Ptr())
+}
+
+func (o *ControlWithItems) GetString(n uint) string {
+	retPtr := cgo_wxItemContainer_GetString(o.Ptr(), n)
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *ControlWithItems) SetString(n uint, s string) {
+	wxS := NewWxString(s)
+	defer wxS.Free()
+	cgo_wxItemContainer_SetString(o.Ptr(), n, wxS.Ptr())
+}
+
+func (o *ControlWithItems) FindString(s string, caseSensitive bool) int {
+	wxS := NewWxString(s)
+	defer wxS.Free()
+	return cgo_wxItemContainer_FindString(o.Ptr(), wxS.Ptr(), caseSensitive)
+}
+
+func (o *ControlWithItems) SetSelection(n int) {
+	cgo_wxItemContainer_SetSelection(o.Ptr(), n)
+}
+
+func (o *ControlWithItems) GetSelection() int {
+	return cgo_wxItemContainer_GetSelection(o.Ptr())
+}
+
+func (o *ControlWithItems) SetStringSelection(s string) bool {
+	wxS := NewWxString(s)
+	defer wxS.Free()
+	return cgo_wxItemContainer_SetStringSelection(o.Ptr(), wxS.Ptr())
+}
+
+func (o *ControlWithItems) GetStringSelection() string {
+	retPtr := cgo_wxItemContainer_GetStringSelection(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *ControlWithItems) Select(n int) {
+	cgo_wxItemContainer_Select(o.Ptr(), n)
+}
+
+func (o *ControlWithItems) Append(item string) int {
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	return cgo_wxItemContainer_Append(o.Ptr(), wxItem.Ptr())
+}
+
+func (o *ControlWithItems) AppendItems(count int, items unsafe.Pointer) int {
+	return cgo_wxItemContainer_AppendItems(o.Ptr(), count, items)
+}
+
+func (o *ControlWithItems) AppendItemsWithData(count int, items unsafe.Pointer, data unsafe.Pointer) int {
+	return cgo_wxItemContainer_AppendItemsWithData(o.Ptr(), count, items, data)
+}
+
+func (o *ControlWithItems) AppendItemsWithClientObject(count int, items unsafe.Pointer, clientObjects unsafe.Pointer) int {
+	return cgo_wxItemContainer_AppendItemsWithClientObject(o.Ptr(), count, items, clientObjects)
+}
+
+func (o *ControlWithItems) Insert(item string, pos uint) int {
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	return cgo_wxItemContainer_Insert(o.Ptr(), wxItem.Ptr(), pos)
+}
+
+func (o *ControlWithItems) InsertItems(count int, items unsafe.Pointer, pos uint) int {
+	return cgo_wxItemContainer_InsertItems(o.Ptr(), count, items, pos)
+}
+
+func (o *ControlWithItems) InsertStrings(items []string, pos uint) {
+	itemsPtr, releaseItems := wxStringTable(items)
+	defer releaseItems()
+	cgo_wxItemContainer_InsertStrings(o.Ptr(), len(items), itemsPtr, pos)
+}
+
+func (o *ControlWithItems) Set(count int, items unsafe.Pointer) {
+	cgo_wxItemContainer_Set(o.Ptr(), count, items)
+}
+
+func (o *ControlWithItems) SetStrings(items []string) {
+	itemsPtr, releaseItems := wxStringTable(items)
+	defer releaseItems()
+	cgo_wxItemContainer_SetStrings(o.Ptr(), len(items), itemsPtr)
+}
+
+func (o *ControlWithItems) Clear() {
+	cgo_wxItemContainer_Clear(o.Ptr())
+}
+
+func (o *ControlWithItems) Delete(pos uint) {
+	cgo_wxItemContainer_Delete(o.Ptr(), pos)
+}
+
+func (o *ControlWithItems) IsSorted() bool {
+	return cgo_wxItemContainer_IsSorted(o.Ptr())
+}
+
+func (o *ControlWithItems) SetClientData(n uint, clientData unsafe.Pointer) {
+	cgo_wxItemContainer_SetClientData(o.Ptr(), n, clientData)
+}
+
+func (o *ControlWithItems) GetClientData(n uint) unsafe.Pointer {
+	return cgo_wxItemContainer_GetClientData(o.Ptr(), n)
+}
+
+func (o *ControlWithItems) HasClientData() bool {
+	return cgo_wxItemContainer_HasClientData(o.Ptr())
+}
+

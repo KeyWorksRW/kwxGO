@@ -3229,3 +3229,207 @@ func (o *StyledTextCtrl) XYToPosition(x int, y int) int {
 	return cgo_wxStyledTextCtrl_XYToPosition(o.Ptr(), x, y)
 }
 
+func (o *StyledTextCtrl) ConvertToUpperCase() {
+	cgo_wxTextEntry_ConvertToUpperCase(o.Ptr())
+}
+
+func (o *StyledTextCtrl) ForwardEnableTextChangedEvents(enable bool) {
+	cgo_wxTextEntry_ForwardEnableTextChangedEvents(o.Ptr(), enable)
+}
+
+func (o *StyledTextCtrl) SetValue(value string) {
+	wxValue := NewWxString(value)
+	defer wxValue.Free()
+	cgo_wxTextEntry_SetValue(o.Ptr(), wxValue.Ptr())
+}
+
+func (o *StyledTextCtrl) ChangeValue(value string) {
+	wxValue := NewWxString(value)
+	defer wxValue.Free()
+	cgo_wxTextEntry_ChangeValue(o.Ptr(), wxValue.Ptr())
+}
+
+func (o *StyledTextCtrl) GetValue() string {
+	retPtr := cgo_wxTextEntry_GetValue(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) GetRange(from int, to int) string {
+	retPtr := cgo_wxTextEntry_GetRange(o.Ptr(), from, to)
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) IsEmpty() bool {
+	return cgo_wxTextEntry_IsEmpty(o.Ptr())
+}
+
+func (o *StyledTextCtrl) WriteText(text string) {
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	cgo_wxTextEntry_WriteText(o.Ptr(), wxText.Ptr())
+}
+
+func (o *StyledTextCtrl) AppendText(text string) {
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	cgo_wxTextEntry_AppendText(o.Ptr(), wxText.Ptr())
+}
+
+func (o *StyledTextCtrl) Replace(from int, to int, value string) {
+	wxValue := NewWxString(value)
+	defer wxValue.Free()
+	cgo_wxTextEntry_Replace(o.Ptr(), from, to, wxValue.Ptr())
+}
+
+func (o *StyledTextCtrl) Remove(from int, to int) {
+	cgo_wxTextEntry_Remove(o.Ptr(), from, to)
+}
+
+func (o *StyledTextCtrl) Clear() {
+	cgo_wxTextEntry_Clear(o.Ptr())
+}
+
+func (o *StyledTextCtrl) RemoveSelection() {
+	cgo_wxTextEntry_RemoveSelection(o.Ptr())
+}
+
+func (o *StyledTextCtrl) Copy() {
+	cgo_wxTextEntry_Copy(o.Ptr())
+}
+
+func (o *StyledTextCtrl) Cut() {
+	cgo_wxTextEntry_Cut(o.Ptr())
+}
+
+func (o *StyledTextCtrl) Paste() {
+	cgo_wxTextEntry_Paste(o.Ptr())
+}
+
+func (o *StyledTextCtrl) CanCopy() bool {
+	return cgo_wxTextEntry_CanCopy(o.Ptr())
+}
+
+func (o *StyledTextCtrl) CanCut() bool {
+	return cgo_wxTextEntry_CanCut(o.Ptr())
+}
+
+func (o *StyledTextCtrl) CanPaste() bool {
+	return cgo_wxTextEntry_CanPaste(o.Ptr())
+}
+
+func (o *StyledTextCtrl) Undo() {
+	cgo_wxTextEntry_Undo(o.Ptr())
+}
+
+func (o *StyledTextCtrl) Redo() {
+	cgo_wxTextEntry_Redo(o.Ptr())
+}
+
+func (o *StyledTextCtrl) CanUndo() bool {
+	return cgo_wxTextEntry_CanUndo(o.Ptr())
+}
+
+func (o *StyledTextCtrl) CanRedo() bool {
+	return cgo_wxTextEntry_CanRedo(o.Ptr())
+}
+
+func (o *StyledTextCtrl) SetInsertionPoint(pos int) {
+	cgo_wxTextEntry_SetInsertionPoint(o.Ptr(), pos)
+}
+
+func (o *StyledTextCtrl) SetInsertionPointEnd() {
+	cgo_wxTextEntry_SetInsertionPointEnd(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetInsertionPoint() int {
+	return cgo_wxTextEntry_GetInsertionPoint(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetLastPosition() int {
+	return cgo_wxTextEntry_GetLastPosition(o.Ptr())
+}
+
+func (o *StyledTextCtrl) SetSelection(from int, to int) {
+	cgo_wxTextEntry_SetSelection(o.Ptr(), from, to)
+}
+
+func (o *StyledTextCtrl) SelectAll() {
+	cgo_wxTextEntry_SelectAll(o.Ptr())
+}
+
+func (o *StyledTextCtrl) SelectNone() {
+	cgo_wxTextEntry_SelectNone(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetSelection(from unsafe.Pointer, to unsafe.Pointer) {
+	cgo_wxTextEntry_GetSelection(o.Ptr(), from, to)
+}
+
+func (o *StyledTextCtrl) HasSelection() bool {
+	return cgo_wxTextEntry_HasSelection(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetStringSelection() string {
+	retPtr := cgo_wxTextEntry_GetStringSelection(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) IsEditable() bool {
+	return cgo_wxTextEntry_IsEditable(o.Ptr())
+}
+
+func (o *StyledTextCtrl) SetEditable(editable bool) {
+	cgo_wxTextEntry_SetEditable(o.Ptr(), editable)
+}
+
+func (o *StyledTextCtrl) SetMaxLength(len uint) {
+	cgo_wxTextEntry_SetMaxLength(o.Ptr(), len)
+}
+
+func (o *StyledTextCtrl) ForceUpper() {
+	cgo_wxTextEntry_ForceUpper(o.Ptr())
+}
+
+func (o *StyledTextCtrl) SetHint(hint string) bool {
+	wxHint := NewWxString(hint)
+	defer wxHint.Free()
+	return cgo_wxTextEntry_SetHint(o.Ptr(), wxHint.Ptr())
+}
+
+func (o *StyledTextCtrl) GetHint() string {
+	retPtr := cgo_wxTextEntry_GetHint(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) SetMargins(left int, top int) bool {
+	return cgo_wxTextEntry_SetMargins(o.Ptr(), left, top)
+}
+
+func (o *StyledTextCtrl) GetMargins(left unsafe.Pointer, top unsafe.Pointer) {
+	cgo_wxTextEntry_GetMargins(o.Ptr(), left, top)
+}
+
+func (o *StyledTextCtrl) AutoComplete(count int, items unsafe.Pointer) bool {
+	return cgo_wxTextEntry_AutoComplete(o.Ptr(), count, items)
+}
+
+func (o *StyledTextCtrl) AutoCompleteStrings(items unsafe.Pointer) bool {
+	return cgo_wxTextEntry_AutoCompleteStrings(o.Ptr(), items)
+}
+
+func (o *StyledTextCtrl) AutoCompleteFileNames() bool {
+	return cgo_wxTextEntry_AutoCompleteFileNames(o.Ptr())
+}
+
+func (o *StyledTextCtrl) AutoCompleteDirectories() bool {
+	return cgo_wxTextEntry_AutoCompleteDirectories(o.Ptr())
+}
+
+func (o *StyledTextCtrl) AutoCompleteCompleter(completer unsafe.Pointer) bool {
+	return cgo_wxTextEntry_AutoCompleteCompleter(o.Ptr(), completer)
+}
+
+func (o *StyledTextCtrl) SetCompleter(completer unsafe.Pointer) {
+	cgo_wxTextEntry_SetCompleter(o.Ptr(), completer)
+}
+

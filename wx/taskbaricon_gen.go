@@ -44,6 +44,7 @@ func (o *TaskBarIcon) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxTaskBarIcon_Delete(o.Ptr())
 }
 

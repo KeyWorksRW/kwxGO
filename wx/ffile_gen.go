@@ -110,3 +110,9 @@ func (o *FFile) Tell() int64 {
 	return cgo_wxFFile_Tell(o.Ptr())
 }
 
+func (o *FFile) Write(text string) bool {
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	return cgo_wxFFile_Write(o.Ptr(), wxText.Ptr())
+}
+

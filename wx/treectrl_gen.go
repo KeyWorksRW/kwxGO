@@ -150,7 +150,7 @@ func NewTreeCtrl(pObject unsafe.Pointer, compareFunc unsafe.Pointer, parent unsa
 	return obj
 }
 
-func (o *TreeCtrl) Delete(item unsafe.Pointer) {
+func (o *TreeCtrl) DeleteItem(item unsafe.Pointer) {
 	cgo_wxTreeCtrl_Delete(o.Ptr(), item)
 }
 
@@ -476,5 +476,80 @@ func (o *TreeCtrl) GetItemFont(item unsafe.Pointer) *Font {
 	obj := &Font{}
 	obj.SetPtr(ptr)
 	return obj
+}
+
+func (o *TreeCtrl) Init() {
+	cgo_wxComboPopup_Init(o.Ptr())
+}
+
+func (o *TreeCtrl) DestroyPopup() {
+	cgo_wxComboPopup_DestroyPopup(o.Ptr())
+}
+
+func (o *TreeCtrl) GetControl() unsafe.Pointer {
+	return cgo_wxComboPopup_GetControl(o.Ptr())
+}
+
+func (o *TreeCtrl) OnPopup() {
+	cgo_wxComboPopup_OnPopup(o.Ptr())
+}
+
+func (o *TreeCtrl) OnDismiss() {
+	cgo_wxComboPopup_OnDismiss(o.Ptr())
+}
+
+func (o *TreeCtrl) SetStringValue(value string) {
+	wxValue := NewWxString(value)
+	defer wxValue.Free()
+	cgo_wxComboPopup_SetStringValue(o.Ptr(), wxValue.Ptr())
+}
+
+func (o *TreeCtrl) GetStringValue() string {
+	retPtr := cgo_wxComboPopup_GetStringValue(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *TreeCtrl) FindItem(item string, trueItem string) bool {
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	wxTrueItem := NewWxString(trueItem)
+	defer wxTrueItem.Free()
+	return cgo_wxComboPopup_FindItem(o.Ptr(), wxItem.Ptr(), wxTrueItem.Ptr())
+}
+
+func (o *TreeCtrl) PaintComboControl(dc unsafe.Pointer, x int, y int, width int, height int) {
+	cgo_wxComboPopup_PaintComboControl(o.Ptr(), dc, x, y, width, height)
+}
+
+func (o *TreeCtrl) OnComboKeyEvent(event unsafe.Pointer) {
+	cgo_wxComboPopup_OnComboKeyEvent(o.Ptr(), event)
+}
+
+func (o *TreeCtrl) OnComboCharEvent(event unsafe.Pointer) {
+	cgo_wxComboPopup_OnComboCharEvent(o.Ptr(), event)
+}
+
+func (o *TreeCtrl) OnComboDoubleClick() {
+	cgo_wxComboPopup_OnComboDoubleClick(o.Ptr())
+}
+
+func (o *TreeCtrl) GetAdjustedSize(minWidth int, prefHeight int, maxHeight int, width unsafe.Pointer, height unsafe.Pointer) {
+	cgo_wxComboPopup_GetAdjustedSize(o.Ptr(), minWidth, prefHeight, maxHeight, width, height)
+}
+
+func (o *TreeCtrl) LazyCreate() bool {
+	return cgo_wxComboPopup_LazyCreate(o.Ptr())
+}
+
+func (o *TreeCtrl) Dismiss() {
+	cgo_wxComboPopup_Dismiss(o.Ptr())
+}
+
+func (o *TreeCtrl) IsCreated() bool {
+	return cgo_wxComboPopup_IsCreated(o.Ptr())
+}
+
+func (o *TreeCtrl) GetComboCtrl() unsafe.Pointer {
+	return cgo_wxComboPopup_GetComboCtrl(o.Ptr())
 }
 

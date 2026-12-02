@@ -32,6 +32,7 @@ func (o *KwxListCtrl) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_kwxListCtrl_Delete(o.Ptr())
 }
 

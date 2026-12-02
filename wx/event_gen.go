@@ -26,6 +26,14 @@ func (o *Event) SetCallbackUserData(objValue unsafe.Pointer) {
 	cgo_wxEvent_SetCallbackUserData(o.Ptr(), objValue)
 }
 
+func (o *Event) AltDown() bool {
+	return cgo_wxEvent_AltDown(o.Ptr())
+}
+
+func (o *Event) ControlDown() bool {
+	return cgo_wxEvent_ControlDown(o.Ptr())
+}
+
 func (o *Event) GetEventObject() unsafe.Pointer {
 	return cgo_wxEvent_GetEventObject(o.Ptr())
 }
@@ -54,6 +62,10 @@ func (o *Event) IsOfClass(className string) bool {
 	return cgo_wxEvent_IsOfClass(o.Ptr(), className)
 }
 
+func (o *Event) MetaDown() bool {
+	return cgo_wxEvent_MetaDown(o.Ptr())
+}
+
 func Event_NewEventType() int {
 	return cgo_wxEvent_NewEventType()
 }
@@ -72,6 +84,10 @@ func (o *Event) SetId(Id int) {
 
 func (o *Event) SetTimestamp(timestamp int) {
 	cgo_wxEvent_SetTimestamp(o.Ptr(), timestamp)
+}
+
+func (o *Event) ShiftDown() bool {
+	return cgo_wxEvent_ShiftDown(o.Ptr())
 }
 
 func (o *Event) Skip(skip bool) {

@@ -62,6 +62,7 @@ func (o *RichMessageDialog) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxRichMessageDialog_Delete(o.Ptr())
 }
 

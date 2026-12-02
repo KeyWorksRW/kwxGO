@@ -32,6 +32,7 @@ func (o *KwxPopupTransientWindow) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_kwxPopupTransientWindow_Delete(o.Ptr())
 }
 

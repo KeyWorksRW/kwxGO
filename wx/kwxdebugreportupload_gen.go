@@ -2,7 +2,28 @@
 
 package wx
 
-import "unsafe"
+/*
+// Forward-declare the Go-exported dispatcher with the matching export attributes so CGo's
+// generated redeclaration in _cgo_export.h is identical and harmless.
+#if defined(_WIN32) || defined(__CYGWIN__)
+extern __declspec(dllexport) void kwxGoDispatchDebugReportUploadServerReply(void *state, void *reply);
+#else
+extern void __attribute__((visibility("default"))) kwxGoDispatchDebugReportUploadServerReply(void *state, void *reply);
+#endif
+
+// Address of the dispatcher as a C function pointer for the hook setter; Go itself never
+// forms a C function pointer.
+static void *kwxGoServerReplyDispatchPointer(void)
+{
+    return (void *) kwxGoDispatchDebugReportUploadServerReply;
+}
+*/
+import "C"
+import (
+	"runtime/cgo"
+	"sync"
+	"unsafe"
+)
 
 type KwxDebugReportUpload struct{ DebugReportUpload }
 
@@ -18,34 +39,110 @@ func KwxDebugReportUploadFromPtr(ptr unsafe.Pointer) *KwxDebugReportUpload {
 	return obj
 }
 
-func NewKwxDebugReportUpload(pObject unsafe.Pointer, url string, input string, action string) *KwxDebugReportUpload {
+func (o *KwxDebugReportUpload) Delete() {
+	if o.Borrowed() {
+		return
+	}
+	if value, ok := serverReplyHandles.Load(o.Ptr()); ok {
+		serverReplyHandles.Delete(o.Ptr())
+		value.(cgo.Handle).Delete()
+	}
+	cgo_kwxDebugReportUpload_Delete(o.Ptr())
+}
+
+func (o *KwxDebugReportUpload) SetOnServerReplyResult(result bool) {
+	cgo_kwxDebugReportUpload_SetOnServerReplyResult(o.Ptr(), result)
+}
+
+// ServerReplyHandler receives the lines the server returned for an uploaded
+// report and reports whether the upload succeeded. Returning false fails the
+// upload, exactly as returning false from a wxDebugReportUpload::OnServerReply
+// override does.
+type ServerReplyHandler func(reply []string) bool
+
+// serverReplyState is what the C hook dispatcher recovers from the upload's
+// opaque hook object pointer: the caller's closure and its native instance.
+type serverReplyState struct {
+	mu       sync.Mutex
+	handler  ServerReplyHandler
+	instance unsafe.Pointer
+}
+
+// setHandler and getHandler guard handler against the //export dispatcher, which
+// reads it on the thread that finished the upload.
+func (state *serverReplyState) setHandler(fn ServerReplyHandler) {
+	state.mu.Lock()
+	defer state.mu.Unlock()
+	state.handler = fn
+}
+
+func (state *serverReplyState) getHandler() ServerReplyHandler {
+	state.mu.Lock()
+	defer state.mu.Unlock()
+	return state.handler
+}
+
+// serverReplyHandles maps an upload's native pointer to the cgo handle whose
+// value is its serverReplyState. Delete drops both.
+var serverReplyHandles sync.Map
+
+// NewKwxDebugReportUpload creates the upload through the kwxDebugReportUpload
+// subclass, the only object that carries the OnServerReply hook. The hook's
+// opaque object pointer holds a cgo.Handle, so this constructor takes no pObject
+// argument.
+func NewKwxDebugReportUpload(url string, input string, action string) *KwxDebugReportUpload {
+	state := &serverReplyState{}
+	handle := cgo.NewHandle(state)
 	wxUrl := NewWxString(url)
 	defer wxUrl.Free()
 	wxInput := NewWxString(input)
 	defer wxInput.Free()
 	wxAction := NewWxString(action)
 	defer wxAction.Free()
-	ptr := cgo_kwxDebugReportUpload_Create(pObject, wxUrl.Ptr(), wxInput.Ptr(), wxAction.Ptr())
+	ptr := cgo_kwxDebugReportUpload_Create(unsafe.Pointer(uintptr(handle)), wxUrl.Ptr(), wxInput.Ptr(), wxAction.Ptr())
 	if ptr == nil {
+		handle.Delete()
 		return nil
 	}
+	state.instance = ptr
+	serverReplyHandles.Store(ptr, handle)
 	obj := &KwxDebugReportUpload{}
 	obj.SetPtr(ptr)
 	return obj
 }
 
-func (o *KwxDebugReportUpload) Delete() {
-	if o.Borrowed() {
+// SetOnServerReply installs fn as this upload's OnServerReply callback. fn runs
+// on the thread that finished the upload and receives the server's reply lines.
+// It is a no-op on a wrapper that did not come from NewKwxDebugReportUpload.
+func (o *KwxDebugReportUpload) SetOnServerReply(fn ServerReplyHandler) {
+	value, ok := serverReplyHandles.Load(o.Ptr())
+	if !ok {
 		return
 	}
-	cgo_kwxDebugReportUpload_Delete(o.Ptr())
+	value.(cgo.Handle).Value().(*serverReplyState).setHandler(fn)
+	cgo_kwxDebugReportUpload_SetOnOnServerReply(o.Ptr(), C.kwxGoServerReplyDispatchPointer())
 }
 
-func (o *KwxDebugReportUpload) SetOnOnServerReply(pFunction unsafe.Pointer) {
-	cgo_kwxDebugReportUpload_SetOnOnServerReply(o.Ptr(), pFunction)
-}
-
-func (o *KwxDebugReportUpload) SetOnServerReplyResult(result bool) {
-	cgo_kwxDebugReportUpload_SetOnServerReplyResult(o.Ptr(), result)
+//export kwxGoDispatchDebugReportUploadServerReply
+func kwxGoDispatchDebugReportUploadServerReply(state unsafe.Pointer, reply unsafe.Pointer) {
+	if state == nil {
+		return
+	}
+	registration, ok := cgo.Handle(uintptr(state)).Value().(*serverReplyState)
+	if !ok || reply == nil {
+		return
+	}
+	handler := registration.getHandler()
+	if handler == nil {
+		return
+	}
+	count := cgo_wxArrayString_GetCount(reply)
+	lines := make([]string, 0, count)
+	for index := 0; index < count; index++ {
+		lines = append(lines, WxStringToGo(cgo_wxArrayString_Item(reply, index)))
+	}
+	if !handler(lines) {
+		cgo_kwxDebugReportUpload_SetOnServerReplyResult(registration.instance, false)
+	}
 }
 

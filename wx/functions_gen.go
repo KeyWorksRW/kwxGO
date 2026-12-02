@@ -224,11 +224,14 @@ func GetEnv(v string, value string) bool {
 	return cgo_wxGetEnv(wxV.Ptr(), wxValue.Ptr())
 }
 
-func GetEnvValue(v string) string {
+func GetEnvValue(v string) (string, bool) {
 	wxV := NewWxString(v)
 	defer wxV.Free()
 	retPtr := cgo_wxGetEnvValue(wxV.Ptr())
-	return WxStringToGoAndFree(retPtr)
+	if retPtr == nil {
+		return "", false
+	}
+	return WxStringToGoAndFree(retPtr), true
 }
 
 func SetEnv(v string, value string) bool {
@@ -605,6 +608,10 @@ func CheckCast(objValue unsafe.Pointer, class_info unsafe.Pointer) unsafe.Pointe
 	return cgo_wxCheckCast(objValue, class_info)
 }
 
+func DynamicCast(objValue unsafe.Pointer, class_name string) unsafe.Pointer {
+	return cgo_wxDynamicCast(objValue, class_name)
+}
+
 func GetApp() unsafe.Pointer {
 	return cgo_wxGetApp()
 }
@@ -897,12 +904,24 @@ func Islower(character int) bool {
 	return cgo_wxIslower(character)
 }
 
-func MakeFloatingPointValidator(value unsafe.Pointer, style int) unsafe.Pointer {
-	return cgo_wxMakeFloatingPointValidator(value, style)
+func MakeFloatingPointValidator(value unsafe.Pointer, style int) *Validator {
+	ptr := cgo_wxMakeFloatingPointValidator(value, style)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Validator{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func MakeFloatingPointValidatorWithPrecision(precision int, value unsafe.Pointer, style int) unsafe.Pointer {
-	return cgo_wxMakeFloatingPointValidatorWithPrecision(precision, value, style)
+func MakeFloatingPointValidatorWithPrecision(precision int, value unsafe.Pointer, style int) *Validator {
+	ptr := cgo_wxMakeFloatingPointValidatorWithPrecision(precision, value, style)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Validator{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func FloatingPointValidator_SetPrecision(validator unsafe.Pointer, precision int) {
@@ -935,6 +954,24 @@ func FloatingPointValidator_GetMax(validator unsafe.Pointer) float64 {
 
 func FloatingPointValidator_SetRange(validator unsafe.Pointer, min float64, max float64) {
 	cgo_wxFloatingPointValidator_SetRange(validator, min, max)
+}
+
+func FloatingPointValidatorFloat_Create(value unsafe.Pointer, style int) *Validator {
+	ptr := cgo_wxFloatingPointValidatorFloat_Create(value, style)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Validator{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func FloatingPointValidatorFloat_SetPrecision(validator unsafe.Pointer, precision int) {
+	cgo_wxFloatingPointValidatorFloat_SetPrecision(validator, precision)
+}
+
+func FloatingPointValidatorFloat_SetFactor(validator unsafe.Pointer, factor float64) {
+	cgo_wxFloatingPointValidatorFloat_SetFactor(validator, factor)
 }
 
 func MutexGuiEnter() {

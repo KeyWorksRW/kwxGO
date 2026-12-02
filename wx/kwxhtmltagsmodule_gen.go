@@ -2,7 +2,28 @@
 
 package wx
 
-import "unsafe"
+/*
+// Forward-declare the Go-exported dispatcher with the matching export attributes so CGo's
+// generated redeclaration in _cgo_export.h is identical and harmless.
+#if defined(_WIN32) || defined(__CYGWIN__)
+extern __declspec(dllexport) void kwxGoDispatchHtmlTagsModuleFillHandlersTable(void *state, void *parser);
+#else
+extern void __attribute__((visibility("default"))) kwxGoDispatchHtmlTagsModuleFillHandlersTable(void *state, void *parser);
+#endif
+
+// Address of the dispatcher as the C function pointer its setter stores; Go itself never
+// forms a C function pointer.
+static void *kwxGoHtmlTagsModuleFillHandlersTablePointer(void)
+{
+    return (void *) kwxGoDispatchHtmlTagsModuleFillHandlersTable;
+}
+*/
+import "C"
+import (
+	"runtime/cgo"
+	"sync"
+	"unsafe"
+)
 
 type KwxHtmlTagsModule struct{ HtmlTagsModule }
 
@@ -18,24 +39,100 @@ func KwxHtmlTagsModuleFromPtr(ptr unsafe.Pointer) *KwxHtmlTagsModule {
 	return obj
 }
 
+func (o *KwxHtmlTagsModule) Delete() {
+	if o.Borrowed() {
+		return
+	}
+	if value, ok := htmlTagsModuleHandles.Load(o.Ptr()); ok {
+		htmlTagsModuleHandles.Delete(o.Ptr())
+		value.(cgo.Handle).Delete()
+	}
+	cgo_kwxHtmlTagsModule_Delete(o.Ptr())
+}
+
+// HtmlTagsModuleFill is the module's FillHandlersTable callback. parser is only
+// valid for the duration of the call.
+type HtmlTagsModuleFill func(parser *HtmlWinParser)
+
+// htmlTagsModuleState is what the C hook dispatcher recovers from the module's
+// opaque object pointer: the caller's callback.
+type htmlTagsModuleState struct {
+	mu   sync.Mutex
+	fill HtmlTagsModuleFill
+}
+
+// htmlTagsModuleHandles maps a module's native pointer to the cgo handle whose
+// value is its htmlTagsModuleState. Delete drops both.
+var htmlTagsModuleHandles sync.Map
+
+// NewKwxHtmlTagsModule creates the module through the kwxHtmlTagsModule
+// subclass. A nil pObject seeds the subclass's opaque object pointer with a
+// cgo.Handle so the FillHandlersTable callback can reach Go; pass nil unless the
+// C++ side expects an opaque pointer of its own.
 func NewKwxHtmlTagsModule(pObject unsafe.Pointer) *KwxHtmlTagsModule {
+	var handle cgo.Handle
+	if pObject == nil {
+		handle = cgo.NewHandle(&htmlTagsModuleState{})
+		pObject = unsafe.Pointer(uintptr(handle))
+	}
 	ptr := cgo_kwxHtmlTagsModule_Create(pObject)
 	if ptr == nil {
+		if handle != 0 {
+			handle.Delete()
+		}
 		return nil
+	}
+	if handle != 0 {
+		htmlTagsModuleHandles.Store(ptr, handle)
 	}
 	obj := &KwxHtmlTagsModule{}
 	obj.SetPtr(ptr)
 	return obj
 }
 
-func (o *KwxHtmlTagsModule) Delete() {
-	if o.Borrowed() {
-		return
+// hookState returns the callback registered for this module, or nil when its
+// opaque object pointer was supplied by the caller instead of seeded here.
+func (o *KwxHtmlTagsModule) hookState() *htmlTagsModuleState {
+	value, ok := htmlTagsModuleHandles.Load(o.Ptr())
+	if !ok {
+		return nil
 	}
-	cgo_kwxHtmlTagsModule_Delete(o.Ptr())
+	state, ok := value.(cgo.Handle).Value().(*htmlTagsModuleState)
+	if !ok {
+		return nil
+	}
+	return state
 }
 
-func (o *KwxHtmlTagsModule) SetOnFillHandlersTable(pFunction unsafe.Pointer) {
-	cgo_kwxHtmlTagsModule_SetOnFillHandlersTable(o.Ptr(), pFunction)
+// SetOnFillHandlersTable installs fn as this module's FillHandlersTable
+// callback. It is a no-op on a module created with a non-nil opaque object
+// pointer.
+func (o *KwxHtmlTagsModule) SetOnFillHandlersTable(fn HtmlTagsModuleFill) {
+	state := o.hookState()
+	if state == nil {
+		return
+	}
+	state.mu.Lock()
+	state.fill = fn
+	state.mu.Unlock()
+	cgo_kwxHtmlTagsModule_SetOnFillHandlersTable(o.Ptr(), C.kwxGoHtmlTagsModuleFillHandlersTablePointer())
+}
+
+//export kwxGoDispatchHtmlTagsModuleFillHandlersTable
+func kwxGoDispatchHtmlTagsModuleFillHandlersTable(state unsafe.Pointer, parser unsafe.Pointer) {
+	if state == nil {
+		return
+	}
+	registration, ok := cgo.Handle(uintptr(state)).Value().(*htmlTagsModuleState)
+	if !ok {
+		return
+	}
+	registration.mu.Lock()
+	callback := registration.fill
+	registration.mu.Unlock()
+	if callback == nil {
+		return
+	}
+	callback(HtmlWinParserFromPtr(parser))
 }
 

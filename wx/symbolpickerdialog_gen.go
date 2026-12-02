@@ -40,6 +40,7 @@ func (o *SymbolPickerDialog) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxSymbolPickerDialog_Delete(o.Ptr())
 }
 

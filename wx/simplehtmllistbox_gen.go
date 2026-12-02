@@ -32,7 +32,7 @@ func (o *SimpleHtmlListBox) Clear() {
 	cgo_wxSimpleHtmlListBox_Clear(o.Ptr())
 }
 
-func (o *SimpleHtmlListBox) Delete(index int) {
+func (o *SimpleHtmlListBox) DeleteItem(index int) {
 	cgo_wxSimpleHtmlListBox_Delete(o.Ptr(), index)
 }
 

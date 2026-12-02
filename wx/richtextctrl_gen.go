@@ -1145,3 +1145,72 @@ func (o *RichTextCtrl) LineBreak() bool {
 	return cgo_wxRichTextCtrl_LineBreak(o.Ptr())
 }
 
+func (o *RichTextCtrl) ConvertToUpperCase() {
+	cgo_wxTextEntry_ConvertToUpperCase(o.Ptr())
+}
+
+func (o *RichTextCtrl) ForwardEnableTextChangedEvents(enable bool) {
+	cgo_wxTextEntry_ForwardEnableTextChangedEvents(o.Ptr(), enable)
+}
+
+func (o *RichTextCtrl) ChangeValue(value string) {
+	wxValue := NewWxString(value)
+	defer wxValue.Free()
+	cgo_wxTextEntry_ChangeValue(o.Ptr(), wxValue.Ptr())
+}
+
+func (o *RichTextCtrl) IsEmpty() bool {
+	return cgo_wxTextEntry_IsEmpty(o.Ptr())
+}
+
+func (o *RichTextCtrl) RemoveSelection() {
+	cgo_wxTextEntry_RemoveSelection(o.Ptr())
+}
+
+func (o *RichTextCtrl) SetMaxLength(len uint) {
+	cgo_wxTextEntry_SetMaxLength(o.Ptr(), len)
+}
+
+func (o *RichTextCtrl) ForceUpper() {
+	cgo_wxTextEntry_ForceUpper(o.Ptr())
+}
+
+func (o *RichTextCtrl) SetHint(hint string) bool {
+	wxHint := NewWxString(hint)
+	defer wxHint.Free()
+	return cgo_wxTextEntry_SetHint(o.Ptr(), wxHint.Ptr())
+}
+
+func (o *RichTextCtrl) GetHint() string {
+	retPtr := cgo_wxTextEntry_GetHint(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *RichTextCtrl) GetMargins(left unsafe.Pointer, top unsafe.Pointer) {
+	cgo_wxTextEntry_GetMargins(o.Ptr(), left, top)
+}
+
+func (o *RichTextCtrl) AutoComplete(count int, items unsafe.Pointer) bool {
+	return cgo_wxTextEntry_AutoComplete(o.Ptr(), count, items)
+}
+
+func (o *RichTextCtrl) AutoCompleteStrings(items unsafe.Pointer) bool {
+	return cgo_wxTextEntry_AutoCompleteStrings(o.Ptr(), items)
+}
+
+func (o *RichTextCtrl) AutoCompleteFileNames() bool {
+	return cgo_wxTextEntry_AutoCompleteFileNames(o.Ptr())
+}
+
+func (o *RichTextCtrl) AutoCompleteDirectories() bool {
+	return cgo_wxTextEntry_AutoCompleteDirectories(o.Ptr())
+}
+
+func (o *RichTextCtrl) AutoCompleteCompleter(completer unsafe.Pointer) bool {
+	return cgo_wxTextEntry_AutoCompleteCompleter(o.Ptr(), completer)
+}
+
+func (o *RichTextCtrl) SetCompleter(completer unsafe.Pointer) {
+	cgo_wxTextEntry_SetCompleter(o.Ptr(), completer)
+}
+

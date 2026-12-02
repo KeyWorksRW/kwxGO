@@ -74,12 +74,18 @@ func (o *WebView) RunScriptAsync(javascript string) {
 	cgo_wxWebView_RunScriptAsync(o.Ptr(), wxJavascript.Ptr())
 }
 
-func WebView_New(parent unsafe.Pointer, id int, url string, x int, y int, width int, height int, backend string, style int) unsafe.Pointer {
+func NewWebView(parent unsafe.Pointer, id int, url string, x int, y int, width int, height int, backend string, style int) *WebView {
 	wxUrl := NewWxString(url)
 	defer wxUrl.Free()
 	wxBackend := NewWxString(backend)
 	defer wxBackend.Free()
-	return cgo_wxWebView_New(parent, id, wxUrl.Ptr(), x, y, width, height, wxBackend.Ptr(), style)
+	ptr := cgo_wxWebView_New(parent, id, wxUrl.Ptr(), x, y, width, height, wxBackend.Ptr(), style)
+	if ptr == nil {
+		return nil
+	}
+	obj := &WebView{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *WebView) AddScriptMessageHandler(name string) bool {

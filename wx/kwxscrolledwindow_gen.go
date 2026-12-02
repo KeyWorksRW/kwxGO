@@ -42,6 +42,7 @@ func (o *KwxScrolledWindow) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_kwxScrolledWindow_Delete(o.Ptr())
 }
 

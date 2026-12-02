@@ -368,15 +368,3 @@ func (o *Font) SetWeight(weight int) {
 	cgo_wxFont_SetWeight(o.Ptr(), weight)
 }
 
-func Font_New(nativeFontDesc string) *Font {
-	wxNativeFontDesc := NewWxString(nativeFontDesc)
-	defer wxNativeFontDesc.Free()
-	ptr := cgo_wxFont_New(wxNativeFontDesc.Ptr())
-	if ptr == nil {
-		return nil
-	}
-	obj := &Font{}
-	obj.SetPtr(ptr)
-	return obj
-}
-

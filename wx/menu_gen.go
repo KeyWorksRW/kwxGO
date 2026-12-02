@@ -59,8 +59,8 @@ func (o *Menu) GetAccelCount() int {
 	return cgo_wxMenu_GetAccelCount(o.Ptr())
 }
 
-func (o *Menu) GetClientObject() unsafe.Pointer {
-	return cgo_wxMenu_GetClientObject(o.Ptr())
+func (o *Menu) GetClientObject() *ClientData {
+	return ClientDataFromPtr(cgo_wxMenu_GetClientObject(o.Ptr()))
 }
 
 func (o *Menu) GetHMenu() unsafe.Pointer {
@@ -87,7 +87,7 @@ func (o *Menu) SendEvent(itemid int, checked int) bool {
 	return cgo_wxMenu_SendEvent(o.Ptr(), itemid, checked)
 }
 
-func Menu_New(title string, style int) *Menu {
+func NewMenu(title string, style int) *Menu {
 	wxTitle := NewWxString(title)
 	defer wxTitle.Free()
 	ptr := cgo_wxMenu_New(wxTitle.Ptr(), style)
@@ -139,18 +139,6 @@ func (o *Menu) Check(id int, check bool) {
 	cgo_wxMenu_Check(o.Ptr(), id, check)
 }
 
-func NewMenu(title string, style int) *Menu {
-	wxTitle := NewWxString(title)
-	defer wxTitle.Free()
-	ptr := cgo_wxMenu_Create(wxTitle.Ptr(), style)
-	if ptr == nil {
-		return nil
-	}
-	obj := &Menu{}
-	obj.SetPtr(ptr)
-	return obj
-}
-
 func NewMenuDefault() *Menu {
 	ptr := cgo_wxMenu_CreateDefault()
 	if ptr == nil {
@@ -195,8 +183,8 @@ func (o *Menu) FindItemByLabel(itemString string) int {
 	return cgo_wxMenu_FindItemByLabel(o.Ptr(), wxItemString.Ptr())
 }
 
-func (o *Menu) GetClientData() unsafe.Pointer {
-	return cgo_wxMenu_GetClientData(o.Ptr())
+func (o *Menu) GetClientData() *ClientData {
+	return ClientDataFromPtr(cgo_wxMenu_GetClientData(o.Ptr()))
 }
 
 func (o *Menu) GetHelpString(id int) string {
@@ -294,8 +282,8 @@ func (o *Menu) RemoveByItem(item unsafe.Pointer) {
 	cgo_wxMenu_RemoveByItem(o.Ptr(), item)
 }
 
-func (o *Menu) SetClientData(clientData unsafe.Pointer) {
-	cgo_wxMenu_SetClientData(o.Ptr(), clientData)
+func (o *Menu) SetClientData(clientData *ClientData) {
+	cgo_wxMenu_SetClientData(o.Ptr(), clientDataPtr(clientData))
 }
 
 func (o *Menu) SetEventHandler(handler unsafe.Pointer) {

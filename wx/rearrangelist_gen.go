@@ -32,6 +32,7 @@ func (o *RearrangeList) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxRearrangeList_Delete(o.Ptr())
 }
 

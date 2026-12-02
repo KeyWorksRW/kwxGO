@@ -32,6 +32,7 @@ func (o *KwxHtmlListBox) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_kwxHtmlListBox_Delete(o.Ptr())
 }
 

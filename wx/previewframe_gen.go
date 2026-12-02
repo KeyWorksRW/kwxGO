@@ -40,6 +40,7 @@ func (o *PreviewFrame) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxPreviewFrame_Delete(o.Ptr())
 }
 

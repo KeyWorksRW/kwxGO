@@ -30,6 +30,7 @@ func (o *AuiMDIClientWindow) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxAuiMDIClientWindow_Delete(o.Ptr())
 }
 

@@ -108,6 +108,7 @@ func (o *NumValidator) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxNumValidator_Delete(o.Ptr())
 }
 

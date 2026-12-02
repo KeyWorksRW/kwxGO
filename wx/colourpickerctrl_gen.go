@@ -60,3 +60,13 @@ func (o *ColourPickerCtrl) SetFocusIgnoringChildren() {
 	cgo_wxColourPickerCtrl_SetFocusIgnoringChildren(o.Ptr())
 }
 
+func NewColourPickerCtrl(parent unsafe.Pointer, id int, col unsafe.Pointer, x int, y int, width int, height int, style int) *ColourPickerCtrl {
+	ptr := cgo_wxColourPickerCtrl_New(parent, id, col, x, y, width, height, style)
+	if ptr == nil {
+		return nil
+	}
+	obj := &ColourPickerCtrl{}
+	obj.SetPtr(ptr)
+	return obj
+}
+

@@ -62,6 +62,7 @@ func (o *CredentialEntryDialog) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxCredentialEntryDialog_Delete(o.Ptr())
 }
 

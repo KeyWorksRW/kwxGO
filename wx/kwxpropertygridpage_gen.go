@@ -32,6 +32,7 @@ func (o *KwxPropertyGridPage) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_kwxPropertyGridPage_Delete(o.Ptr())
 }
 

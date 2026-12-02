@@ -32,6 +32,7 @@ func (o *HtmlHelpWindow) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxHtmlHelpWindow_Delete(o.Ptr())
 }
 

@@ -73,6 +73,7 @@ func (o *DocManager) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxDocManager_Delete(o.Ptr())
 }
 

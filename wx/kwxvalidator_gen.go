@@ -32,6 +32,7 @@ func (o *KwxValidator) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_kwxValidator_Delete(o.Ptr())
 }
 

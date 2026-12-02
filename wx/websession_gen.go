@@ -42,18 +42,6 @@ func WebSession_GetDefault() unsafe.Pointer {
 	return cgo_wxWebSession_GetDefault()
 }
 
-func WebSession_New(backend string) *WebSession {
-	wxBackend := NewWxString(backend)
-	defer wxBackend.Free()
-	ptr := cgo_wxWebSession_New(wxBackend.Ptr())
-	if ptr == nil {
-		return nil
-	}
-	obj := &WebSession{}
-	obj.SetPtr(ptr)
-	return obj
-}
-
 func (o *WebSession) CreateRequest(handler unsafe.Pointer, url string, id int) *WebRequest {
 	wxUrl := NewWxString(url)
 	defer wxUrl.Free()

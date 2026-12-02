@@ -34,6 +34,7 @@ func (o *RichTextObjectPropertiesDialog) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxRichTextObjectPropertiesDialog_Delete(o.Ptr())
 }
 

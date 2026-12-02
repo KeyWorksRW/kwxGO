@@ -87,8 +87,8 @@ func (o *Sizer) DetachItem(index int) *SizerItem {
 	return obj
 }
 
-func (o *Sizer) GetClientObject() unsafe.Pointer {
-	return cgo_wxSizer_GetClientObject(o.Ptr())
+func (o *Sizer) GetClientObject() *ClientData {
+	return ClientDataFromPtr(cgo_wxSizer_GetClientObject(o.Ptr()))
 }
 
 func (o *Sizer) GetClientData() unsafe.Pointer {

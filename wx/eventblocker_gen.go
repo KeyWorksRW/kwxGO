@@ -32,6 +32,7 @@ func (o *EventBlocker) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxEventBlocker_Delete(o.Ptr())
 }
 

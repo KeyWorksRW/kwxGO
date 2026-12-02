@@ -155,29 +155,23 @@ message( STATUS "wxWidgets build: " ${WX_BUILD_DIR} )
 
 # ###################### kwxGO Library Target #######################
 
-# kwxGO.a = kwxApp.cpp + go_events.cpp compiled against kwxFFI and wxWidgets headers.
+# kwxGO.a = go_events.cpp compiled against kwxFFI and wxWidgets headers.
 # CGo links against kwxGO.a, kwxFFI.a, and wxWidgets .a libs at Go build time.
-# kwxApp.cpp is kwxGO's own copy (originally from kwxFFI/examples/CApp), so we
-# can modify it freely for Go-specific needs.
+# The kwxApp_* bridge lives in kwxFFI (include/kwxapp_host.h), so kwxGO carries
+# no application-lifecycle copy of its own.
 add_library( kwxGO STATIC
-    src/kwxApp.cpp
     src/go_events.cpp
 )
-
-# No dllexport decorations needed for a static library.
-target_compile_definitions( kwxGO PRIVATE KWXAPP_EXPORTS )
 
 # Declare link dependencies so CMake propagates them to dependents.
 target_link_libraries( kwxGO PRIVATE kwxFFI )
 
-# kwxApp.h is in src/ alongside kwxApp.cpp (uses #include "kwxApp.h")
 # kwx_wrapper.h is in the kwxFFI include directory (needed by go_events.cpp)
 target_include_directories( kwxGO PRIVATE
-    ${PROJECT_SOURCE_DIR}/src
     ${kwxFFI_SOURCE_DIR}/include
 )
 
-# Include wxWidgets headers for kwxApp.cpp
+# Include wxWidgets headers for go_events.cpp (it includes <wx/wx.h>)
 target_include_directories( kwxGO PRIVATE
     ${WX_SRC_DIR}/include
 )
@@ -256,7 +250,7 @@ go_program(samples/calendar calendar bin/Release/calendar)
 message( STATUS "" )
 message( STATUS "kwxGO CMake Configuration:" )
 message( STATUS "  Library output:        ${PROJECT_SOURCE_DIR}/lib/$<CONFIG>" )
-message( STATUS "    - kwxGO.a (static: kwxApp + transitive kwxFFI/wxWidgets)" )
+message( STATUS "    - kwxGO.a (static: go_events + transitive kwxFFI/wxWidgets)" )
 message( STATUS "    - kwxall.a (packaging only, target 'kwxall', not part of ALL)" )
 message( STATUS "  kwxFFI sources:        ${kwxFFI_SOURCE_DIR}" )
 message( STATUS "  wxWidgets sources:     ${WX_SRC_DIR}" )

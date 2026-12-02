@@ -46,3 +46,7 @@ func (o *KwxCommand) GetName() string {
 	return WxStringToGoAndFree(retPtr)
 }
 
+func (o *KwxCommand) SetDoResult(result bool) {
+	cgo_kwxCommand_SetDoResult(o.Ptr(), result)
+}
+

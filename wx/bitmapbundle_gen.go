@@ -189,3 +189,7 @@ func (o *BitmapBundle) MakeDisabled() *BitmapBundle {
 	return obj
 }
 
+func BitmapBundle_FromImplFactory(callbacks unsafe.Pointer, userData unsafe.Pointer) unsafe.Pointer {
+	return cgo_wxBitmapBundle_FromImplFactory(callbacks, userData)
+}
+

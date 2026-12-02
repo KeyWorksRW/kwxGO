@@ -32,6 +32,7 @@ func (o *KwxView) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_kwxView_Delete(o.Ptr())
 }
 

@@ -2,7 +2,49 @@
 
 package wx
 
-import "unsafe"
+/*
+// Forward-declare the Go-exported dispatchers with the matching export attributes so CGo's
+// generated redeclaration in _cgo_export.h is identical and harmless.
+#if defined(_WIN32) || defined(__CYGWIN__)
+extern __declspec(dllexport) void kwxGoDispatchAddRemoveOnAdd(void *state, void *arg1, void *arg2);
+extern __declspec(dllexport) void kwxGoDispatchAddRemoveOnRemove(void *state, void *arg1, void *arg2);
+extern __declspec(dllexport) int kwxGoDispatchAddRemoveCanAdd(void *state, void *arg1, void *arg2);
+extern __declspec(dllexport) int kwxGoDispatchAddRemoveCanRemove(void *state, void *arg1, void *arg2);
+#else
+extern void __attribute__((visibility("default"))) kwxGoDispatchAddRemoveOnAdd(void *state, void *arg1, void *arg2);
+extern void __attribute__((visibility("default"))) kwxGoDispatchAddRemoveOnRemove(void *state, void *arg1, void *arg2);
+extern int __attribute__((visibility("default"))) kwxGoDispatchAddRemoveCanAdd(void *state, void *arg1, void *arg2);
+extern int __attribute__((visibility("default"))) kwxGoDispatchAddRemoveCanRemove(void *state, void *arg1, void *arg2);
+#endif
+
+// Address of each dispatcher as the C function pointer its setter stores; Go itself never
+// forms a C function pointer.
+static void *kwxGoAddRemoveOnAddPointer(void)
+{
+    return (void *) kwxGoDispatchAddRemoveOnAdd;
+}
+
+static void *kwxGoAddRemoveOnRemovePointer(void)
+{
+    return (void *) kwxGoDispatchAddRemoveOnRemove;
+}
+
+static void *kwxGoAddRemoveCanAddPointer(void)
+{
+    return (void *) kwxGoDispatchAddRemoveCanAdd;
+}
+
+static void *kwxGoAddRemoveCanRemovePointer(void)
+{
+    return (void *) kwxGoDispatchAddRemoveCanRemove;
+}
+*/
+import "C"
+import (
+	"runtime/cgo"
+	"sync"
+	"unsafe"
+)
 
 type KwxAddRemoveAdaptor struct{ BaseObject }
 
@@ -18,34 +60,8 @@ func KwxAddRemoveAdaptorFromPtr(ptr unsafe.Pointer) *KwxAddRemoveAdaptor {
 	return obj
 }
 
-func NewKwxAddRemoveAdaptor(pObject unsafe.Pointer) *KwxAddRemoveAdaptor {
-	ptr := cgo_kwxAddRemoveAdaptor_Create(pObject)
-	if ptr == nil {
-		return nil
-	}
-	obj := &KwxAddRemoveAdaptor{}
-	obj.SetPtr(ptr)
-	return obj
-}
-
 func (o *KwxAddRemoveAdaptor) SetOnGetItemsCtrl(pFunction unsafe.Pointer) {
 	cgo_kwxAddRemoveAdaptor_SetOnGetItemsCtrl(o.Ptr(), pFunction)
-}
-
-func (o *KwxAddRemoveAdaptor) SetOnCanAdd(pFunction unsafe.Pointer) {
-	cgo_kwxAddRemoveAdaptor_SetOnCanAdd(o.Ptr(), pFunction)
-}
-
-func (o *KwxAddRemoveAdaptor) SetOnCanRemove(pFunction unsafe.Pointer) {
-	cgo_kwxAddRemoveAdaptor_SetOnCanRemove(o.Ptr(), pFunction)
-}
-
-func (o *KwxAddRemoveAdaptor) SetOnAdd(pFunction unsafe.Pointer) {
-	cgo_kwxAddRemoveAdaptor_SetOnAdd(o.Ptr(), pFunction)
-}
-
-func (o *KwxAddRemoveAdaptor) SetOnRemove(pFunction unsafe.Pointer) {
-	cgo_kwxAddRemoveAdaptor_SetOnRemove(o.Ptr(), pFunction)
 }
 
 func (o *KwxAddRemoveAdaptor) SetItemsCtrl(ctrl unsafe.Pointer) {
@@ -64,6 +80,202 @@ func (o *KwxAddRemoveAdaptor) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	if value, ok := addRemoveHandles.Load(o.Ptr()); ok {
+		addRemoveHandles.Delete(o.Ptr())
+		value.(cgo.Handle).Delete()
+	}
 	cgo_kwxAddRemoveAdaptor_Delete(o.Ptr())
+}
+
+// AddRemoveAction is the adaptor's OnAdd or OnRemove action. It runs on the
+// UI thread when the user presses the corresponding button.
+type AddRemoveAction func()
+
+// AddRemoveCan decides whether the adaptor's add or remove action is currently
+// allowed. It runs on the UI thread every time the control refreshes the button
+// state, so it must be cheap and must not modify the control.
+type AddRemoveCan func() bool
+
+// addRemoveHookState is what the C hook dispatchers recover from the adaptor's
+// opaque object pointer: the caller's callbacks.
+type addRemoveHookState struct {
+	mu        sync.Mutex
+	onAdd     AddRemoveAction
+	onRemove  AddRemoveAction
+	canAdd    AddRemoveCan
+	canRemove AddRemoveCan
+}
+
+// addRemoveHandles maps an adaptor's native pointer to the cgo handle whose value
+// is its addRemoveHookState. Delete drops both.
+var addRemoveHandles sync.Map
+
+// NewKwxAddRemoveAdaptor creates the adaptor through the kwxAddRemoveAdaptor
+// subclass. A nil pObject seeds the subclass's opaque object pointer with a
+// cgo.Handle so the OnAdd/OnRemove/CanAdd/CanRemove callbacks can reach Go; pass
+// nil unless the C++ side expects an opaque pointer of its own.
+func NewKwxAddRemoveAdaptor(pObject unsafe.Pointer) *KwxAddRemoveAdaptor {
+	var handle cgo.Handle
+	if pObject == nil {
+		handle = cgo.NewHandle(&addRemoveHookState{})
+		pObject = unsafe.Pointer(uintptr(handle))
+	}
+	ptr := cgo_kwxAddRemoveAdaptor_Create(pObject)
+	if ptr == nil {
+		if handle != 0 {
+			handle.Delete()
+		}
+		return nil
+	}
+	if handle != 0 {
+		addRemoveHandles.Store(ptr, handle)
+	}
+	obj := &KwxAddRemoveAdaptor{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+// hookState returns the callbacks registered for this adaptor, or nil when its
+// opaque object pointer was supplied by the caller instead of seeded here.
+func (o *KwxAddRemoveAdaptor) hookState() *addRemoveHookState {
+	value, ok := addRemoveHandles.Load(o.Ptr())
+	if !ok {
+		return nil
+	}
+	state, ok := value.(cgo.Handle).Value().(*addRemoveHookState)
+	if !ok {
+		return nil
+	}
+	return state
+}
+
+// SetOnAdd installs fn as this adaptor's OnAdd action. It is a no-op
+// on an adaptor created with a non-nil opaque object pointer.
+func (o *KwxAddRemoveAdaptor) SetOnAdd(fn AddRemoveAction) {
+	state := o.hookState()
+	if state == nil {
+		return
+	}
+	state.mu.Lock()
+	state.onAdd = fn
+	state.mu.Unlock()
+	cgo_kwxAddRemoveAdaptor_SetOnAdd(o.Ptr(), C.kwxGoAddRemoveOnAddPointer())
+}
+
+//export kwxGoDispatchAddRemoveOnAdd
+func kwxGoDispatchAddRemoveOnAdd(state unsafe.Pointer, arg1 unsafe.Pointer, arg2 unsafe.Pointer) {
+	if state == nil {
+		return
+	}
+	registration, ok := cgo.Handle(uintptr(state)).Value().(*addRemoveHookState)
+	if !ok {
+		return
+	}
+	registration.mu.Lock()
+	callback := registration.onAdd
+	registration.mu.Unlock()
+	if callback == nil {
+		return
+	}
+	callback()
+}
+
+// SetOnRemove installs fn as this adaptor's OnRemove action. It is a no-op
+// on an adaptor created with a non-nil opaque object pointer.
+func (o *KwxAddRemoveAdaptor) SetOnRemove(fn AddRemoveAction) {
+	state := o.hookState()
+	if state == nil {
+		return
+	}
+	state.mu.Lock()
+	state.onRemove = fn
+	state.mu.Unlock()
+	cgo_kwxAddRemoveAdaptor_SetOnRemove(o.Ptr(), C.kwxGoAddRemoveOnRemovePointer())
+}
+
+//export kwxGoDispatchAddRemoveOnRemove
+func kwxGoDispatchAddRemoveOnRemove(state unsafe.Pointer, arg1 unsafe.Pointer, arg2 unsafe.Pointer) {
+	if state == nil {
+		return
+	}
+	registration, ok := cgo.Handle(uintptr(state)).Value().(*addRemoveHookState)
+	if !ok {
+		return
+	}
+	registration.mu.Lock()
+	callback := registration.onRemove
+	registration.mu.Unlock()
+	if callback == nil {
+		return
+	}
+	callback()
+}
+
+// SetOnCanAdd installs fn as this adaptor's CanAdd predicate. It is a no-op
+// on an adaptor created with a non-nil opaque object pointer.
+func (o *KwxAddRemoveAdaptor) SetOnCanAdd(fn AddRemoveCan) {
+	state := o.hookState()
+	if state == nil {
+		return
+	}
+	state.mu.Lock()
+	state.canAdd = fn
+	state.mu.Unlock()
+	cgo_kwxAddRemoveAdaptor_SetOnCanAdd(o.Ptr(), C.kwxGoAddRemoveCanAddPointer())
+}
+
+//export kwxGoDispatchAddRemoveCanAdd
+func kwxGoDispatchAddRemoveCanAdd(state unsafe.Pointer, arg1 unsafe.Pointer, arg2 unsafe.Pointer) C.int {
+	if state == nil {
+		return 0
+	}
+	registration, ok := cgo.Handle(uintptr(state)).Value().(*addRemoveHookState)
+	if !ok {
+		return 0
+	}
+	registration.mu.Lock()
+	callback := registration.canAdd
+	registration.mu.Unlock()
+	if callback == nil {
+		return 0
+	}
+	if callback() {
+		return 1
+	}
+	return 0
+}
+
+// SetOnCanRemove installs fn as this adaptor's CanRemove predicate. It is a no-op
+// on an adaptor created with a non-nil opaque object pointer.
+func (o *KwxAddRemoveAdaptor) SetOnCanRemove(fn AddRemoveCan) {
+	state := o.hookState()
+	if state == nil {
+		return
+	}
+	state.mu.Lock()
+	state.canRemove = fn
+	state.mu.Unlock()
+	cgo_kwxAddRemoveAdaptor_SetOnCanRemove(o.Ptr(), C.kwxGoAddRemoveCanRemovePointer())
+}
+
+//export kwxGoDispatchAddRemoveCanRemove
+func kwxGoDispatchAddRemoveCanRemove(state unsafe.Pointer, arg1 unsafe.Pointer, arg2 unsafe.Pointer) C.int {
+	if state == nil {
+		return 0
+	}
+	registration, ok := cgo.Handle(uintptr(state)).Value().(*addRemoveHookState)
+	if !ok {
+		return 0
+	}
+	registration.mu.Lock()
+	callback := registration.canRemove
+	registration.mu.Unlock()
+	if callback == nil {
+		return 0
+	}
+	if callback() {
+		return 1
+	}
+	return 0
 }
 

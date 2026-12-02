@@ -218,3 +218,7 @@ func (o *TextEntry) AutoCompleteCompleter(completer unsafe.Pointer) bool {
 	return cgo_wxTextEntry_AutoCompleteCompleter(o.Ptr(), completer)
 }
 
+func (o *TextEntry) SetCompleter(completer unsafe.Pointer) {
+	cgo_wxTextEntry_SetCompleter(o.Ptr(), completer)
+}
+

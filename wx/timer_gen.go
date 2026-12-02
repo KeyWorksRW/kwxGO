@@ -48,6 +48,7 @@ func (o *Timer) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxTimer_Delete(o.Ptr())
 }
 

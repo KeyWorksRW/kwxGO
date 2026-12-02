@@ -36,6 +36,7 @@ func (o *Validator) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxValidator_Delete(o.Ptr())
 }
 

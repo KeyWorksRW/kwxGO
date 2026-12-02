@@ -2,7 +2,29 @@
 
 package wx
 
-import "unsafe"
+/*
+// Forward-declare the Go-exported dispatcher with the matching export attributes so CGo's
+// generated redeclaration in _cgo_export.h is identical and harmless.  The callback shape is
+// kwxNativeWindowNotifyFunc (kwx_helper_hooks.h): non-zero means the notification was handled.
+#if defined(_WIN32) || defined(__CYGWIN__)
+extern __declspec(dllexport) int kwxGoDispatchNativeNotify(void *state, int idCtrl, void *lParam, void *result);
+#else
+extern int __attribute__((visibility("default"))) kwxGoDispatchNativeNotify(void *state, int idCtrl, void *lParam, void *result);
+#endif
+
+// Address of the dispatcher as the C function pointer kwxNativeWindow_SetOnMSWNotify stores;
+// Go itself never forms a C function pointer.
+static void *kwxGoNativeNotifyDispatchPointer(void)
+{
+    return (void *) kwxGoDispatchNativeNotify;
+}
+*/
+import "C"
+import (
+	"runtime/cgo"
+	"sync"
+	"unsafe"
+)
 
 type KwxNativeWindow struct{ NativeWindow }
 
@@ -18,24 +40,203 @@ func KwxNativeWindowFromPtr(ptr unsafe.Pointer) *KwxNativeWindow {
 	return obj
 }
 
-func NewKwxNativeWindow(pObject unsafe.Pointer, parent unsafe.Pointer, id int, handle unsafe.Pointer) *KwxNativeWindow {
-	ptr := cgo_kwxNativeWindow_Create(pObject, parent, id, handle)
-	if ptr == nil {
-		return nil
-	}
-	obj := &KwxNativeWindow{}
-	obj.SetPtr(ptr)
-	return obj
+func KwxNativeWindow_MakeNativeHandle(parent unsafe.Pointer, class_name string, caption string, x int, y int, width int, height int, style int, id int) unsafe.Pointer {
+	wxClass_name := NewWxString(class_name)
+	defer wxClass_name.Free()
+	wxCaption := NewWxString(caption)
+	defer wxCaption.Free()
+	return cgo_kwxNativeWindow_MakeNativeHandle(parent, wxClass_name.Ptr(), wxCaption.Ptr(), x, y, width, height, style, id)
+}
+
+func KwxNativeWindow_DestroyNativeHandle(handle unsafe.Pointer) {
+	cgo_kwxNativeWindow_DestroyNativeHandle(handle)
 }
 
 func (o *KwxNativeWindow) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
+	if value, ok := nativeNotifyHandles.Load(o.Ptr()); ok {
+		nativeNotifyHandles.Delete(o.Ptr())
+		value.(cgo.Handle).Delete()
+	}
 	cgo_kwxNativeWindow_Delete(o.Ptr())
 }
 
-func (o *KwxNativeWindow) SetOnMSWNotify(pFunction unsafe.Pointer) {
-	cgo_kwxNativeWindow_SetOnMSWNotify(o.Ptr(), pFunction)
+func (o *KwxNativeWindow) GetNotifyCode(lParam unsafe.Pointer) int {
+	return cgo_kwxNativeWindow_GetNotifyCode(o.Ptr(), lParam)
+}
+
+func (o *KwxNativeWindow) GetNotifyButtonRect(lParam unsafe.Pointer, x unsafe.Pointer, y unsafe.Pointer, width unsafe.Pointer, height unsafe.Pointer) {
+	cgo_kwxNativeWindow_GetNotifyButtonRect(o.Ptr(), lParam, x, y, width, height)
+}
+
+func (o *KwxNativeWindow) SetNotifyResult(result unsafe.Pointer, value uintptr) {
+	cgo_kwxNativeWindow_SetNotifyResult(o.Ptr(), result, value)
+}
+
+// NativeNotifyHandler receives one native MSW notification for the window it is
+// installed on: the Go equivalent of overriding wxNativeWindow::MSWOnNotify.
+// Returning non-zero reports the notification as handled, which stops
+// wxWidgets from processing it; returning 0 lets the base class run. The
+// notification's LRESULT is never read: returning non-zero suppresses it, and
+// wxWidgets starts the value at 0.
+type NativeNotifyHandler func(evt NativeNotifyEvent) int
+
+// NativeNotifyEvent is the notification a NativeNotifyHandler receives.
+type NativeNotifyEvent struct {
+	// Window is the native window the notification arrived on: the same
+	// wrapper SetOnMSWNotify was called on.
+	Window *KwxNativeWindow
+	// IdCtrl is the id of the control that raised the notification.
+	IdCtrl int
+	// Code is the NMHDR notification code. BCNDropdown (-1248) is the arrow
+	// of a split button; other controls raise the NM_*/LVN_*/... codes.
+	Code int
+	// Button is the drop-down rectangle in this window's client coordinates.
+	// It is decoded only for BCNDropdown: every other notification carries a
+	// bare NMHDR with no such field, and reading it would run past the
+	// struct.
+	Button Rect
+}
+
+// BCNDropdown is the NMHDR code a split button raises when its arrow is
+// clicked (BCN_DROPDOWN, native -1248). It is the notification the widgets
+// sample answers by popping a menu.
+const BCNDropdown = -1248
+
+// nativeNotifyState is what the C hook dispatcher recovers from the window's
+// opaque hook object pointer: the caller's closure, its native instance and
+// the wrapper the handler sees as NativeNotifyEvent.Window.
+type nativeNotifyState struct {
+	mu       sync.Mutex
+	handler  NativeNotifyHandler
+	instance unsafe.Pointer
+	wrapper  *KwxNativeWindow
+}
+
+// nativeNotifyHandles maps a window's native pointer to the cgo handle whose
+// value is its nativeNotifyState. Delete drops both.
+var nativeNotifyHandles sync.Map
+
+// notifyState returns the handler slot registered for this window, or nil when
+// its opaque object pointer was supplied by the caller instead of seeded here.
+func (o *KwxNativeWindow) notifyState() *nativeNotifyState {
+	value, ok := nativeNotifyHandles.Load(o.Ptr())
+	if !ok {
+		return nil
+	}
+	state, ok := value.(cgo.Handle).Value().(*nativeNotifyState)
+	if !ok {
+		return nil
+	}
+	return state
+}
+
+// NewKwxNativeWindow creates the window through the kwxNativeWindow
+// subclass, the only object that carries the MSWOnNotify hook. A nil pObject
+// seeds the subclass's opaque object pointer with a cgo.Handle so
+// SetOnMSWNotify can reach Go; pass nil unless the C++ side expects an
+// opaque pointer of its own.
+func NewKwxNativeWindow(pObject unsafe.Pointer, parent unsafe.Pointer, id int, handle unsafe.Pointer) *KwxNativeWindow {
+	var hookHandle cgo.Handle
+	state := &nativeNotifyState{}
+	if pObject == nil {
+		hookHandle = cgo.NewHandle(state)
+		pObject = unsafe.Pointer(uintptr(hookHandle))
+	}
+	ptr := cgo_kwxNativeWindow_Create(pObject, parent, id, handle)
+	if ptr == nil {
+		if hookHandle != 0 {
+			hookHandle.Delete()
+		}
+		return nil
+	}
+	obj := &KwxNativeWindow{}
+	obj.SetPtr(ptr)
+	if hookHandle != 0 {
+		state.instance = ptr
+		state.wrapper = obj
+		nativeNotifyHandles.Store(ptr, hookHandle)
+	}
+	return obj
+}
+
+// NewKwxNativeWindowWithSplitButton creates the platform split button and wraps it
+// (wxSamples/src/widgets/native.cpp:84-107). The same pObject rule as NewKwxNativeWindow
+// applies.
+func NewKwxNativeWindowWithSplitButton(pObject unsafe.Pointer, parent unsafe.Pointer, id int, text string, width int, height int) *KwxNativeWindow {
+	var hookHandle cgo.Handle
+	state := &nativeNotifyState{}
+	if pObject == nil {
+		hookHandle = cgo.NewHandle(state)
+		pObject = unsafe.Pointer(uintptr(hookHandle))
+	}
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	ptr := cgo_kwxNativeWindow_CreateWithSplitButton(pObject, parent, id, wxText.Ptr(), width, height)
+	if ptr == nil {
+		if hookHandle != 0 {
+			hookHandle.Delete()
+		}
+		return nil
+	}
+	obj := &KwxNativeWindow{}
+	obj.SetPtr(ptr)
+	if hookHandle != 0 {
+		state.instance = ptr
+		state.wrapper = obj
+		nativeNotifyHandles.Store(ptr, hookHandle)
+	}
+	return obj
+}
+
+// SetOnMSWNotify installs fn as this window's native-notification handler.
+// The callback is MSW-only: it never fires on another platform. It is a
+// no-op on a window created with a non-nil pObject, which leaves no handle
+// for the dispatcher to recover.
+func (o *KwxNativeWindow) SetOnMSWNotify(fn NativeNotifyHandler) {
+	state := o.notifyState()
+	if state == nil {
+		return
+	}
+	state.mu.Lock()
+	state.handler = fn
+	state.mu.Unlock()
+	cgo_kwxNativeWindow_SetOnMSWNotify(o.Ptr(), C.kwxGoNativeNotifyDispatchPointer())
+}
+
+//export kwxGoDispatchNativeNotify
+func kwxGoDispatchNativeNotify(state unsafe.Pointer, idCtrl C.int, lParam unsafe.Pointer, _ unsafe.Pointer) C.int {
+	if state == nil {
+		return 0
+	}
+	registration, ok := cgo.Handle(uintptr(state)).Value().(*nativeNotifyState)
+	if !ok || lParam == nil {
+		return 0
+	}
+	registration.mu.Lock()
+	handler := registration.handler
+	registration.mu.Unlock()
+	if handler == nil {
+		return 0
+	}
+	event := NativeNotifyEvent{
+		Window: registration.wrapper,
+		IdCtrl: int(idCtrl),
+		Code:   cgo_kwxNativeWindow_GetNotifyCode(registration.instance, lParam),
+	}
+	if event.Code == BCNDropdown {
+		// The rectangle is in NMBCDROPDOWN, which only this notification
+		// carries; the decoder writes the four fields as C ints.
+		var x, y, width, height int32
+		cgo_kwxNativeWindow_GetNotifyButtonRect(registration.instance, lParam, unsafe.Pointer(&x), unsafe.Pointer(&y), unsafe.Pointer(&width), unsafe.Pointer(&height))
+		event.Button = Rect{X: int(x), Y: int(y), Width: int(width), Height: int(height)}
+	}
+	if handler(event) != 0 {
+		return 1
+	}
+	return 0
 }
 

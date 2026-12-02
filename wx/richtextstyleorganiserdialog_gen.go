@@ -34,6 +34,7 @@ func (o *RichTextStyleOrganiserDialog) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxRichTextStyleOrganiserDialog_Delete(o.Ptr())
 }
 

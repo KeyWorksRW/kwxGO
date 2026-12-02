@@ -46,6 +46,7 @@ func (o *MediaCtrl) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxMediaCtrl_Delete(o.Ptr())
 }
 

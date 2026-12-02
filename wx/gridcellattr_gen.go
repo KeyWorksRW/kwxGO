@@ -26,8 +26,8 @@ func (o *GridCellAttr) GetClientData() unsafe.Pointer {
 	return cgo_wxGridCellAttr_GetClientData(o.Ptr())
 }
 
-func (o *GridCellAttr) GetClientObject() unsafe.Pointer {
-	return cgo_wxGridCellAttr_GetClientObject(o.Ptr())
+func (o *GridCellAttr) GetClientObject() *ClientData {
+	return ClientDataFromPtr(cgo_wxGridCellAttr_GetClientObject(o.Ptr()))
 }
 
 func (o *GridCellAttr) GetFitMode() *GridFitMode {

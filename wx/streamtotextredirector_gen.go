@@ -35,3 +35,7 @@ func (o *StreamToTextRedirector) Delete() {
 	cgo_wxStreamToTextRedirector_Delete(o.Ptr())
 }
 
+func (o *StreamToTextRedirector) WriteString(buffer string, len int) {
+	cgo_wxStreamToTextRedirector_WriteString(o.Ptr(), buffer, len)
+}
+

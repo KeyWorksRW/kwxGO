@@ -32,6 +32,7 @@ func (o *PreviewControlBar) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxPreviewControlBar_Delete(o.Ptr())
 }
 

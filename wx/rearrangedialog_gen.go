@@ -54,6 +54,7 @@ func (o *RearrangeDialog) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxRearrangeDialog_Delete(o.Ptr())
 }
 

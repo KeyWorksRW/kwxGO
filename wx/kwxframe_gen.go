@@ -34,6 +34,7 @@ func (o *KwxFrame) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_kwxFrame_Delete(o.Ptr())
 }
 

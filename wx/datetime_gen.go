@@ -413,7 +413,7 @@ func (o *DateTime) Now() {
 	cgo_wxDateTime_Now(o.Ptr())
 }
 
-func (o *DateTime) ParseDate(date unsafe.Pointer) unsafe.Pointer {
+func (o *DateTime) ParseDate(date string) unsafe.Pointer {
 	return cgo_wxDateTime_ParseDate(o.Ptr(), date)
 }
 

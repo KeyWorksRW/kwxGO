@@ -40,7 +40,7 @@ func (o *GridCellWorker) GetClientData() unsafe.Pointer {
 	return cgo_wxGridCellWorker_GetClientData(o.Ptr())
 }
 
-func (o *GridCellWorker) GetClientObject() unsafe.Pointer {
-	return cgo_wxGridCellWorker_GetClientObject(o.Ptr())
+func (o *GridCellWorker) GetClientObject() *ClientData {
+	return ClientDataFromPtr(cgo_wxGridCellWorker_GetClientObject(o.Ptr()))
 }
 

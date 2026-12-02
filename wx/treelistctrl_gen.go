@@ -24,12 +24,12 @@ func (o *TreeListCtrl) SetItemTextSimple(item unsafe.Pointer, text string) {
 	cgo_wxTreeListCtrl_SetItemTextSimple(o.Ptr(), item, wxText.Ptr())
 }
 
-func (o *TreeListCtrl) GetItemData(item unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxTreeListCtrl_GetItemData(o.Ptr(), item)
+func (o *TreeListCtrl) GetItemData(item unsafe.Pointer) *ClientData {
+	return ClientDataFromPtr(cgo_wxTreeListCtrl_GetItemData(o.Ptr(), item))
 }
 
-func (o *TreeListCtrl) SetItemData(item unsafe.Pointer, data unsafe.Pointer) {
-	cgo_wxTreeListCtrl_SetItemData(o.Ptr(), item, data)
+func (o *TreeListCtrl) SetItemData(item unsafe.Pointer, data *ClientData) {
+	cgo_wxTreeListCtrl_SetItemData(o.Ptr(), item, clientDataPtr(data))
 }
 
 func (o *TreeListCtrl) SetItemComparator(comparator unsafe.Pointer) {

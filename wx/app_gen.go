@@ -191,6 +191,25 @@ func (o *App) ExitMainLoop() {
 	cgo_wxApp_ExitMainLoop(o.Ptr())
 }
 
+func (o *App) GetArgc() int {
+	return cgo_wxApp_GetArgc(o.Ptr())
+}
+
+func (o *App) GetCommandLine() string {
+	retPtr := cgo_wxApp_GetCommandLine(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *App) GetArgvArray() *ArrayString {
+	ptr := cgo_wxApp_GetArgvArray(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayString{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
 func (o *App) OnInit() bool {
 	return cgo_wxApp_OnInit(o.Ptr())
 }

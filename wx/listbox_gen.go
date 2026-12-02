@@ -88,7 +88,7 @@ func NewListBox(parent unsafe.Pointer, id int, left int, top int, width int, hei
 	return obj
 }
 
-func (o *ListBox) Delete(index int) {
+func (o *ListBox) DeleteItem(index int) {
 	cgo_wxListBox_Delete(o.Ptr(), index)
 }
 
@@ -98,8 +98,8 @@ func (o *ListBox) FindString(str string) int {
 	return cgo_wxListBox_FindString(o.Ptr(), wxStr.Ptr())
 }
 
-func (o *ListBox) GetClientData(index int) unsafe.Pointer {
-	return cgo_wxListBox_GetClientData(o.Ptr(), index)
+func (o *ListBox) GetClientData(index int) *ClientData {
+	return ClientDataFromPtr(cgo_wxListBox_GetClientData(o.Ptr(), index))
 }
 
 func (o *ListBox) GetCount() int {
@@ -127,8 +127,8 @@ func (o *ListBox) IsSelected(index int) bool {
 	return cgo_wxListBox_IsSelected(o.Ptr(), index)
 }
 
-func (o *ListBox) SetClientData(index int, clientData unsafe.Pointer) {
-	cgo_wxListBox_SetClientData(o.Ptr(), index, clientData)
+func (o *ListBox) SetClientData(index int, clientData *ClientData) {
+	cgo_wxListBox_SetClientData(o.Ptr(), index, clientDataPtr(clientData))
 }
 
 func (o *ListBox) SetFirstItem(index int) {
@@ -165,5 +165,106 @@ func (o *ListBox) GetTopItem() int {
 
 func (o *ListBox) GetCountPerPage() int {
 	return cgo_wxListBox_GetCountPerPage(o.Ptr())
+}
+
+func (o *ListBox) Sort() {
+	cgo_wxListBox_Sort(o.Ptr())
+}
+
+func (o *ListBox) SetStrings(strings unsafe.Pointer) {
+	cgo_wxListBox_SetStrings(o.Ptr(), strings)
+}
+
+func (o *ListBox) Set(items unsafe.Pointer) {
+	cgo_wxListBox_Set(o.Ptr(), items)
+}
+
+func (o *ListBox) AppendString(item string) {
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	cgo_wxItemContainer_AppendString(o.Ptr(), wxItem.Ptr())
+}
+
+func (o *ListBox) SetClientObject(n uint, clientData *ClientData) {
+	cgo_wxItemContainer_SetClientObject(o.Ptr(), n, clientDataPtr(clientData))
+}
+
+func (o *ListBox) GetClientObject(n uint) *ClientData {
+	return ClientDataFromPtr(cgo_wxItemContainer_GetClientObject(o.Ptr(), n))
+}
+
+func (o *ListBox) DetachClientObject(n uint) *ClientData {
+	return ClientDataFromPtr(cgo_wxItemContainer_DetachClientObject(o.Ptr(), n))
+}
+
+func (o *ListBox) GetClientDataType() int {
+	return cgo_wxItemContainer_GetClientDataType(o.Ptr())
+}
+
+func (o *ListBox) HasClientObjectData() bool {
+	return cgo_wxItemContainer_HasClientObjectData(o.Ptr())
+}
+
+func (o *ListBox) HasClientUntypedData() bool {
+	return cgo_wxItemContainer_HasClientUntypedData(o.Ptr())
+}
+
+func (o *ListBox) GetStrings() *ArrayString {
+	ptr := cgo_wxItemContainer_GetStrings(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayString{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *ListBox) IsEmpty() bool {
+	return cgo_wxItemContainer_IsEmpty(o.Ptr())
+}
+
+func (o *ListBox) GetStringSelection() string {
+	retPtr := cgo_wxItemContainer_GetStringSelection(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *ListBox) Select(n int) {
+	cgo_wxItemContainer_Select(o.Ptr(), n)
+}
+
+func (o *ListBox) AppendItems(count int, items unsafe.Pointer) int {
+	return cgo_wxItemContainer_AppendItems(o.Ptr(), count, items)
+}
+
+func (o *ListBox) AppendItemsWithData(count int, items unsafe.Pointer, data unsafe.Pointer) int {
+	return cgo_wxItemContainer_AppendItemsWithData(o.Ptr(), count, items, data)
+}
+
+func (o *ListBox) AppendItemsWithClientObject(count int, items unsafe.Pointer, clientObjects unsafe.Pointer) int {
+	return cgo_wxItemContainer_AppendItemsWithClientObject(o.Ptr(), count, items, clientObjects)
+}
+
+func (o *ListBox) Insert(item string, pos uint) int {
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	return cgo_wxItemContainer_Insert(o.Ptr(), wxItem.Ptr(), pos)
+}
+
+func (o *ListBox) InsertStrings(items []string, pos uint) {
+	itemsPtr, releaseItems := wxStringTable(items)
+	defer releaseItems()
+	cgo_wxItemContainer_InsertStrings(o.Ptr(), len(items), itemsPtr, pos)
+}
+
+func (o *ListBox) Delete(pos uint) {
+	cgo_wxItemContainer_Delete(o.Ptr(), pos)
+}
+
+func (o *ListBox) IsSorted() bool {
+	return cgo_wxItemContainer_IsSorted(o.Ptr())
+}
+
+func (o *ListBox) HasClientData() bool {
+	return cgo_wxItemContainer_HasClientData(o.Ptr())
 }
 

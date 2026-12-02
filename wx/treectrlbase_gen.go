@@ -371,7 +371,7 @@ func (o *TreeCtrlBase) AppendItem(parent unsafe.Pointer, text string, image int,
 	return obj
 }
 
-func (o *TreeCtrlBase) Delete(item unsafe.Pointer) {
+func (o *TreeCtrlBase) DeleteItem(item unsafe.Pointer) {
 	cgo_wxTreeCtrlBase_Delete(o.Ptr(), item)
 }
 

@@ -24,16 +24,16 @@ func (o *ItemContainer) AppendString(item string) {
 	cgo_wxItemContainer_AppendString(o.Ptr(), wxItem.Ptr())
 }
 
-func (o *ItemContainer) SetClientObject(n uint, clientData unsafe.Pointer) {
-	cgo_wxItemContainer_SetClientObject(o.Ptr(), n, clientData)
+func (o *ItemContainer) SetClientObject(n uint, clientData *ClientData) {
+	cgo_wxItemContainer_SetClientObject(o.Ptr(), n, clientDataPtr(clientData))
 }
 
-func (o *ItemContainer) GetClientObject(n uint) unsafe.Pointer {
-	return cgo_wxItemContainer_GetClientObject(o.Ptr(), n)
+func (o *ItemContainer) GetClientObject(n uint) *ClientData {
+	return ClientDataFromPtr(cgo_wxItemContainer_GetClientObject(o.Ptr(), n))
 }
 
-func (o *ItemContainer) DetachClientObject(n uint) unsafe.Pointer {
-	return cgo_wxItemContainer_DetachClientObject(o.Ptr(), n)
+func (o *ItemContainer) DetachClientObject(n uint) *ClientData {
+	return ClientDataFromPtr(cgo_wxItemContainer_DetachClientObject(o.Ptr(), n))
 }
 
 func (o *ItemContainer) GetClientDataType() int {
@@ -116,6 +116,14 @@ func (o *ItemContainer) AppendItems(count int, items unsafe.Pointer) int {
 	return cgo_wxItemContainer_AppendItems(o.Ptr(), count, items)
 }
 
+func (o *ItemContainer) AppendItemsWithData(count int, items unsafe.Pointer, data unsafe.Pointer) int {
+	return cgo_wxItemContainer_AppendItemsWithData(o.Ptr(), count, items, data)
+}
+
+func (o *ItemContainer) AppendItemsWithClientObject(count int, items unsafe.Pointer, clientObjects unsafe.Pointer) int {
+	return cgo_wxItemContainer_AppendItemsWithClientObject(o.Ptr(), count, items, clientObjects)
+}
+
 func (o *ItemContainer) Insert(item string, pos uint) int {
 	wxItem := NewWxString(item)
 	defer wxItem.Free()
@@ -126,15 +134,27 @@ func (o *ItemContainer) InsertItems(count int, items unsafe.Pointer, pos uint) i
 	return cgo_wxItemContainer_InsertItems(o.Ptr(), count, items, pos)
 }
 
+func (o *ItemContainer) InsertStrings(items []string, pos uint) {
+	itemsPtr, releaseItems := wxStringTable(items)
+	defer releaseItems()
+	cgo_wxItemContainer_InsertStrings(o.Ptr(), len(items), itemsPtr, pos)
+}
+
 func (o *ItemContainer) Set(count int, items unsafe.Pointer) {
 	cgo_wxItemContainer_Set(o.Ptr(), count, items)
+}
+
+func (o *ItemContainer) SetStrings(items []string) {
+	itemsPtr, releaseItems := wxStringTable(items)
+	defer releaseItems()
+	cgo_wxItemContainer_SetStrings(o.Ptr(), len(items), itemsPtr)
 }
 
 func (o *ItemContainer) Clear() {
 	cgo_wxItemContainer_Clear(o.Ptr())
 }
 
-func (o *ItemContainer) Delete(pos uint) {
+func (o *ItemContainer) DeleteItem(pos uint) {
 	cgo_wxItemContainer_Delete(o.Ptr(), pos)
 }
 
