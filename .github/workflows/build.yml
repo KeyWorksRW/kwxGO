@@ -66,7 +66,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "pacman failed (exit $LASTEXITCODE)." }
           "C:\msys64\clang64\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
 
-      - name: Pin the cgo toolchain to the local lane's clang
+      - name: Verify the cgo toolchain is msys64 clang64
         shell: pwsh
         run: |
           $clang = 'C:\msys64\clang64\bin\clang.exe'
@@ -74,10 +74,14 @@ jobs:
             throw "cgo pin: '$clang' is missing; build_quick_port.cmd hardcodes it for CC/CXX."
           }
           $first = (& $clang --version | Select-Object -First 1)
-          if ($first -notmatch '^clang version 21\.') {
-            throw "cgo pin: expected clang 21 from msys64 clang64 (the version the local Go lane uses), got '$first'. Refusing to run the Go lane on a different compiler."
+          if ($first -notmatch '^clang version (\d+)\.') {
+            throw "cgo pin: '$clang' did not report a clang version: '$first'."
           }
-          Write-Host "cgo pinned to $clang ($first)"
+          $major = [int]$Matches[1]
+          if ($major -ne 21) {
+            Write-Host "::warning title=cgo compiler drift::$first differs from the local lane's clang 21 (msys64 clang64 is rolling)."
+          }
+          Write-Host "cgo compiler: $clang ($first)"
 
       - name: Setup Go
         uses: actions/setup-go@v5
