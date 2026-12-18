@@ -1,13 +1,14 @@
 # Release bundle layout
 
 This document describes the layout of a released, self-contained kwxGO bundle and
-how a consumer links against it **without** setting any `CGO_CFLAGS` /
-`CGO_LDFLAGS` environment variables by hand.
+how a consumer links against it. The `kwxgo` CLI installs these bundles and builds
+against them, so a normal consumer never sets `CGO_CFLAGS` / `CGO_LDFLAGS` by hand.
 
 In-tree development builds are unaffected: they get their flags from the CMake
 `go_program()` helper via `CGO_CFLAGS` / `CGO_LDFLAGS`. The directives that make a
 bundle self-contained live in a build-tagged file, `wx/cgo_release_windows_amd64.go`,
-and are active only when `-tags kwxrelease` is passed.
+and are active only when `-tags kwxrelease` is passed. The CLI instead supplies the
+flags itself (via `CGO_CFLAGS` / `CGO_LDFLAGS`), which works for every lane.
 
 ## Bundle tree
 
@@ -15,12 +16,14 @@ and are active only when `-tags kwxrelease` is passed.
 kwxgo-bundle/
 ├── wx/                      Go sources of the `wx` package (from the kwxGO repo)
 ├── kwxFFI/
-│   └── include/             the 44 kwxFFI C headers (kwx_classes.h, kwx_events.h,
+│   └── include/             the kwxFFI C headers (kwx_classes.h, kwx_events.h,
 │                            kwx_keys.h, kwx_constants.h, kwx_def.h, ...)
-└── lib/
-    └── Release/
-        └── libkwxall.a      ONE merged archive: libkwxGO.a + libkwxFFI.a +
-                             every wxWidgets static archive
+├── lib/
+│   └── Release/
+│       └── libkwxall.a      ONE merged archive: libkwxGO.a + libkwxFFI.a +
+│                              every wxWidgets static archive
+├── go.mod                   module github.com/KeyWorksRW/kwxGO (for `replace`)
+└── kwxgo-bundle.json        lane / version / commit metadata the CLI verifies
 ```
 
 `lib/Release/` deliberately keeps parity with the in-repo CMake output directory,
@@ -41,27 +44,76 @@ of `wx/`. Nothing else in the tree is loadable at link time.
 
 `libkwxall.a` is produced by the CMake target `kwxall`, which merges
 `libkwxGO.a` (the `wx.Run()` lifecycle and event trampoline), `libkwxFFI.a` (the C
-FFI entry points) and all wxWidgets static archives into a single archive.
+FFI entry points) and all wxWidgets static archives into a single archive. The
+`kwxbundle` target stages this tree and writes
+`bin/Release/kwxgo-<lane>.tar.gz` plus a `.sha256` sidecar.
 
-## Consumer build
+## Consumer workflow: the `kwxgo` CLI
+
+A new user needs Go and a MinGW-ABI compiler (clang or gcc). Everything else is
+done by `kwxgo`:
+
+```sh
+# one time: install the CLI
+go install github.com/KeyWorksRW/kwxGO/cmd/kwxgo@latest
+
+# one time: download the bundle matching this machine's lane
+kwxgo setup
+
+# create and build an application
+kwxgo new myapp
+cd myapp
+kwxgo build          # myapp.exe (GUI subsystem, manifest embedded)
+kwxgo run
+```
+
+`kwxgo setup` installs into the per-user cache directory
+(`%LOCALAPPDATA%\kwxgo\bundles\<lane>` on Windows, `~/.cache/kwxgo/...` on Linux);
+set `KWXGO_HOME` to override it.
+
+`kwxgo new` writes `go.mod` with
+
+```
+replace github.com/KeyWorksRW/kwxGO => <installed bundle>
+```
+
+so the `wx` package, its headers and `libkwxall.a` all come from the installed
+bundle and are guaranteed to be from the same commit.
+
+`kwxgo build` sets `CGO_ENABLED=1`, `CC`, `CXX`, `CGO_CFLAGS` and `CGO_LDFLAGS`
+for the lane, compiles the project's `.rc` file to `<name>_windows.syso` with
+`windres`, and passes `-ldflags "-H=windowsgui"` on Windows so no console window
+appears. `kwxgo env` prints the same environment for inspection, and
+`kwxgo doctor` checks the toolchain, the bundle and the project.
+
+### Using `kwxgo` flags with a plain `go build`
+
+`kwxgo env` prints the environment (`CGO_ENABLED`, `CC`, `CXX`, `CGO_CFLAGS`,
+`CGO_LDFLAGS`) for the detected lane so you can export or set those values
+yourself and invoke `go build` directly. In practice `kwxgo build` is simpler: it
+sets them for the child `go` process without changing your shell.
+
+## Manual consumer build (release tag)
+
+If the bundle sits next to your source tree (the layout above), the build-tagged
+file supplies the same flags for Windows/amd64:
 
 ```sh
 go build -tags kwxrelease ./your/app
 ```
 
-Nothing else is required. Without `-tags kwxrelease` the release file is not
-compiled at all (`IgnoredGoFiles`), and the package behaves exactly like the
-normal in-tree build.
+Without `-tags kwxrelease` the release file is not compiled at all
+(`IgnoredGoFiles`), and the package behaves exactly like the normal in-tree build.
 
 If you would rather not rely on the tag, the equivalent manual form is:
 
 ```sh
-export CGO_CFLAGS="-I /path/to/bundle/kwxFFI/include"
+export CGO_CFLAGS="-I/path/to/bundle/kwxFFI/include"
 export CGO_LDFLAGS="-L/path/to/bundle/lib/Release -lkwxall -lgdiplus -lmsimg32 ..."
 go build ./your/app
 ```
 
-The whole point of the bundle file is to make this unnecessary.
+The whole point of the bundle and the CLI is to make this unnecessary.
 
 ## No wxWidgets headers or sources required
 
@@ -90,18 +142,20 @@ Additionally, all three components — the `wx` Go sources, `kwxFFI/include`, an
 so a header set from one commit linked against an archive from another may fail to
 link or crash at runtime.
 
-## Windows: the Common Controls v6 manifest is still your job
+## Windows: the Common Controls v6 manifest is handled by `kwxgo build`
 
 The bundle cannot embed a resource manifest on your behalf, because the manifest
 belongs to the final executable, not to a library.
 
 Without it, `wxApp::Initialize()` shows a "no Common Controls v6" warning dialog
-and all controls render in the Windows-2000 look. To fix it, ship a resource
-script and let `windres` compile it:
+and all controls render in the Windows-2000 look. `kwxgo new` writes `<name>.rc`
+and `<name>.manifest`, and `kwxgo build` compiles the `.rc` with `windres`:
 
 ```
 yourapp.rc  --windres-->  yourapp_windows.syso  --go build-->  embedded in yourapp.exe
 ```
+
+If you build manually instead, run:
 
 ```sh
 windres yourapp.rc -O coff -o yourapp_windows.syso
@@ -141,13 +195,16 @@ linker in a single index. The `-Wl,--start-group` / `--end-group` pair is kept i
 the directives anyway because it costs nothing and guards against ordering
 surprises.
 
+- `kwxgo` CLI
+
 ## Summary
 
 | Concern                    | Handled by                        |
 | -------------------------- | --------------------------------- |
-| Header path                | `#cgo CFLAGS` in the release file |
-| Library path               | `#cgo LDFLAGS -L`                 |
+| Header path                | `kwxgo build` / `#cgo CFLAGS`     |
+| Library path               | `kwxgo build` / `#cgo LDFLAGS -L` |
 | wx + FFI + binding symbols | `libkwxall.a`                     |
-| Windows system libraries   | `#cgo LDFLAGS -l...`              |
+| Windows system libraries   | `kwxgo build` / `#cgo LDFLAGS -l...` |
 | Runtime / C++ runtime      | `-static -lc++ -lunwind`          |
-| Common Controls v6 manifest| **consumer** (`windres` + `.syso`)|
+| Common Controls v6 manifest| `kwxgo build` (`windres` + `.syso`)|
+| GUI subsystem              | `kwxgo build` (`-H=windowsgui`)   |

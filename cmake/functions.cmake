@@ -105,7 +105,7 @@ function(go_program src_rel name)
         set(_cgo_ldflags
             "-L${PROJECT_SOURCE_DIR}/lib/Release"
             "-Wl,--start-group"
-            "-lkwxGO" "-lkwxFFI"
+            "-lkwxGO" "$<TARGET_LINKER_FILE:kwxFFI>"
             "$<JOIN:${_wx_lib_genex}, >"
             "-Wl,--end-group"
             "-lgdiplus" "-lmsimg32" "-lcomctl32" "-luuid" "-loleacc" "-lgdi32" "-luser32"
@@ -117,7 +117,7 @@ function(go_program src_rel name)
     elseif(APPLE)
         set(_cgo_ldflags
             "-L${PROJECT_SOURCE_DIR}/lib"
-            "-lkwxGO" "-lkwxFFI"
+            "-lkwxGO" "$<TARGET_LINKER_FILE:kwxFFI>"
             "$<JOIN:${_wx_lib_genex}, >"
             "-framework OpenGL" "-framework Cocoa" "-framework IOKit" "-framework Carbon"
             ${_cxx_runtime}
@@ -125,7 +125,7 @@ function(go_program src_rel name)
     else()  # Linux
         set(_cgo_ldflags
             "-L${PROJECT_SOURCE_DIR}/lib"
-            "-lkwxGO" "-lkwxFFI"
+            "-lkwxGO" "$<TARGET_LINKER_FILE:kwxFFI>"
             "$<JOIN:${_wx_lib_genex}, >"
             "-lGL" "-lGLU"
             ${_cxx_runtime}

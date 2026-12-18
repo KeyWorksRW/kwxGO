@@ -1,0 +1,169 @@
+name: Publish kwxGO Bundle
+
+# Builds the consumer bundle (libkwxall.a + kwxFFI headers + wx Go package)
+# for the Windows/amd64 clang-mingw lane and publishes it as a rolling
+# prerelease that `kwxgo setup` downloads:
+#
+#   asset: kwxgo-windows-amd64-clang-mingw.tar.gz
+#   tag:   kwxgo-windows-amd64-clang-mingw-latest
+#
+# Mirrors kwxFFI's publish-binaries.yml: every published release is a
+# prerelease so nothing appears as an official "Latest" download.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'wx/**'
+      - 'src/**'
+      - 'cmake/MergeArchives.cmake'
+      - 'cmake/MakeBundle.cmake'
+      - 'CMakeLists.txt'
+      - 'go.mod'
+      - 'cmd/kwxgo/**'
+      - '.github/workflows/publish-bundle.yml'
+  workflow_dispatch:
+
+env:
+  # Public repository: the GitHub Actions cache backend for sccache is free.
+  SCCACHE_GHA_ENABLED: "true"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-kwxgo-bundle-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    name: bundle (windows-amd64-clang-mingw)
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 350
+    steps:
+      - name: Checkout kwxGO
+        uses: actions/checkout@v7
+        with:
+          path: kwxGO
+
+      - name: Checkout kwxFFI (headers, defs, kwxgen)
+        uses: actions/checkout@v7
+        with:
+          repository: KeyWorksRW/kwxFFI
+          path: kwxFFI
+
+      - name: Setup CMake 4.2+
+        uses: lukka/get-cmake@latest
+        with:
+          cmakeVersion: '~4.2.0'
+          ninjaVersion: 'latest'
+
+      - name: Setup sccache
+        uses: mozilla-actions/sccache-action@v0.0.9
+
+      - name: Setup MSYS2 toolchain (clang64)
+        shell: pwsh
+        run: |
+          $msys_bash = 'C:\msys64\usr\bin\bash.exe'
+          if (-not (Test-Path $msys_bash)) {
+            choco install msys2 --params="/InstallDir:C:\msys64" -y --no-progress
+          }
+          if (-not (Test-Path $msys_bash)) {
+            throw "MSYS2 is not installed at C:\msys64."
+          }
+          & $msys_bash -lc "pacman -Sy --noconfirm --needed mingw-w64-clang-x86_64-toolchain"
+          if ($LASTEXITCODE -ne 0) { throw "pacman failed (exit $LASTEXITCODE)." }
+          "C:\msys64\clang64\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.6'
+
+      - name: Download prebuilt kwxFFI bundle
+        working-directory: kwxGO
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $bundleDir = "${{ runner.temp }}/kwxffi-prebuilt/bundle"
+          New-Item -ItemType Directory -Force -Path $bundleDir | Out-Null
+          gh release download kwxffi-win-clang-latest --repo KeyWorksRW/kwxFFI --pattern 'kwxffi-win-clang-Release.tar.xz' --dir "${{ runner.temp }}/kwxffi-prebuilt" --clobber
+          if ($LASTEXITCODE -ne 0) { throw "gh release download failed (exit $LASTEXITCODE)." }
+          $tar = Join-Path $env:SystemRoot 'System32\tar.exe'
+          & $tar -x -f "${{ runner.temp }}/kwxffi-prebuilt/kwxffi-win-clang-Release.tar.xz" -C $bundleDir
+          if ($LASTEXITCODE -ne 0) { throw "tar.exe extraction failed." }
+
+      - name: Configure
+        working-directory: kwxGO
+        shell: pwsh
+        env:
+          KWXFFI_PREBUILT_BUNDLE: ${{ runner.temp }}/kwxffi-prebuilt/bundle
+        run: |
+          $ErrorActionPreference = 'Stop'
+          # The clang preset targets x86_64-w64-mingw32 explicitly. The prebuilt
+          # kwxFFI bundle is the win-clang lane. clang64's clang must be first
+          # on PATH (added above) so cgo and CMake use the same compiler.
+          & cmake --preset ninja-clang "-DKWXFFI_USE_PREBUILT=$env:KWXFFI_PREBUILT_BUNDLE"
+          if ($LASTEXITCODE -ne 0) { throw "cmake configure failed (exit $LASTEXITCODE)." }
+
+      - name: Build Release library, bindings and bundle
+        working-directory: kwxGO
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & cmake --build build --config Release --target kwxall kwxbundle
+          if ($LASTEXITCODE -ne 0) { throw "bundle build failed (exit $LASTEXITCODE)." }
+          $archive = "bin/Release/kwxgo-windows-amd64-clang-mingw.tar.gz"
+          if (-not (Test-Path $archive)) {
+            throw "Expected bundle archive $archive was not produced."
+          }
+          if (-not (Test-Path "$archive.sha256")) {
+            throw "Expected checksum file $archive.sha256 was not produced."
+          }
+          Get-ChildItem "bin/Release/kwxgo-windows-amd64-clang-mingw.tar.gz*" | Format-List Name, Length
+
+      - name: Build the kwxgo CLI (sanity check)
+        working-directory: kwxGO
+        run: go build -o kwxgo.exe ./cmd/kwxgo
+
+      - name: Stage release notes
+        working-directory: kwxGO
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = "bin/Release/kwxgo-windows-amd64-clang-mingw.tar.gz"
+          $sha = (Get-Content "$archive.sha256" -Raw).Trim()
+          $clangLine = (& C:\msys64\clang64\bin\clang.exe --version | Select-Object -First 1)
+          $goLine = (& go version)
+          @(
+            "commit=${{ github.sha }}",
+            "go=$goLine",
+            "clang=$clangLine",
+            "sha256=$sha"
+          ) | Set-Content -Path release-notes.txt -Encoding utf8
+          Get-Content release-notes.txt | ForEach-Object { Write-Host $_ }
+
+      - name: Publish rolling prerelease
+        working-directory: kwxGO
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $false
+          $rolling = 'kwxgo-windows-amd64-clang-mingw-latest'
+          $archive = 'bin/Release/kwxgo-windows-amd64-clang-mingw.tar.gz'
+          $sidecar = "$archive.sha256"
+
+          gh release view $rolling *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release edit $rolling --title "kwxGO bundle windows-amd64-clang-mingw (latest)" --notes-file release-notes.txt --prerelease
+            if ($LASTEXITCODE -ne 0) { throw "gh release edit failed." }
+            gh release upload $rolling $archive $sidecar --clobber
+            if ($LASTEXITCODE -ne 0) { throw "gh release upload failed." }
+          } else {
+            gh release create $rolling --title "kwxGO bundle windows-amd64-clang-mingw (latest)" --notes-file release-notes.txt --prerelease $archive $sidecar
+            if ($LASTEXITCODE -ne 0) { throw "gh release create failed." }
+          }
