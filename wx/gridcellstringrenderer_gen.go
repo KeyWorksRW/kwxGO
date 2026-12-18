@@ -18,6 +18,10 @@ func GridCellStringRendererFromPtr(ptr unsafe.Pointer) *GridCellStringRenderer {
 	return obj
 }
 
+func GridCellStringRenderer_Ctor() unsafe.Pointer {
+	return cgo_wxGridCellStringRenderer_Ctor()
+}
+
 func (o *GridCellStringRenderer) Draw(grid unsafe.Pointer, attr unsafe.Pointer, dc unsafe.Pointer, x int, y int, width int, height int, row int, col int, is_selected bool) {
 	cgo_wxGridCellStringRenderer_Draw(o.Ptr(), grid, attr, dc, x, y, width, height, row, col, is_selected)
 }

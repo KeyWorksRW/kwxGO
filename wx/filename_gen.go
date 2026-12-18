@@ -101,22 +101,40 @@ func (o *FileName) Delete() {
 	cgo_wxFileName_Delete(o.Ptr())
 }
 
-func FileName_DirName(dir string, format int) unsafe.Pointer {
+func FileName_DirName(dir string, format int) *FileName {
 	wxDir := NewWxString(dir)
 	defer wxDir.Free()
-	return cgo_wxFileName_DirName(wxDir.Ptr(), format)
+	ptr := cgo_wxFileName_DirName(wxDir.Ptr(), format)
+	if ptr == nil {
+		return nil
+	}
+	obj := &FileName{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func FileName_FileName(file string, format int) unsafe.Pointer {
+func FileName_FileName(file string, format int) *FileName {
 	wxFile := NewWxString(file)
 	defer wxFile.Free()
-	return cgo_wxFileName_FileName(wxFile.Ptr(), format)
+	ptr := cgo_wxFileName_FileName(wxFile.Ptr(), format)
+	if ptr == nil {
+		return nil
+	}
+	obj := &FileName{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func FileName_URLToFileName(url string) unsafe.Pointer {
+func FileName_URLToFileName(url string) *FileName {
 	wxUrl := NewWxString(url)
 	defer wxUrl.Free()
-	return cgo_wxFileName_URLToFileName(wxUrl.Ptr())
+	ptr := cgo_wxFileName_URLToFileName(wxUrl.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &FileName{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *FileName) GetFullPath(format int) string {
@@ -368,8 +386,14 @@ func (o *FileName) DontFollowLink() {
 	cgo_wxFileName_DontFollowLink(o.Ptr())
 }
 
-func (o *FileName) ResolveLink() unsafe.Pointer {
-	return cgo_wxFileName_ResolveLink(o.Ptr())
+func (o *FileName) ResolveLink() *FileName {
+	ptr := cgo_wxFileName_ResolveLink(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &FileName{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *FileName) Mkdir(perm int, flags int) bool {
@@ -392,8 +416,14 @@ func (o *FileName) GetTimes(access_time unsafe.Pointer, mod_time unsafe.Pointer,
 	return cgo_wxFileName_GetTimes(o.Ptr(), access_time, mod_time, create_time)
 }
 
-func (o *FileName) GetModificationTime() unsafe.Pointer {
-	return cgo_wxFileName_GetModificationTime(o.Ptr())
+func (o *FileName) GetModificationTime() *DateTime {
+	ptr := cgo_wxFileName_GetModificationTime(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &DateTime{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *FileName) GetSize() float64 {
@@ -516,5 +546,54 @@ func FileName_StripExtension(full_name string) string {
 
 func FileName_IsCaseSensitive(format int) bool {
 	return cgo_wxFileName_IsCaseSensitive(format)
+}
+
+func (o *FileName) AssignTempFileName(prefix string) {
+	wxPrefix := NewWxString(prefix)
+	defer wxPrefix.Free()
+	cgo_wxFileName_AssignTempFileName(o.Ptr(), wxPrefix.Ptr())
+}
+
+func (o *FileName) AssignTempDirName(prefix string) {
+	wxPrefix := NewWxString(prefix)
+	defer wxPrefix.Free()
+	cgo_wxFileName_AssignTempDirName(o.Ptr(), wxPrefix.Ptr())
+}
+
+func (o *FileName) GetShortPath() string {
+	retPtr := cgo_wxFileName_GetShortPath(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *FileName) GetLongPath() string {
+	retPtr := cgo_wxFileName_GetLongPath(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *FileName) GetShortcutTarget(shortcut_path string, target_filename string, arguments string) bool {
+	wxShortcut_path := NewWxString(shortcut_path)
+	defer wxShortcut_path.Free()
+	wxTarget_filename := NewWxString(target_filename)
+	defer wxTarget_filename.Free()
+	wxArguments := NewWxString(arguments)
+	defer wxArguments.Free()
+	return cgo_wxFileName_GetShortcutTarget(o.Ptr(), wxShortcut_path.Ptr(), wxTarget_filename.Ptr(), wxArguments.Ptr())
+}
+
+func FileName_GetSizeForPath(file string) int64 {
+	wxFile := NewWxString(file)
+	defer wxFile.Free()
+	return cgo_wxFileName_GetSizeForPath(wxFile.Ptr())
+}
+
+func FileName_GetVolumeString(drive byte, flags int) string {
+	retPtr := cgo_wxFileName_GetVolumeString(drive, flags)
+	return CStringToGoAndFree(retPtr)
+}
+
+func FileName_SetCwd(cwd_path string) bool {
+	wxCwd_path := NewWxString(cwd_path)
+	defer wxCwd_path.Free()
+	return cgo_wxFileName_SetCwd(wxCwd_path.Ptr())
 }
 

@@ -28,8 +28,14 @@ func NewColourDialogEvent(id int, dialog unsafe.Pointer, colour unsafe.Pointer) 
 	return obj
 }
 
-func (o *ColourDialogEvent) GetColour() unsafe.Pointer {
-	return cgo_wxColourDialogEvent_GetColour(o.Ptr())
+func (o *ColourDialogEvent) GetColour() *Colour {
+	ptr := cgo_wxColourDialogEvent_GetColour(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *ColourDialogEvent) GetDialog() unsafe.Pointer {

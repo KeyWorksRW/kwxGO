@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type UpdateUIEvent struct{ Event }
+type UpdateUIEvent struct{ CommandEvent }
 
 // UpdateUIEventFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -55,5 +55,53 @@ func (o *UpdateUIEvent) SetText(text string) {
 	wxText := NewWxString(text)
 	defer wxText.Free()
 	cgo_wxUpdateUIEvent_SetText(o.Ptr(), wxText.Ptr())
+}
+
+func (o *UpdateUIEvent) Allow3rdState(b bool) {
+	cgo_wxUpdateUIEvent_Allow3rdState(o.Ptr(), b)
+}
+
+func (o *UpdateUIEvent) DisallowCheck() {
+	cgo_wxUpdateUIEvent_DisallowCheck(o.Ptr())
+}
+
+func (o *UpdateUIEvent) Get3StateValue() int {
+	return cgo_wxUpdateUIEvent_Get3StateValue(o.Ptr())
+}
+
+func (o *UpdateUIEvent) GetSetShown() bool {
+	return cgo_wxUpdateUIEvent_GetSetShown(o.Ptr())
+}
+
+func (o *UpdateUIEvent) GetShown() bool {
+	return cgo_wxUpdateUIEvent_GetShown(o.Ptr())
+}
+
+func (o *UpdateUIEvent) Is3State() bool {
+	return cgo_wxUpdateUIEvent_Is3State(o.Ptr())
+}
+
+func (o *UpdateUIEvent) IsCheckable() bool {
+	return cgo_wxUpdateUIEvent_IsCheckable(o.Ptr())
+}
+
+func (o *UpdateUIEvent) Show(show bool) {
+	cgo_wxUpdateUIEvent_Show(o.Ptr(), show)
+}
+
+func UpdateUIEvent_GetMode() int {
+	return cgo_wxUpdateUIEvent_GetMode()
+}
+
+func UpdateUIEvent_GetUpdateInterval() int {
+	return cgo_wxUpdateUIEvent_GetUpdateInterval()
+}
+
+func UpdateUIEvent_ResetUpdateTime() {
+	cgo_wxUpdateUIEvent_ResetUpdateTime()
+}
+
+func UpdateUIEvent_SetUpdateInterval(updateInterval int) {
+	cgo_wxUpdateUIEvent_SetUpdateInterval(updateInterval)
 }
 

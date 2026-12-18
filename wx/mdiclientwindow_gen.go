@@ -32,6 +32,7 @@ func (o *MDIClientWindow) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxMDIClientWindow_Delete(o.Ptr())
 }
 

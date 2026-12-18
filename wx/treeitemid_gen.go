@@ -32,7 +32,7 @@ func NewTreeItemIdFromValue(value int64) *TreeItemId {
 	return obj
 }
 
-func (o *TreeItemId) GetValue() int {
+func (o *TreeItemId) GetValue() int64 {
 	return cgo_wxTreeItemId_GetValue(o.Ptr())
 }
 
@@ -59,5 +59,9 @@ func (o *TreeItemId) Delete() {
 
 func (o *TreeItemId) IsOk() bool {
 	return cgo_wxTreeItemId_IsOk(o.Ptr())
+}
+
+func (o *TreeItemId) GetID() unsafe.Pointer {
+	return cgo_wxTreeItemId_GetID(o.Ptr())
 }
 

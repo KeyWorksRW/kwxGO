@@ -51,3 +51,15 @@ func (o *TextEntryDialog) SetValue(value string) {
 	cgo_wxTextEntryDialog_SetValue(o.Ptr(), wxValue.Ptr())
 }
 
+func (o *TextEntryDialog) ForceUpper() {
+	cgo_wxTextEntryDialog_ForceUpper(o.Ptr())
+}
+
+func (o *TextEntryDialog) GetTextValidator() unsafe.Pointer {
+	return cgo_wxTextEntryDialog_GetTextValidator(o.Ptr())
+}
+
+func (o *TextEntryDialog) SetMaxLength(len uint) {
+	cgo_wxTextEntryDialog_SetMaxLength(o.Ptr(), len)
+}
+

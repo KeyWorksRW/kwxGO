@@ -45,3 +45,15 @@ func (o *BufferedPaintDC) Delete() {
 	cgo_wxBufferedPaintDC_Delete(o.Ptr())
 }
 
+func (o *BufferedPaintDC) GetStyle() int {
+	return cgo_wxBufferedPaintDC_GetStyle(o.Ptr())
+}
+
+func (o *BufferedPaintDC) SetStyle(style int) {
+	cgo_wxBufferedPaintDC_SetStyle(o.Ptr(), style)
+}
+
+func (o *BufferedPaintDC) UnMask() {
+	cgo_wxBufferedPaintDC_UnMask(o.Ptr())
+}
+

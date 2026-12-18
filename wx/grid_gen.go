@@ -18,6 +18,411 @@ func GridFromPtr(ptr unsafe.Pointer) *Grid {
 	return obj
 }
 
+func (o *Grid) AreHorzGridLinesClipped() bool {
+	return cgo_wxGrid_AreHorzGridLinesClipped(o.Ptr())
+}
+
+func (o *Grid) AreVertGridLinesClipped() bool {
+	return cgo_wxGrid_AreVertGridLinesClipped(o.Ptr())
+}
+
+func (o *Grid) CanDragCell() bool {
+	return cgo_wxGrid_CanDragCell(o.Ptr())
+}
+
+func (o *Grid) CanDragColLabelSize() bool {
+	return cgo_wxGrid_CanDragColLabelSize(o.Ptr())
+}
+
+func (o *Grid) CanDragColMove() bool {
+	return cgo_wxGrid_CanDragColMove(o.Ptr())
+}
+
+func (o *Grid) CanDragGridColEdges() bool {
+	return cgo_wxGrid_CanDragGridColEdges(o.Ptr())
+}
+
+func (o *Grid) CanDragGridRowEdges() bool {
+	return cgo_wxGrid_CanDragGridRowEdges(o.Ptr())
+}
+
+func (o *Grid) CanDragRowLabelSize() bool {
+	return cgo_wxGrid_CanDragRowLabelSize(o.Ptr())
+}
+
+func (o *Grid) CanDragRowMove() bool {
+	return cgo_wxGrid_CanDragRowMove(o.Ptr())
+}
+
+func (o *Grid) CancelMouseCapture() {
+	cgo_wxGrid_CancelMouseCapture(o.Ptr())
+}
+
+func (o *Grid) ClipHorzGridLines(clip bool) {
+	cgo_wxGrid_ClipHorzGridLines(o.Ptr(), clip)
+}
+
+func (o *Grid) ClipVertGridLines(clip bool) {
+	cgo_wxGrid_ClipVertGridLines(o.Ptr(), clip)
+}
+
+func (o *Grid) CopySelection() bool {
+	return cgo_wxGrid_CopySelection(o.Ptr())
+}
+
+func (o *Grid) DisableColResize(col int) {
+	cgo_wxGrid_DisableColResize(o.Ptr(), col)
+}
+
+func (o *Grid) DisableDragCell() {
+	cgo_wxGrid_DisableDragCell(o.Ptr())
+}
+
+func (o *Grid) DisableDragColLabelSize() {
+	cgo_wxGrid_DisableDragColLabelSize(o.Ptr())
+}
+
+func (o *Grid) DisableDragColMove() {
+	cgo_wxGrid_DisableDragColMove(o.Ptr())
+}
+
+func (o *Grid) DisableDragRowLabelSize() {
+	cgo_wxGrid_DisableDragRowLabelSize(o.Ptr())
+}
+
+func (o *Grid) DisableDragRowMove() {
+	cgo_wxGrid_DisableDragRowMove(o.Ptr())
+}
+
+func (o *Grid) DisableHidingColumns() {
+	cgo_wxGrid_DisableHidingColumns(o.Ptr())
+}
+
+func (o *Grid) EnableColResize(col int) {
+	cgo_wxGrid_EnableColResize(o.Ptr(), col)
+}
+
+func (o *Grid) EnableRowResize(row int) {
+	cgo_wxGrid_EnableRowResize(o.Ptr(), row)
+}
+
+func (o *Grid) GetCellFitMode(row int, col int) *GridFitMode {
+	ptr := cgo_wxGrid_GetCellFitMode(o.Ptr(), row, col)
+	if ptr == nil {
+		return nil
+	}
+	obj := &GridFitMode{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *Grid) GetCellOverflow(row int, col int) bool {
+	return cgo_wxGrid_GetCellOverflow(o.Ptr(), row, col)
+}
+
+func (o *Grid) GetColLabelMinimalSize() int {
+	return cgo_wxGrid_GetColLabelMinimalSize(o.Ptr())
+}
+
+func (o *Grid) GetColLabelTextOrientation() int {
+	return cgo_wxGrid_GetColLabelTextOrientation(o.Ptr())
+}
+
+func (o *Grid) GetColMinimalAcceptableWidth() int {
+	return cgo_wxGrid_GetColMinimalAcceptableWidth(o.Ptr())
+}
+
+func (o *Grid) GetColSizes() *GridSizesInfo {
+	ptr := cgo_wxGrid_GetColSizes(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &GridSizesInfo{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *Grid) GetCornerLabelValue() string {
+	retPtr := cgo_wxGrid_GetCornerLabelValue(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *Grid) GetDefaultCellFitMode() *GridFitMode {
+	ptr := cgo_wxGrid_GetDefaultCellFitMode(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &GridFitMode{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *Grid) GetDefaultCellOverflow() bool {
+	return cgo_wxGrid_GetDefaultCellOverflow(o.Ptr())
+}
+
+func (o *Grid) GetFirstFullyVisibleColumn() int {
+	return cgo_wxGrid_GetFirstFullyVisibleColumn(o.Ptr())
+}
+
+func (o *Grid) GetFirstFullyVisibleRow() int {
+	return cgo_wxGrid_GetFirstFullyVisibleRow(o.Ptr())
+}
+
+func (o *Grid) GetFrozenColGridWindow() unsafe.Pointer {
+	return cgo_wxGrid_GetFrozenColGridWindow(o.Ptr())
+}
+
+func (o *Grid) GetFrozenColLabelWindow() unsafe.Pointer {
+	return cgo_wxGrid_GetFrozenColLabelWindow(o.Ptr())
+}
+
+func (o *Grid) GetFrozenCornerGridWindow() unsafe.Pointer {
+	return cgo_wxGrid_GetFrozenCornerGridWindow(o.Ptr())
+}
+
+func (o *Grid) GetFrozenRowGridWindow() unsafe.Pointer {
+	return cgo_wxGrid_GetFrozenRowGridWindow(o.Ptr())
+}
+
+func (o *Grid) GetFrozenRowLabelWindow() unsafe.Pointer {
+	return cgo_wxGrid_GetFrozenRowLabelWindow(o.Ptr())
+}
+
+func (o *Grid) GetGridColHeader() unsafe.Pointer {
+	return cgo_wxGrid_GetGridColHeader(o.Ptr())
+}
+
+func (o *Grid) GetGridColLabelWindow() unsafe.Pointer {
+	return cgo_wxGrid_GetGridColLabelWindow(o.Ptr())
+}
+
+func (o *Grid) GetGridCornerLabelWindow() unsafe.Pointer {
+	return cgo_wxGrid_GetGridCornerLabelWindow(o.Ptr())
+}
+
+func (o *Grid) GetGridCursorCoords() *GridCellCoords {
+	ptr := cgo_wxGrid_GetGridCursorCoords(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &GridCellCoords{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *Grid) GetGridFrozenBorderColour() *Colour {
+	ptr := cgo_wxGrid_GetGridFrozenBorderColour(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *Grid) GetGridFrozenBorderPenWidth() int {
+	return cgo_wxGrid_GetGridFrozenBorderPenWidth(o.Ptr())
+}
+
+func (o *Grid) GetGridRowLabelWindow() unsafe.Pointer {
+	return cgo_wxGrid_GetGridRowLabelWindow(o.Ptr())
+}
+
+func (o *Grid) GetGridWindow() unsafe.Pointer {
+	return cgo_wxGrid_GetGridWindow(o.Ptr())
+}
+
+func (o *Grid) GetNumberFrozenCols() int {
+	return cgo_wxGrid_GetNumberFrozenCols(o.Ptr())
+}
+
+func (o *Grid) GetNumberFrozenRows() int {
+	return cgo_wxGrid_GetNumberFrozenRows(o.Ptr())
+}
+
+func (o *Grid) GetOrCreateCellAttr(row int, col int) unsafe.Pointer {
+	return cgo_wxGrid_GetOrCreateCellAttr(o.Ptr(), row, col)
+}
+
+func (o *Grid) GetRowHeight(row int) int {
+	return cgo_wxGrid_GetRowHeight(o.Ptr(), row)
+}
+
+func (o *Grid) GetRowLabelMinimalSize() int {
+	return cgo_wxGrid_GetRowLabelMinimalSize(o.Ptr())
+}
+
+func (o *Grid) GetRowMinimalAcceptableHeight() int {
+	return cgo_wxGrid_GetRowMinimalAcceptableHeight(o.Ptr())
+}
+
+func (o *Grid) GetRowSizes() *GridSizesInfo {
+	ptr := cgo_wxGrid_GetRowSizes(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &GridSizesInfo{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *Grid) GetScrollLineX() int {
+	return cgo_wxGrid_GetScrollLineX(o.Ptr())
+}
+
+func (o *Grid) GetScrollLineY() int {
+	return cgo_wxGrid_GetScrollLineY(o.Ptr())
+}
+
+func (o *Grid) GetSelectedColBlocks() unsafe.Pointer {
+	return cgo_wxGrid_GetSelectedColBlocks(o.Ptr())
+}
+
+func (o *Grid) GetSelectedRowBlocks() unsafe.Pointer {
+	return cgo_wxGrid_GetSelectedRowBlocks(o.Ptr())
+}
+
+func (o *Grid) GoToCell(row int, col int) {
+	cgo_wxGrid_GoToCell(o.Ptr(), row, col)
+}
+
+func (o *Grid) HideColLabels() {
+	cgo_wxGrid_HideColLabels(o.Ptr())
+}
+
+func (o *Grid) InvalidateOverlaySelection() {
+	cgo_wxGrid_InvalidateOverlaySelection(o.Ptr())
+}
+
+func (o *Grid) IsColLabelHighlighted(col int) bool {
+	return cgo_wxGrid_IsColLabelHighlighted(o.Ptr(), col)
+}
+
+func (o *Grid) IsColShown(col int) bool {
+	return cgo_wxGrid_IsColShown(o.Ptr(), col)
+}
+
+func (o *Grid) IsRowLabelHighlighted(row int) bool {
+	return cgo_wxGrid_IsRowLabelHighlighted(o.Ptr(), row)
+}
+
+func (o *Grid) IsRowShown(row int) bool {
+	return cgo_wxGrid_IsRowShown(o.Ptr(), row)
+}
+
+func (o *Grid) IsUsingNativeHeader() bool {
+	return cgo_wxGrid_IsUsingNativeHeader(o.Ptr())
+}
+
+func (o *Grid) RefreshArea(areas int) {
+	cgo_wxGrid_RefreshArea(o.Ptr(), areas)
+}
+
+func (o *Grid) RefreshAttr(row int, col int) {
+	cgo_wxGrid_RefreshAttr(o.Ptr(), row, col)
+}
+
+func (o *Grid) RefreshBlock(topRow int, leftCol int, bottomRow int, rightCol int) {
+	cgo_wxGrid_RefreshBlock(o.Ptr(), topRow, leftCol, bottomRow, rightCol)
+}
+
+func (o *Grid) ResetRowPos() {
+	cgo_wxGrid_ResetRowPos(o.Ptr())
+}
+
+func (o *Grid) SetColLabelMinimalSize(height int) {
+	cgo_wxGrid_SetColLabelMinimalSize(o.Ptr(), height)
+}
+
+func (o *Grid) SetColLabelTextOrientation(textOrientation int) {
+	cgo_wxGrid_SetColLabelTextOrientation(o.Ptr(), textOrientation)
+}
+
+func (o *Grid) SetColMinimalAcceptableWidth(width int) {
+	cgo_wxGrid_SetColMinimalAcceptableWidth(o.Ptr(), width)
+}
+
+func (o *Grid) SetCornerLabelValue(value string) {
+	wxValue := NewWxString(value)
+	defer wxValue.Free()
+	cgo_wxGrid_SetCornerLabelValue(o.Ptr(), wxValue.Ptr())
+}
+
+func (o *Grid) SetGridFrozenBorderPenWidth(width int) {
+	cgo_wxGrid_SetGridFrozenBorderPenWidth(o.Ptr(), width)
+}
+
+func (o *Grid) SetRowLabelMinimalSize(width int) {
+	cgo_wxGrid_SetRowLabelMinimalSize(o.Ptr(), width)
+}
+
+func (o *Grid) SetRowMinimalAcceptableHeight(width int) {
+	cgo_wxGrid_SetRowMinimalAcceptableHeight(o.Ptr(), width)
+}
+
+func (o *Grid) SetRowPos(idx int, pos int) {
+	cgo_wxGrid_SetRowPos(o.Ptr(), idx, pos)
+}
+
+func (o *Grid) SetScrollLineX(xPos int) {
+	cgo_wxGrid_SetScrollLineX(o.Ptr(), xPos)
+}
+
+func (o *Grid) SetScrollLineY(yPos int) {
+	cgo_wxGrid_SetScrollLineY(o.Ptr(), yPos)
+}
+
+func (o *Grid) UnsetSortingColumn() {
+	cgo_wxGrid_UnsetSortingColumn(o.Ptr())
+}
+
+func (o *Grid) UpdateGridWindows() {
+	cgo_wxGrid_UpdateGridWindows(o.Ptr())
+}
+
+func (o *Grid) UsesOverlaySelection() bool {
+	return cgo_wxGrid_UsesOverlaySelection(o.Ptr())
+}
+
+func (o *Grid) GetColGridLinePen(col int) *Pen {
+	ptr := cgo_wxGrid_GetColGridLinePen(o.Ptr(), col)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Pen{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *Grid) GetRowGridLinePen(row int) *Pen {
+	ptr := cgo_wxGrid_GetRowGridLinePen(o.Ptr(), row)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Pen{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *Grid) GetDefaultGridLinePen() *Pen {
+	ptr := cgo_wxGrid_GetDefaultGridLinePen(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Pen{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *Grid) CellToGridWindow(row int, col int) unsafe.Pointer {
+	return cgo_wxGrid_CellToGridWindow(o.Ptr(), row, col)
+}
+
+func (o *Grid) DevicePosToGridWindow(xPos int, yPos int) unsafe.Pointer {
+	return cgo_wxGrid_DevicePosToGridWindow(o.Ptr(), xPos, yPos)
+}
+
 func (o *Grid) AppendCols(numCols int, updateLabels bool) bool {
 	return cgo_wxGrid_AppendCols(o.Ptr(), numCols, updateLabels)
 }

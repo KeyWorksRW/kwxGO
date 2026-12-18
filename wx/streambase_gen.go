@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type StreamBase struct{ BaseObject }
+type StreamBase struct{ Object }
 
 // StreamBaseFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -23,6 +23,14 @@ func (o *StreamBase) Delete() {
 		return
 	}
 	cgo_wxStreamBase_Delete(o.Ptr())
+}
+
+func (o *StreamBase) GetLength() int64 {
+	return cgo_wxStreamBase_GetLength(o.Ptr())
+}
+
+func (o *StreamBase) IsSeekable() bool {
+	return cgo_wxStreamBase_IsSeekable(o.Ptr())
 }
 
 func (o *StreamBase) GetLastError() int {

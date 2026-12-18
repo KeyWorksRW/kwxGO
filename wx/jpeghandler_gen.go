@@ -28,3 +28,13 @@ func NewJPEGHandler() *JPEGHandler {
 	return obj
 }
 
+func JPEGHandler_GetLibraryVersionInfo() *VersionInfo {
+	ptr := cgo_wxJPEGHandler_GetLibraryVersionInfo()
+	if ptr == nil {
+		return nil
+	}
+	obj := &VersionInfo{}
+	obj.SetPtr(ptr)
+	return obj
+}
+

@@ -43,3 +43,7 @@ func (o *TreeListItem) Clone() unsafe.Pointer {
 	return cgo_wxTreeListItem_Clone(o.Ptr())
 }
 
+func (o *TreeListItem) Unset() {
+	cgo_wxTreeListItem_Unset(o.Ptr())
+}
+

@@ -35,12 +35,24 @@ func (o *PlatformInfo) Delete() {
 	cgo_wxPlatformInfo_Delete(o.Ptr())
 }
 
-func PlatformInfo_Get() unsafe.Pointer {
-	return cgo_wxPlatformInfo_Get()
+func PlatformInfo_Get() *PlatformInfo {
+	ptr := cgo_wxPlatformInfo_Get()
+	if ptr == nil {
+		return nil
+	}
+	obj := &PlatformInfo{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func PlatformInfo_GetCurrent() unsafe.Pointer {
-	return cgo_wxPlatformInfo_GetCurrent()
+func PlatformInfo_GetCurrent() *PlatformInfo {
+	ptr := cgo_wxPlatformInfo_GetCurrent()
+	if ptr == nil {
+		return nil
+	}
+	obj := &PlatformInfo{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func PlatformInfo_GetOperatingSystemIdFromName(name string) int {
@@ -251,5 +263,43 @@ func (o *PlatformInfo) SetDesktopEnvironment(desktop_environment string) {
 	wxDesktop_environment := NewWxString(desktop_environment)
 	defer wxDesktop_environment.Free()
 	cgo_wxPlatformInfo_SetDesktopEnvironment(o.Ptr(), wxDesktop_environment.Ptr())
+}
+
+func (o *PlatformInfo) CheckOSVersion(major int, minor int, micro int) bool {
+	return cgo_wxPlatformInfo_CheckOSVersion(o.Ptr(), major, minor, micro)
+}
+
+func (o *PlatformInfo) CheckToolkitVersion(major int, minor int, micro int) bool {
+	return cgo_wxPlatformInfo_CheckToolkitVersion(o.Ptr(), major, minor, micro)
+}
+
+func (o *PlatformInfo) GetLinuxDistributionInfoId() string {
+	retPtr := cgo_wxPlatformInfo_GetLinuxDistributionInfoId(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *PlatformInfo) GetLinuxDistributionInfoRelease() string {
+	retPtr := cgo_wxPlatformInfo_GetLinuxDistributionInfoRelease(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *PlatformInfo) GetLinuxDistributionInfoCodeName() string {
+	retPtr := cgo_wxPlatformInfo_GetLinuxDistributionInfoCodeName(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *PlatformInfo) GetLinuxDistributionInfoDescription() string {
+	retPtr := cgo_wxPlatformInfo_GetLinuxDistributionInfoDescription(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *PlatformInfo) GetLinuxDistributionInfoParentName() string {
+	retPtr := cgo_wxPlatformInfo_GetLinuxDistributionInfoParentName(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *PlatformInfo) GetLinuxDistributionInfoParentCodeName() string {
+	retPtr := cgo_wxPlatformInfo_GetLinuxDistributionInfoParentCodeName(o.Ptr())
+	return CStringToGoAndFree(retPtr)
 }
 

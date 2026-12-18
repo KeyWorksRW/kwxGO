@@ -2,7 +2,27 @@
 
 package wx
 
-import "unsafe"
+/*
+// Forward-declare the Go-exported dispatcher with the matching export attributes so CGo's
+// generated redeclaration in _cgo_export.h is identical and harmless.
+#if defined(_WIN32) || defined(__CYGWIN__)
+extern __declspec(dllexport) void kwxGoDispatchFileDialogExtraControl(void *parent, void *arg1, void *arg2);
+#else
+extern void __attribute__((visibility("default"))) kwxGoDispatchFileDialogExtraControl(void *parent, void *arg1, void *arg2);
+#endif
+
+// Address of the dispatcher as the C function pointer wxFileDialog_SetExtraControlCreator()
+// stores; Go itself never forms a C function pointer.
+static void *kwxGoFileDialogExtraControlPointer(void)
+{
+    return (void *) kwxGoDispatchFileDialogExtraControl;
+}
+*/
+import "C"
+import (
+	"sync"
+	"unsafe"
+)
 
 type FileDialog struct{ Dialog }
 
@@ -16,10 +36,6 @@ func FileDialogFromPtr(ptr unsafe.Pointer) *FileDialog {
 	obj.SetPtr(ptr)
 	obj.SetBorrowed(true)
 	return obj
-}
-
-func (o *FileDialog) SetExtraControlCreator(pFunction unsafe.Pointer) bool {
-	return cgo_wxFileDialog_SetExtraControlCreator(o.Ptr(), pFunction)
 }
 
 func NewFileDialog(parent unsafe.Pointer, message string, directory string, files string, weekday string, left int, top int, style int, sz_w int, sz_h int) *FileDialog {
@@ -140,5 +156,76 @@ func (o *FileDialog) GetCurrentlySelectedFilename() string {
 
 func (o *FileDialog) GetExtraControl() unsafe.Pointer {
 	return cgo_wxFileDialog_GetExtraControl(o.Ptr())
+}
+
+func (o *FileDialog) HasFdFlag(flag int) bool {
+	return cgo_wxFileDialog_HasFdFlag(o.Ptr(), flag)
+}
+
+func (o *FileDialog) SetFilterIndexFromExt(ext string) {
+	wxExt := NewWxString(ext)
+	defer wxExt.Free()
+	cgo_wxFileDialog_SetFilterIndexFromExt(o.Ptr(), wxExt.Ptr())
+}
+
+func FileDialog_AppendExtension(filePath string, extensionList string) string {
+	wxFilePath := NewWxString(filePath)
+	defer wxFilePath.Free()
+	wxExtensionList := NewWxString(extensionList)
+	defer wxExtensionList.Free()
+	retPtr := cgo_wxFileDialog_AppendExtension(wxFilePath.Ptr(), wxExtensionList.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *FileDialog) SupportsExtraControl() bool {
+	return cgo_wxFileDialog_SupportsExtraControl(o.Ptr())
+}
+
+// FileDialogExtraControlCreator builds the dialog's extra control panel. It
+// receives the window the panel must be created in and must add the panel to
+// it; the first child it adds becomes the dialog's extra control.
+type FileDialogExtraControlCreator func(parent *Window) *Window
+
+// fileDialogExtraControlCreators maps a dialog's native pointer to the creator
+// registered for it. The nil key holds the most recent registration, because the
+// MSW measuring call passes a throwaway parent that names no dialog.
+var fileDialogExtraControlCreators sync.Map
+
+// SetExtraControlCreator installs creator as the dialog's old-style extra control.
+// A nil creator clears the registration. The result reports whether the dialog
+// supports extra controls.
+func (o *FileDialog) SetExtraControlCreator(creator FileDialogExtraControlCreator) bool {
+	if creator == nil {
+		fileDialogExtraControlCreators.Delete(o.Ptr())
+		fileDialogExtraControlCreators.Delete(unsafe.Pointer(nil))
+		cgo_wxFileDialog_SetExtraControlCreator(o.Ptr(), nil)
+		return false
+	}
+	fileDialogExtraControlCreators.Store(o.Ptr(), creator)
+	fileDialogExtraControlCreators.Store(unsafe.Pointer(nil), creator)
+	installed := cgo_wxFileDialog_SetExtraControlCreator(o.Ptr(), C.kwxGoFileDialogExtraControlPointer())
+	if !installed {
+		fileDialogExtraControlCreators.Delete(o.Ptr())
+	}
+	return installed
+}
+
+//export kwxGoDispatchFileDialogExtraControl
+func kwxGoDispatchFileDialogExtraControl(parent unsafe.Pointer, arg1 unsafe.Pointer, arg2 unsafe.Pointer) {
+	if parent == nil {
+		return
+	}
+	value, ok := fileDialogExtraControlCreators.Load(parent)
+	if !ok {
+		value, ok = fileDialogExtraControlCreators.Load(unsafe.Pointer(nil))
+		if !ok {
+			return
+		}
+	}
+	creator, ok := value.(FileDialogExtraControlCreator)
+	if !ok || creator == nil {
+		return
+	}
+	creator(WindowFromPtr(parent))
 }
 

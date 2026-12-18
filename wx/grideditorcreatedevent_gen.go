@@ -18,6 +18,14 @@ func GridEditorCreatedEventFromPtr(ptr unsafe.Pointer) *GridEditorCreatedEvent {
 	return obj
 }
 
+func (o *GridEditorCreatedEvent) Clone() unsafe.Pointer {
+	return cgo_wxGridEditorCreatedEvent_Clone(o.Ptr())
+}
+
+func (o *GridEditorCreatedEvent) GetWindow() unsafe.Pointer {
+	return cgo_wxGridEditorCreatedEvent_GetWindow(o.Ptr())
+}
+
 func (o *GridEditorCreatedEvent) GetCol() int {
 	return cgo_wxGridEditorCreatedEvent_GetCol(o.Ptr())
 }

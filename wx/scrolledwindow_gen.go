@@ -22,6 +22,19 @@ func (o *ScrolledWindow) SetScrollRate(xstep int, ystep int) {
 	cgo_wxScrolledWindow_SetScrollRate(o.Ptr(), xstep, ystep)
 }
 
+func (o *ScrolledWindow) GetTargetRect() Rect {
+	retPtr := cgo_wxScrolledWindow_GetTargetRect(o.Ptr())
+	return rectFromPtr(retPtr)
+}
+
+func (o *ScrolledWindow) IsAutoScrolling() bool {
+	return cgo_wxScrolledWindow_IsAutoScrolling(o.Ptr())
+}
+
+func (o *ScrolledWindow) StopAutoScrolling() {
+	cgo_wxScrolledWindow_StopAutoScrolling(o.Ptr())
+}
+
 func (o *ScrolledWindow) AdjustScrollbars() {
 	cgo_wxScrolledWindow_AdjustScrollbars(o.Ptr())
 }

@@ -52,3 +52,19 @@ func (o *FilterClassFactory) GetNext() unsafe.Pointer {
 	return cgo_wxFilterClassFactory_GetNext(o.Ptr())
 }
 
+func (o *FilterClassFactory) PushFront() {
+	cgo_wxFilterClassFactory_PushFront(o.Ptr())
+}
+
+func (o *FilterClassFactory) Remove() {
+	cgo_wxFilterClassFactory_Remove(o.Ptr())
+}
+
+func (o *FilterClassFactory) UnShare() {
+	cgo_wxFilterClassFactory_UnShare(o.Ptr())
+}
+
+func (o *FilterClassFactory) GetClassInfo() unsafe.Pointer {
+	return cgo_wxFilterClassFactory_GetClassInfo(o.Ptr())
+}
+

@@ -18,6 +18,58 @@ func MessageDialogFromPtr(ptr unsafe.Pointer) *MessageDialog {
 	return obj
 }
 
+func (o *MessageDialog) GetCancelLabel() string {
+	retPtr := cgo_wxMessageDialog_GetCancelLabel(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *MessageDialog) GetCaption() string {
+	retPtr := cgo_wxMessageDialog_GetCaption(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *MessageDialog) GetHelpLabel() string {
+	retPtr := cgo_wxMessageDialog_GetHelpLabel(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *MessageDialog) GetMessageDialogStyle() int {
+	return cgo_wxMessageDialog_GetMessageDialogStyle(o.Ptr())
+}
+
+func (o *MessageDialog) GetNoLabel() string {
+	retPtr := cgo_wxMessageDialog_GetNoLabel(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *MessageDialog) GetOKLabel() string {
+	retPtr := cgo_wxMessageDialog_GetOKLabel(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *MessageDialog) GetYesLabel() string {
+	retPtr := cgo_wxMessageDialog_GetYesLabel(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *MessageDialog) HasCustomLabels() bool {
+	return cgo_wxMessageDialog_HasCustomLabels(o.Ptr())
+}
+
+func (o *MessageDialog) SetMessageDialogStyle(style int) {
+	cgo_wxMessageDialog_SetMessageDialogStyle(o.Ptr(), style)
+}
+
+func MessageDialog_GetMessageFont() *Font {
+	ptr := cgo_wxMessageDialog_GetMessageFont()
+	if ptr == nil {
+		return nil
+	}
+	obj := &Font{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
 func NewMessageDialog(parent unsafe.Pointer, message string, caption string, style int) *MessageDialog {
 	wxMessage := NewWxString(message)
 	defer wxMessage.Free()
@@ -36,6 +88,7 @@ func (o *MessageDialog) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxMessageDialog_Delete(o.Ptr())
 }
 
@@ -101,5 +154,25 @@ func (o *MessageDialog) SetHelpLabel(label string) bool {
 	wxLabel := NewWxString(label)
 	defer wxLabel.Free()
 	return cgo_wxMessageDialog_SetHelpLabel(o.Ptr(), wxLabel.Ptr())
+}
+
+func (o *MessageDialog) SetOKLabelId(labelId int) bool {
+	return cgo_wxMessageDialog_SetOKLabelId(o.Ptr(), labelId)
+}
+
+func (o *MessageDialog) SetOKCancelLabelsId(okId int, cancelId int) bool {
+	return cgo_wxMessageDialog_SetOKCancelLabelsId(o.Ptr(), okId, cancelId)
+}
+
+func (o *MessageDialog) SetYesNoLabelsId(yesId int, noId int) bool {
+	return cgo_wxMessageDialog_SetYesNoLabelsId(o.Ptr(), yesId, noId)
+}
+
+func (o *MessageDialog) SetYesNoCancelLabelsId(yesId int, noId int, cancelId int) bool {
+	return cgo_wxMessageDialog_SetYesNoCancelLabelsId(o.Ptr(), yesId, noId, cancelId)
+}
+
+func (o *MessageDialog) SetHelpLabelId(labelId int) bool {
+	return cgo_wxMessageDialog_SetHelpLabelId(o.Ptr(), labelId)
 }
 

@@ -18,6 +18,34 @@ func PrintDialogDataFromPtr(ptr unsafe.Pointer) *PrintDialogData {
 	return obj
 }
 
+func (o *PrintDialogData) GetEnableCurrentPage() bool {
+	return cgo_wxPrintDialogData_GetEnableCurrentPage(o.Ptr())
+}
+
+func (o *PrintDialogData) GetMaxPageRanges() int {
+	return cgo_wxPrintDialogData_GetMaxPageRanges(o.Ptr())
+}
+
+func (o *PrintDialogData) GetSpecifiedPages() bool {
+	return cgo_wxPrintDialogData_GetSpecifiedPages(o.Ptr())
+}
+
+func (o *PrintDialogData) IsOk() bool {
+	return cgo_wxPrintDialogData_IsOk(o.Ptr())
+}
+
+func (o *PrintDialogData) Ok() bool {
+	return cgo_wxPrintDialogData_Ok(o.Ptr())
+}
+
+func (o *PrintDialogData) SetCurrentPage(flag bool) {
+	cgo_wxPrintDialogData_SetCurrentPage(o.Ptr(), flag)
+}
+
+func (o *PrintDialogData) SetMaxPageRanges(max_page_ranges int) {
+	cgo_wxPrintDialogData_SetMaxPageRanges(o.Ptr(), max_page_ranges)
+}
+
 func (o *PrintDialogData) Assign(data unsafe.Pointer) {
 	cgo_wxPrintDialogData_Assign(o.Ptr(), data)
 }

@@ -126,3 +126,23 @@ func (o *DataViewEvent) GetModel() unsafe.Pointer {
 	return cgo_wxDataViewEvent_GetModel(o.Ptr())
 }
 
+func (o *DataViewEvent) Clone() unsafe.Pointer {
+	return cgo_wxDataViewEvent_Clone(o.Ptr())
+}
+
+func (o *DataViewEvent) GetCacheFrom() int {
+	return cgo_wxDataViewEvent_GetCacheFrom(o.Ptr())
+}
+
+func (o *DataViewEvent) GetCacheTo() int {
+	return cgo_wxDataViewEvent_GetCacheTo(o.Ptr())
+}
+
+func (o *DataViewEvent) SetCache(from int, to int) {
+	cgo_wxDataViewEvent_SetCache(o.Ptr(), from, to)
+}
+
+func (o *DataViewEvent) SetColumn(col int) {
+	cgo_wxDataViewEvent_SetColumn(o.Ptr(), col)
+}
+

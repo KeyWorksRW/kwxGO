@@ -123,3 +123,7 @@ func (o *CalendarDateAttr) SetTextColour(col unsafe.Pointer) {
 	cgo_wxCalendarDateAttr_SetTextColour(o.Ptr(), col)
 }
 
+func CalendarDateAttr_GetMark() unsafe.Pointer {
+	return cgo_wxCalendarDateAttr_GetMark()
+}
+

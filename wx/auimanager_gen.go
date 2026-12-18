@@ -48,6 +48,7 @@ func (o *AuiManager) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxAuiManager_Delete(o.Ptr())
 }
 
@@ -221,5 +222,10 @@ func (o *AuiManager) StartPaneDrag(paneWindow unsafe.Pointer, offsetX int, offse
 
 func (o *AuiManager) UpdateHint(rect unsafe.Pointer) {
 	cgo_wxAuiManager_UpdateHint(o.Ptr(), rect)
+}
+
+func (o *AuiManager) GetMinPaneSize() Size {
+	retPtr := cgo_wxAuiManager_GetMinPaneSize(o.Ptr())
+	return sizeFromPtr(retPtr)
 }
 

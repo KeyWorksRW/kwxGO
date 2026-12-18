@@ -62,3 +62,23 @@ func (o *Metafile) GetSize() Size {
 	return sizeFromPtr(retPtr)
 }
 
+func (o *Metafile) IsNull() bool {
+	return cgo_wxMetafile_IsNull(o.Ptr())
+}
+
+func (o *Metafile) Ok() bool {
+	return cgo_wxMetafile_Ok(o.Ptr())
+}
+
+func (o *Metafile) IsFree() bool {
+	return cgo_wxMetafile_IsFree(o.Ptr())
+}
+
+func (o *Metafile) RealizeResource() bool {
+	return cgo_wxMetafile_RealizeResource(o.Ptr())
+}
+
+func (o *Metafile) GetResourceHandle() unsafe.Pointer {
+	return cgo_wxMetafile_GetResourceHandle(o.Ptr())
+}
+

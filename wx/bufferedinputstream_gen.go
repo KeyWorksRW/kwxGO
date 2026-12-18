@@ -22,3 +22,7 @@ func (o *BufferedInputStream) TellI() int {
 	return cgo_wxBufferedInputStream_TellI(o.Ptr())
 }
 
+func (o *BufferedInputStream) GetInputStreamBuffer() unsafe.Pointer {
+	return cgo_wxBufferedInputStream_GetInputStreamBuffer(o.Ptr())
+}
+

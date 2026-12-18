@@ -32,6 +32,7 @@ func (o *KwxDocument) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_kwxDocument_Delete(o.Ptr())
 }
 
@@ -105,6 +106,14 @@ func (o *KwxDocument) SetOnOnOpenDocumentWithData(pFunction unsafe.Pointer, data
 
 func (o *KwxDocument) SetOnOpenDocumentResult(result bool) {
 	cgo_kwxDocument_SetOnOpenDocumentResult(o.Ptr(), result)
+}
+
+func (o *KwxDocument) SetOnLoadObjectWithData(pFunction unsafe.Pointer, data unsafe.Pointer) {
+	cgo_kwxDocument_SetOnLoadObjectWithData(o.Ptr(), pFunction, data)
+}
+
+func (o *KwxDocument) SetOnSaveObjectWithData(pFunction unsafe.Pointer, data unsafe.Pointer) {
+	cgo_kwxDocument_SetOnSaveObjectWithData(o.Ptr(), pFunction, data)
 }
 
 func (o *KwxDocument) OnCreateBase(path string, flags int) bool {

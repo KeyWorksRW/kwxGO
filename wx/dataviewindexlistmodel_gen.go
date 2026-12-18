@@ -144,3 +144,11 @@ func (o *DataViewIndexListModel) GetItem(row uint, result unsafe.Pointer) {
 	cgo_wxDataViewIndexListModel_GetItem(o.Ptr(), row, result)
 }
 
+func (o *DataViewIndexListModel) GetCount() uint {
+	return cgo_wxDataViewIndexListModel_GetCount(o.Ptr())
+}
+
+func (o *DataViewIndexListModel) IsEnabledByRow(row uint, col uint) bool {
+	return cgo_wxDataViewIndexListModel_IsEnabledByRow(o.Ptr(), row, col)
+}
+

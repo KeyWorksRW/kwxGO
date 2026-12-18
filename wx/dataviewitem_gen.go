@@ -18,6 +18,10 @@ func DataViewItemFromPtr(ptr unsafe.Pointer) *DataViewItem {
 	return obj
 }
 
+func (o *DataViewItem) Unset() {
+	cgo_wxDataViewItem_Unset(o.Ptr())
+}
+
 func NewDataViewItem(id unsafe.Pointer) *DataViewItem {
 	ptr := cgo_wxDataViewItem_Create(id)
 	if ptr == nil {

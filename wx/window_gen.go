@@ -86,6 +86,11 @@ func (o *Window) IsTransparentBackgroundSupported(reason unsafe.Pointer) bool {
 	return cgo_wxWindow_IsTransparentBackgroundSupported(o.Ptr(), reason)
 }
 
+func (o *Window) GetTransparentBackgroundReason() string {
+	retPtr := cgo_wxWindow_GetTransparentBackgroundReason(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
 func (o *Window) PostSizeEvent() {
 	cgo_wxWindow_PostSizeEvent(o.Ptr())
 }
@@ -580,8 +585,14 @@ func (o *Window) CanSetTransparent() bool {
 	return cgo_wxWindow_CanSetTransparent(o.Ptr())
 }
 
-func (o *Window) GetPalette() unsafe.Pointer {
-	return cgo_wxWindow_GetPalette(o.Ptr())
+func (o *Window) GetPalette() *Palette {
+	ptr := cgo_wxWindow_GetPalette(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Palette{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *Window) SetPalette(palette unsafe.Pointer) {
@@ -653,6 +664,120 @@ func (o *Window) IsTopNavigationDomain(kind int) bool {
 	return cgo_wxWindow_IsTopNavigationDomain(o.Ptr(), kind)
 }
 
+func (o *Window) AsWindow() unsafe.Pointer {
+	return cgo_wxWindow_AsWindow(o.Ptr())
+}
+
+func Window_GetCapture() unsafe.Pointer {
+	return cgo_wxWindow_GetCapture()
+}
+
+func (o *Window) GetGrandParent() unsafe.Pointer {
+	return cgo_wxWindow_GetGrandParent(o.Ptr())
+}
+
+func (o *Window) GetNextSibling() unsafe.Pointer {
+	return cgo_wxWindow_GetNextSibling(o.Ptr())
+}
+
+func (o *Window) GetPrevSibling() unsafe.Pointer {
+	return cgo_wxWindow_GetPrevSibling(o.Ptr())
+}
+
+func (o *Window) GetAncestorWithCustomPalette() unsafe.Pointer {
+	return cgo_wxWindow_GetAncestorWithCustomPalette(o.Ptr())
+}
+
+func (o *Window) GetMainWindowOfCompositeControl() unsafe.Pointer {
+	return cgo_wxWindow_GetMainWindowOfCompositeControl(o.Ptr())
+}
+
+func (o *Window) FindWindowForName(name string) unsafe.Pointer {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	return cgo_wxWindow_FindWindowForName(o.Ptr(), wxName.Ptr())
+}
+
+func (o *Window) GetScrollHelper() unsafe.Pointer {
+	return cgo_wxWindow_GetScrollHelper(o.Ptr())
+}
+
+func (o *Window) GetClientObject() *ClientData {
+	return ClientDataFromPtr(cgo_wxWindow_GetClientObject(o.Ptr()))
+}
+
+func (o *Window) GetCursorBundle() *CursorBundle {
+	ptr := cgo_wxWindow_GetCursorBundle(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &CursorBundle{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *Window) GetBorderDefault() int {
+	return cgo_wxWindow_GetBorderDefault(o.Ptr())
+}
+
+func (o *Window) GetBestSizeWH(width unsafe.Pointer, height unsafe.Pointer) {
+	cgo_wxWindow_GetBestSizeWH(o.Ptr(), width, height)
+}
+
+func (o *Window) GetClientSizeWH(width unsafe.Pointer, height unsafe.Pointer) {
+	cgo_wxWindow_GetClientSizeWH(o.Ptr(), width, height)
+}
+
+func (o *Window) GetSizeWH(width unsafe.Pointer, height unsafe.Pointer) {
+	cgo_wxWindow_GetSizeWH(o.Ptr(), width, height)
+}
+
+func (o *Window) GetVirtualSizeWH(width unsafe.Pointer, height unsafe.Pointer) {
+	cgo_wxWindow_GetVirtualSizeWH(o.Ptr(), width, height)
+}
+
+func (o *Window) GetPositionXY(x unsafe.Pointer, y unsafe.Pointer) {
+	cgo_wxWindow_GetPositionXY(o.Ptr(), x, y)
+}
+
+func (o *Window) GetScreenPositionPoint() Point {
+	retPtr := cgo_wxWindow_GetScreenPositionPoint(o.Ptr())
+	return pointFromPtr(retPtr)
+}
+
+func (o *Window) GetViewStartPixels(x unsafe.Pointer, y unsafe.Pointer) {
+	cgo_wxWindow_GetViewStartPixels(o.Ptr(), x, y)
+}
+
+func (o *Window) GetViewStartPixelsPoint() Point {
+	retPtr := cgo_wxWindow_GetViewStartPixelsPoint(o.Ptr())
+	return pointFromPtr(retPtr)
+}
+
+func (o *Window) IsExposedArea(x int, y int, width int, height int) bool {
+	return cgo_wxWindow_IsExposedArea(o.Ptr(), x, y, width, height)
+}
+
+func (o *Window) GetDefaultAttributes(font unsafe.Pointer, foreground unsafe.Pointer, background unsafe.Pointer) {
+	cgo_wxWindow_GetDefaultAttributes(o.Ptr(), font, foreground, background)
+}
+
+func (o *Window) IsUnlinked() bool {
+	return cgo_wxWindow_IsUnlinked(o.Ptr())
+}
+
+func (o *Window) InformFirstDirection(direction int, size int, availableOtherDir int) bool {
+	return cgo_wxWindow_InformFirstDirection(o.Ptr(), direction, size, availableOtherDir)
+}
+
+func (o *Window) OnInternalIdle() {
+	cgo_wxWindow_OnInternalIdle(o.Ptr())
+}
+
+func (o *Window) PostSizeEventToParent() {
+	cgo_wxWindow_PostSizeEventToParent(o.Ptr())
+}
+
 func (o *Window) AddChild(child unsafe.Pointer) {
 	cgo_wxWindow_AddChild(o.Ptr(), child)
 }
@@ -694,6 +819,16 @@ func (o *Window) ConvertPixelsToDialog() Point {
 
 func NewWindow(parent unsafe.Pointer, id int, x int, y int, width int, height int, style int) *Window {
 	ptr := cgo_wxWindow_Create(parent, id, x, y, width, height, style)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Window{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func NewWindowWithBackgroundStyle(parent unsafe.Pointer, id int, x int, y int, width int, height int, style int, backgroundStyle int) *Window {
+	ptr := cgo_wxWindow_CreateWithBackgroundStyle(parent, id, x, y, width, height, style, backgroundStyle)
 	if ptr == nil {
 		return nil
 	}
@@ -778,8 +913,8 @@ func (o *Window) GetChildren(result unsafe.Pointer, count int) int {
 	return cgo_wxWindow_GetChildren(o.Ptr(), result, count)
 }
 
-func (o *Window) GetClientData() unsafe.Pointer {
-	return cgo_wxWindow_GetClientData(o.Ptr())
+func (o *Window) GetClientData() *ClientData {
+	return ClientDataFromPtr(cgo_wxWindow_GetClientData(o.Ptr()))
 }
 
 func (o *Window) GetClientSize() Size {
@@ -787,8 +922,14 @@ func (o *Window) GetClientSize() Size {
 	return sizeFromPtr(retPtr)
 }
 
-func (o *Window) GetCursor() unsafe.Pointer {
-	return cgo_wxWindow_GetCursor(o.Ptr())
+func (o *Window) GetCursor() *Cursor {
+	ptr := cgo_wxWindow_GetCursor(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Cursor{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *Window) GetDropTarget() unsafe.Pointer {
@@ -884,6 +1025,13 @@ func (o *Window) GetTextExtent(string string, x unsafe.Pointer, y unsafe.Pointer
 	wxString := NewWxString(string)
 	defer wxString.Free()
 	cgo_wxWindow_GetTextExtent(o.Ptr(), wxString.Ptr(), x, y, descent, externalLeading, theFont)
+}
+
+func (o *Window) GetTextExtentSize(string string, theFont unsafe.Pointer) Size {
+	wxString := NewWxString(string)
+	defer wxString.Free()
+	retPtr := cgo_wxWindow_GetTextExtentSize(o.Ptr(), wxString.Ptr(), theFont)
+	return sizeFromPtr(retPtr)
 }
 
 func (o *Window) GetToolTip() string {
@@ -1009,6 +1157,10 @@ func (o *Window) ScrollWindowRect(dx int, dy int, x int, y int, width int, heigh
 	cgo_wxWindow_ScrollWindowRect(o.Ptr(), dx, dy, x, y, width, height)
 }
 
+func (o *Window) SetOnDoGetBestClientSize(pFunction unsafe.Pointer) {
+	cgo_wxWindow_SetOnDoGetBestClientSize(o.Ptr(), pFunction)
+}
+
 func (o *Window) SetAcceleratorTable(accel unsafe.Pointer) {
 	cgo_wxWindow_SetAcceleratorTable(o.Ptr(), accel)
 }
@@ -1025,12 +1177,12 @@ func (o *Window) SetCaret(caret unsafe.Pointer) {
 	cgo_wxWindow_SetCaret(o.Ptr(), caret)
 }
 
-func (o *Window) SetClientData(data unsafe.Pointer) {
-	cgo_wxWindow_SetClientData(o.Ptr(), data)
+func (o *Window) SetClientData(data *ClientData) {
+	cgo_wxWindow_SetClientData(o.Ptr(), clientDataPtr(data))
 }
 
-func (o *Window) SetClientObject(data unsafe.Pointer) {
-	cgo_wxWindow_SetClientObject(o.Ptr(), data)
+func (o *Window) SetClientObject(data *ClientData) {
+	cgo_wxWindow_SetClientObject(o.Ptr(), clientDataPtr(data))
 }
 
 func (o *Window) SetClientSize(width int, height int) {

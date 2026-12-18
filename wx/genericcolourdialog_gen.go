@@ -36,6 +36,23 @@ func (o *GenericColourDialog) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxGenericColourDialog_Delete(o.Ptr())
+}
+
+func (o *GenericColourDialog) CalculateMeasurements() {
+	cgo_wxGenericColourDialog_CalculateMeasurements(o.Ptr())
+}
+
+func (o *GenericColourDialog) InitializeColours() {
+	cgo_wxGenericColourDialog_InitializeColours(o.Ptr())
+}
+
+func (o *GenericColourDialog) OnBasicColourClick(which int) {
+	cgo_wxGenericColourDialog_OnBasicColourClick(o.Ptr(), which)
+}
+
+func (o *GenericColourDialog) OnCustomColourClick(which int) {
+	cgo_wxGenericColourDialog_OnCustomColourClick(o.Ptr(), which)
 }
 

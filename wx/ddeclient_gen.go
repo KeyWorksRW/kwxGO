@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type DDEClient struct{ BaseObject }
+type DDEClient struct{ ClientBase }
 
 // DDEClientFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -26,5 +26,25 @@ func (o *DDEClient) MakeConnection(host string, server string, topic string) uns
 	wxTopic := NewWxString(topic)
 	defer wxTopic.Free()
 	return cgo_wxDDEClient_MakeConnection(o.Ptr(), wxHost.Ptr(), wxServer.Ptr(), wxTopic.Ptr())
+}
+
+func NewDDEClientDefault() *DDEClient {
+	ptr := cgo_wxDDEClient_CreateDefault()
+	if ptr == nil {
+		return nil
+	}
+	obj := &DDEClient{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *DDEClient) ValidHost(host string) bool {
+	wxHost := NewWxString(host)
+	defer wxHost.Free()
+	return cgo_wxDDEClient_ValidHost(o.Ptr(), wxHost.Ptr())
+}
+
+func (o *DDEClient) OnMakeConnection() unsafe.Pointer {
+	return cgo_wxDDEClient_OnMakeConnection(o.Ptr())
 }
 

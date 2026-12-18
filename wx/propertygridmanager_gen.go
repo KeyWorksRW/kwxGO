@@ -30,6 +30,48 @@ func (o *PropertyGridManager) InsertPageObject(index int, label string, bitmap u
 	return cgo_wxPropertyGridManager_InsertPageObject(o.Ptr(), index, wxLabel.Ptr(), bitmap, page)
 }
 
+func (o *PropertyGridManager) EnableCategories(enable bool) bool {
+	return cgo_wxPropertyGridManager_EnableCategories(o.Ptr(), enable)
+}
+
+func (o *PropertyGridManager) GetPageByLabel(name string) unsafe.Pointer {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	return cgo_wxPropertyGridManager_GetPageByLabel(o.Ptr(), wxName.Ptr())
+}
+
+func (o *PropertyGridManager) GetPageRoot(index int) unsafe.Pointer {
+	return cgo_wxPropertyGridManager_GetPageRoot(o.Ptr(), index)
+}
+
+func (o *PropertyGridManager) GetSelectedProperty() unsafe.Pointer {
+	return cgo_wxPropertyGridManager_GetSelectedProperty(o.Ptr())
+}
+
+func (o *PropertyGridManager) SetDescription(label string, content string) {
+	wxLabel := NewWxString(label)
+	defer wxLabel.Free()
+	wxContent := NewWxString(content)
+	defer wxContent.Free()
+	cgo_wxPropertyGridManager_SetDescription(o.Ptr(), wxLabel.Ptr(), wxContent.Ptr())
+}
+
+func (o *PropertyGridManager) SetPageSplitterLeft(page int, sub_props bool) {
+	cgo_wxPropertyGridManager_SetPageSplitterLeft(o.Ptr(), page, sub_props)
+}
+
+func (o *PropertyGridManager) SetPageSplitterPosition(page int, position int, column int) {
+	cgo_wxPropertyGridManager_SetPageSplitterPosition(o.Ptr(), page, position, column)
+}
+
+func (o *PropertyGridManager) SetSplitterLeft(sub_props bool, all_pages bool) {
+	cgo_wxPropertyGridManager_SetSplitterLeft(o.Ptr(), sub_props, all_pages)
+}
+
+func (o *PropertyGridManager) SetSplitterPosition(position int, column int) {
+	cgo_wxPropertyGridManager_SetSplitterPosition(o.Ptr(), position, column)
+}
+
 func NewPropertyGridManager(parent unsafe.Pointer, id int, x int, y int, width int, height int, style int) *PropertyGridManager {
 	ptr := cgo_wxPropertyGridManager_Create(parent, id, x, y, width, height, style)
 	if ptr == nil {

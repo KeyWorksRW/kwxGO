@@ -38,3 +38,8 @@ func NewDataViewIconTextRenderer(variantType string, mode int, align int) *DataV
 	return obj
 }
 
+func DataViewIconTextRenderer_GetDefaultType() string {
+	retPtr := cgo_wxDataViewIconTextRenderer_GetDefaultType()
+	return CStringToGoAndFree(retPtr)
+}
+

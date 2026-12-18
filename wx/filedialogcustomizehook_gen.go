@@ -2,7 +2,42 @@
 
 package wx
 
-import "unsafe"
+/*
+// Forward-declare the Go-exported dispatchers with the matching export attributes so CGo's
+// generated redeclaration in _cgo_export.h is identical and harmless.
+#if defined(_WIN32) || defined(__CYGWIN__)
+extern __declspec(dllexport) void kwxGoDispatchFileDialogCustomizeAdd(void *state, void *customizer);
+extern __declspec(dllexport) void kwxGoDispatchFileDialogCustomizeUpdate(void *state);
+extern __declspec(dllexport) void kwxGoDispatchFileDialogCustomizeTransfer(void *state);
+#else
+extern void __attribute__((visibility("default"))) kwxGoDispatchFileDialogCustomizeAdd(void *state, void *customizer);
+extern void __attribute__((visibility("default"))) kwxGoDispatchFileDialogCustomizeUpdate(void *state);
+extern void __attribute__((visibility("default"))) kwxGoDispatchFileDialogCustomizeTransfer(void *state);
+#endif
+
+// Addresses of the dispatchers as the C function pointers wxFileDialogCustomizeHook_Create()
+// expects; Go itself never forms a C function pointer.
+static void *kwxGoFileDialogCustomizeAddPointer(void)
+{
+    return (void *) kwxGoDispatchFileDialogCustomizeAdd;
+}
+
+static void *kwxGoFileDialogCustomizeUpdatePointer(void)
+{
+    return (void *) kwxGoDispatchFileDialogCustomizeUpdate;
+}
+
+static void *kwxGoFileDialogCustomizeTransferPointer(void)
+{
+    return (void *) kwxGoDispatchFileDialogCustomizeTransfer;
+}
+*/
+import "C"
+import (
+	"runtime/cgo"
+	"sync"
+	"unsafe"
+)
 
 type FileDialogCustomizeHook struct{ BaseObject }
 
@@ -18,20 +53,98 @@ func FileDialogCustomizeHookFromPtr(ptr unsafe.Pointer) *FileDialogCustomizeHook
 	return obj
 }
 
-func NewFileDialogCustomizeHook(pObject unsafe.Pointer, add_custom_controls_func unsafe.Pointer, update_custom_controls_func unsafe.Pointer, transfer_data_func unsafe.Pointer) *FileDialogCustomizeHook {
-	ptr := cgo_wxFileDialogCustomizeHook_Create(pObject, add_custom_controls_func, update_custom_controls_func, transfer_data_func)
+func (o *FileDialogCustomizeHook) Delete() {
+	if o.Borrowed() {
+		return
+	}
+	if value, ok := fileDialogCustomizeHookHandles.Load(o.Ptr()); ok {
+		fileDialogCustomizeHookHandles.Delete(o.Ptr())
+		value.(cgo.Handle).Delete()
+	}
+	cgo_wxFileDialogCustomizeHook_Delete(o.Ptr())
+}
+
+func (o *FileDialogCustomizeHook) TransferDataFromCustomControls() {
+	cgo_wxFileDialogCustomizeHook_TransferDataFromCustomControls(o.Ptr())
+}
+
+func (o *FileDialogCustomizeHook) UpdateCustomControls() {
+	cgo_wxFileDialogCustomizeHook_UpdateCustomControls(o.Ptr())
+}
+
+// FileDialogCustomizeAddHandler adds the hook's controls to the dialog. The
+// customizer, and every control it returns, is only valid for the duration of
+// the call, so keep the control pointers and never the customizer.
+type FileDialogCustomizeAddHandler func(customizer *FileDialogCustomize)
+
+// FileDialogCustomizeUpdateHandler is called when the dialog re-lays out the
+// custom controls and, on accept, when their data has to be read back.
+type FileDialogCustomizeUpdateHandler func()
+
+// fileDialogCustomizeHookState is what a dispatcher recovers from the hook's
+// opaque object pointer: the caller's Go callbacks.
+type fileDialogCustomizeHookState struct {
+	addControls    FileDialogCustomizeAddHandler
+	updateControls FileDialogCustomizeUpdateHandler
+	transferData   FileDialogCustomizeUpdateHandler
+}
+
+// fileDialogCustomizeHookHandles maps a hook's native pointer to the cgo handle
+// whose value is its fileDialogCustomizeHookState. Delete drops both.
+var fileDialogCustomizeHookHandles sync.Map
+
+// NewFileDialogCustomizeHook creates a hook that calls the given Go functions: addControls
+// when the dialog asks the hook to add its controls, updateControls when it
+// re-lays them out, and transferData when the dialog is accepted. A nil function
+// is skipped. Pass the hook to SetCustomizeHook; Delete() releases the native hook
+// and this registration.
+func NewFileDialogCustomizeHook(addControls FileDialogCustomizeAddHandler, updateControls FileDialogCustomizeUpdateHandler, transferData FileDialogCustomizeUpdateHandler) *FileDialogCustomizeHook {
+	state := &fileDialogCustomizeHookState{addControls: addControls, updateControls: updateControls, transferData: transferData}
+	handle := cgo.NewHandle(state)
+	ptr := cgo_wxFileDialogCustomizeHook_Create(unsafe.Pointer(uintptr(handle)), C.kwxGoFileDialogCustomizeAddPointer(), C.kwxGoFileDialogCustomizeUpdatePointer(), C.kwxGoFileDialogCustomizeTransferPointer())
 	if ptr == nil {
+		handle.Delete()
 		return nil
 	}
+	fileDialogCustomizeHookHandles.Store(ptr, handle)
 	obj := &FileDialogCustomizeHook{}
 	obj.SetPtr(ptr)
 	return obj
 }
 
-func (o *FileDialogCustomizeHook) Delete() {
-	if o.Borrowed() {
+//export kwxGoDispatchFileDialogCustomizeAdd
+func kwxGoDispatchFileDialogCustomizeAdd(state unsafe.Pointer, customizer unsafe.Pointer) {
+	if state == nil || customizer == nil {
 		return
 	}
-	cgo_wxFileDialogCustomizeHook_Delete(o.Ptr())
+	registration, ok := cgo.Handle(uintptr(state)).Value().(*fileDialogCustomizeHookState)
+	if !ok || registration.addControls == nil {
+		return
+	}
+	registration.addControls(FileDialogCustomizeFromPtr(customizer))
+}
+
+//export kwxGoDispatchFileDialogCustomizeUpdate
+func kwxGoDispatchFileDialogCustomizeUpdate(state unsafe.Pointer) {
+	if state == nil {
+		return
+	}
+	registration, ok := cgo.Handle(uintptr(state)).Value().(*fileDialogCustomizeHookState)
+	if !ok || registration.updateControls == nil {
+		return
+	}
+	registration.updateControls()
+}
+
+//export kwxGoDispatchFileDialogCustomizeTransfer
+func kwxGoDispatchFileDialogCustomizeTransfer(state unsafe.Pointer) {
+	if state == nil {
+		return
+	}
+	registration, ok := cgo.Handle(uintptr(state)).Value().(*fileDialogCustomizeHookState)
+	if !ok || registration.transferData == nil {
+		return
+	}
+	registration.transferData()
 }
 

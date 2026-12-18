@@ -196,3 +196,91 @@ func (o *MouseEvent) ShiftDown() bool {
 	return cgo_wxMouseEvent_ShiftDown(o.Ptr())
 }
 
+func (o *MouseEvent) GetPositionLong(x unsafe.Pointer, y unsafe.Pointer) {
+	cgo_wxMouseEvent_GetPositionLong(o.Ptr(), x, y)
+}
+
+func (o *MouseEvent) CmdDown() bool {
+	return cgo_wxMouseEvent_CmdDown(o.Ptr())
+}
+
+func (o *MouseEvent) GetClickCount() int {
+	return cgo_wxMouseEvent_GetClickCount(o.Ptr())
+}
+
+func (o *MouseEvent) GetColumnsPerAction() int {
+	return cgo_wxMouseEvent_GetColumnsPerAction(o.Ptr())
+}
+
+func (o *MouseEvent) GetLinesPerAction() int {
+	return cgo_wxMouseEvent_GetLinesPerAction(o.Ptr())
+}
+
+func (o *MouseEvent) GetMagnification() float32 {
+	return cgo_wxMouseEvent_GetMagnification(o.Ptr())
+}
+
+func (o *MouseEvent) HasAnyModifiers() bool {
+	return cgo_wxMouseEvent_HasAnyModifiers(o.Ptr())
+}
+
+func (o *MouseEvent) HasModifiers() bool {
+	return cgo_wxMouseEvent_HasModifiers(o.Ptr())
+}
+
+func (o *MouseEvent) IsPageScroll() bool {
+	return cgo_wxMouseEvent_IsPageScroll(o.Ptr())
+}
+
+func (o *MouseEvent) IsSynthesized() bool {
+	return cgo_wxMouseEvent_IsSynthesized(o.Ptr())
+}
+
+func (o *MouseEvent) Magnify() bool {
+	return cgo_wxMouseEvent_Magnify(o.Ptr())
+}
+
+func (o *MouseEvent) RawControlDown() bool {
+	return cgo_wxMouseEvent_RawControlDown(o.Ptr())
+}
+
+func (o *MouseEvent) SetAltDown(down bool) {
+	cgo_wxMouseEvent_SetAltDown(o.Ptr(), down)
+}
+
+func (o *MouseEvent) SetAux1Down(down bool) {
+	cgo_wxMouseEvent_SetAux1Down(o.Ptr(), down)
+}
+
+func (o *MouseEvent) SetAux2Down(down bool) {
+	cgo_wxMouseEvent_SetAux2Down(o.Ptr(), down)
+}
+
+func (o *MouseEvent) SetControlDown(down bool) {
+	cgo_wxMouseEvent_SetControlDown(o.Ptr(), down)
+}
+
+func (o *MouseEvent) SetLeftDown(down bool) {
+	cgo_wxMouseEvent_SetLeftDown(o.Ptr(), down)
+}
+
+func (o *MouseEvent) SetMetaDown(down bool) {
+	cgo_wxMouseEvent_SetMetaDown(o.Ptr(), down)
+}
+
+func (o *MouseEvent) SetMiddleDown(down bool) {
+	cgo_wxMouseEvent_SetMiddleDown(o.Ptr(), down)
+}
+
+func (o *MouseEvent) SetRawControlDown(down bool) {
+	cgo_wxMouseEvent_SetRawControlDown(o.Ptr(), down)
+}
+
+func (o *MouseEvent) SetRightDown(down bool) {
+	cgo_wxMouseEvent_SetRightDown(o.Ptr(), down)
+}
+
+func (o *MouseEvent) SetShiftDown(down bool) {
+	cgo_wxMouseEvent_SetShiftDown(o.Ptr(), down)
+}
+

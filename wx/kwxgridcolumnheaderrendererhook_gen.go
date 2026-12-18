@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type KwxGridColumnHeaderRendererHook struct{ BaseObject }
+type KwxGridColumnHeaderRendererHook struct{ GridColumnHeaderRenderer }
 
 // KwxGridColumnHeaderRendererHookFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.

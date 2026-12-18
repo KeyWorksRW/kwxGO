@@ -49,7 +49,7 @@ func (o *TempFileOutputStream) Close() bool {
 	return cgo_wxTempFileOutputStream_Close(o.Ptr())
 }
 
-func (o *TempFileOutputStream) GetLength() int {
+func (o *TempFileOutputStream) GetLength() int64 {
 	return cgo_wxTempFileOutputStream_GetLength(o.Ptr())
 }
 

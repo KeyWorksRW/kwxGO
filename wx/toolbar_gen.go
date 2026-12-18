@@ -57,8 +57,22 @@ func (o *ToolBar) SetRows(nRows int) {
 	cgo_wxToolBar_SetRows(o.Ptr(), nRows)
 }
 
-func (o *ToolBar) AddControl(ctrl unsafe.Pointer) bool {
-	return cgo_wxToolBar_AddControl(o.Ptr(), ctrl)
+func (o *ToolBar) OnLeftClick(toolid int, toggleDown bool) bool {
+	return cgo_wxToolBar_OnLeftClick(o.Ptr(), toolid, toggleDown)
+}
+
+func (o *ToolBar) OnRightClick(toolid int, x int, y int) {
+	cgo_wxToolBar_OnRightClick(o.Ptr(), toolid, x, y)
+}
+
+func (o *ToolBar) OnMouseEnter(toolid int) {
+	cgo_wxToolBar_OnMouseEnter(o.Ptr(), toolid)
+}
+
+func (o *ToolBar) AddControl(ctrl unsafe.Pointer, label string) unsafe.Pointer {
+	wxLabel := NewWxString(label)
+	defer wxLabel.Free()
+	return cgo_wxToolBar_AddControl(o.Ptr(), ctrl, wxLabel.Ptr())
 }
 
 func (o *ToolBar) AddSeparator() unsafe.Pointer {
@@ -75,6 +89,16 @@ func (o *ToolBar) AddTool(toolid int, label string, bitmap unsafe.Pointer, bmpDi
 	return cgo_wxToolBar_AddTool(o.Ptr(), toolid, wxLabel.Ptr(), bitmap, bmpDisabled, kind, wxShortHelp.Ptr(), wxLongHelp.Ptr(), data)
 }
 
+func (o *ToolBar) AddToolBundle(toolid int, label string, bitmap unsafe.Pointer, bmpDisabled unsafe.Pointer, kind int, shortHelp string, longHelp string, data unsafe.Pointer) unsafe.Pointer {
+	wxLabel := NewWxString(label)
+	defer wxLabel.Free()
+	wxShortHelp := NewWxString(shortHelp)
+	defer wxShortHelp.Free()
+	wxLongHelp := NewWxString(longHelp)
+	defer wxLongHelp.Free()
+	return cgo_wxToolBar_AddToolBundle(o.Ptr(), toolid, wxLabel.Ptr(), bitmap, bmpDisabled, kind, wxShortHelp.Ptr(), wxLongHelp.Ptr(), data)
+}
+
 func NewToolBar(parent unsafe.Pointer, id int, left int, top int, width int, height int, style int) *ToolBar {
 	ptr := cgo_wxToolBar_Create(parent, id, left, top, width, height, style)
 	if ptr == nil {
@@ -89,11 +113,16 @@ func (o *ToolBar) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxToolBar_Delete(o.Ptr())
 }
 
 func (o *ToolBar) DeleteTool(id int) bool {
 	return cgo_wxToolBar_DeleteTool(o.Ptr(), id)
+}
+
+func (o *ToolBar) DeleteDetachedTool(tool unsafe.Pointer) {
+	cgo_wxToolBar_DeleteDetachedTool(o.Ptr(), tool)
 }
 
 func (o *ToolBar) DeleteToolByPos(pos int) bool {
@@ -104,9 +133,9 @@ func (o *ToolBar) EnableTool(id int, enable bool) {
 	cgo_wxToolBar_EnableTool(o.Ptr(), id, enable)
 }
 
-func (o *ToolBar) GetMargins() Point {
+func (o *ToolBar) GetMargins() Size {
 	retPtr := cgo_wxToolBar_GetMargins(o.Ptr())
-	return pointFromPtr(retPtr)
+	return sizeFromPtr(retPtr)
 }
 
 func (o *ToolBar) GetToolBitmapSize() Size {
@@ -159,6 +188,10 @@ func (o *ToolBar) Realize() bool {
 
 func (o *ToolBar) RemoveTool(id int) unsafe.Pointer {
 	return cgo_wxToolBar_RemoveTool(o.Ptr(), id)
+}
+
+func (o *ToolBar) AddDetachedTool(tool unsafe.Pointer) unsafe.Pointer {
+	return cgo_wxToolBar_AddDetachedTool(o.Ptr(), tool)
 }
 
 func (o *ToolBar) SetMargins(x int, y int) {

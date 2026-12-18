@@ -34,6 +34,7 @@ func (o *Sound) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxSound_Delete(o.Ptr())
 }
 

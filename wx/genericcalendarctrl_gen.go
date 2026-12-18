@@ -48,3 +48,11 @@ func (o *GenericCalendarCtrl) SetUpperDateLimit(date unsafe.Pointer) bool {
 	return cgo_wxGenericCalendarCtrl_SetUpperDateLimit(o.Ptr(), date)
 }
 
+func (o *GenericCalendarCtrl) GetMonthControl() unsafe.Pointer {
+	return cgo_wxGenericCalendarCtrl_GetMonthControl(o.Ptr())
+}
+
+func (o *GenericCalendarCtrl) GetYearControl() unsafe.Pointer {
+	return cgo_wxGenericCalendarCtrl_GetYearControl(o.Ptr())
+}
+

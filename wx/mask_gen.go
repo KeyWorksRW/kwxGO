@@ -38,3 +38,13 @@ func NewMaskColoured(bitmap unsafe.Pointer, colour unsafe.Pointer) *Mask {
 	return obj
 }
 
+func (o *Mask) GetBitmap() *Bitmap {
+	ptr := cgo_wxMask_GetBitmap(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
+}
+

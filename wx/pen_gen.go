@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type Pen struct{ BaseObject }
+type Pen struct{ GDIObject }
 
 // PenFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -135,5 +135,21 @@ func (o *Pen) SetStyle(style int) {
 
 func (o *Pen) SetWidth(width int) {
 	cgo_wxPen_SetWidth(o.Ptr(), width)
+}
+
+func (o *Pen) GetQuality() int {
+	return cgo_wxPen_GetQuality(o.Ptr())
+}
+
+func (o *Pen) GetDashCount() int {
+	return cgo_wxPen_GetDashCount(o.Ptr())
+}
+
+func (o *Pen) IsTransparent() bool {
+	return cgo_wxPen_IsTransparent(o.Ptr())
+}
+
+func (o *Pen) IsNonTransparent() bool {
+	return cgo_wxPen_IsNonTransparent(o.Ptr())
 }
 

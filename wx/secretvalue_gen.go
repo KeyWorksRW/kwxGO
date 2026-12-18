@@ -66,3 +66,7 @@ func (o *SecretValue) GetAsString() string {
 	return WxStringToGoAndFree(retPtr)
 }
 
+func SecretValue_Wipe(size int, data unsafe.Pointer) {
+	cgo_wxSecretValue_Wipe(size, data)
+}
+

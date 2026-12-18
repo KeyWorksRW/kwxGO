@@ -77,3 +77,31 @@ func (o *AuiTabArt) SetSizingInfo(width int, height int, tab_count int) {
 	cgo_wxAuiTabArt_SetSizingInfo(o.Ptr(), width, height, tab_count)
 }
 
+func (o *AuiTabArt) GetNormalFont() *Font {
+	ptr := cgo_wxAuiTabArt_GetNormalFont(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Font{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *AuiTabArt) GetSelectedFont() *Font {
+	ptr := cgo_wxAuiTabArt_GetSelectedFont(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Font{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *AuiTabArt) UpdateColoursFromSystem() {
+	cgo_wxAuiTabArt_UpdateColoursFromSystem(o.Ptr())
+}
+
+func (o *AuiTabArt) UpdateDpi() {
+	cgo_wxAuiTabArt_UpdateDpi(o.Ptr())
+}
+

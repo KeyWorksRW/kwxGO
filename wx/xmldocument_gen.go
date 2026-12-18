@@ -160,3 +160,52 @@ func (o *XmlDocument) IsOk() bool {
 	return cgo_wxXmlDocument_IsOk(o.Ptr())
 }
 
+func (o *XmlDocument) GetDoctypeRootName() string {
+	retPtr := cgo_wxXmlDocument_GetDoctypeRootName(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *XmlDocument) GetDoctypeSystemId() string {
+	retPtr := cgo_wxXmlDocument_GetDoctypeSystemId(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *XmlDocument) GetDoctypePublicId() string {
+	retPtr := cgo_wxXmlDocument_GetDoctypePublicId(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *XmlDocument) GetDoctypeString() string {
+	retPtr := cgo_wxXmlDocument_GetDoctypeString(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *XmlDocument) GetEOL() string {
+	retPtr := cgo_wxXmlDocument_GetEOL(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *XmlDocument) DetachDocumentNode() *XmlNode {
+	ptr := cgo_wxXmlDocument_DetachDocumentNode(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &XmlNode{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *XmlDocument) UnShare() {
+	cgo_wxXmlDocument_UnShare(o.Ptr())
+}
+
+func XmlDocument_GetLibraryVersionInfo() *VersionInfo {
+	ptr := cgo_wxXmlDocument_GetLibraryVersionInfo()
+	if ptr == nil {
+		return nil
+	}
+	obj := &VersionInfo{}
+	obj.SetPtr(ptr)
+	return obj
+}
+

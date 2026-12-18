@@ -91,8 +91,14 @@ func (o *PropertyGrid) GetLabelEditor() unsafe.Pointer {
 	return cgo_wxPropertyGrid_GetLabelEditor(o.Ptr())
 }
 
-func (o *PropertyGrid) GetValidationInfo() unsafe.Pointer {
-	return cgo_wxPropertyGrid_GetValidationInfo(o.Ptr())
+func (o *PropertyGrid) GetValidationInfo() *PGValidationInfo {
+	ptr := cgo_wxPropertyGrid_GetValidationInfo(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &PGValidationInfo{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *PropertyGrid) GetImageSize(property unsafe.Pointer, item int) Size {
@@ -115,48 +121,114 @@ func (o *PropertyGrid) FitColumns() Size {
 	return sizeFromPtr(retPtr)
 }
 
-func (o *PropertyGrid) GetCaptionFont() unsafe.Pointer {
-	return cgo_wxPropertyGrid_GetCaptionFont(o.Ptr())
+func (o *PropertyGrid) GetCaptionFont() *Font {
+	ptr := cgo_wxPropertyGrid_GetCaptionFont(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Font{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *PropertyGrid) GetCaptionBackgroundColour() unsafe.Pointer {
-	return cgo_wxPropertyGrid_GetCaptionBackgroundColour(o.Ptr())
+func (o *PropertyGrid) GetCaptionBackgroundColour() *Colour {
+	ptr := cgo_wxPropertyGrid_GetCaptionBackgroundColour(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *PropertyGrid) GetCaptionForegroundColour() unsafe.Pointer {
-	return cgo_wxPropertyGrid_GetCaptionForegroundColour(o.Ptr())
+func (o *PropertyGrid) GetCaptionForegroundColour() *Colour {
+	ptr := cgo_wxPropertyGrid_GetCaptionForegroundColour(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *PropertyGrid) GetCellBackgroundColour() unsafe.Pointer {
-	return cgo_wxPropertyGrid_GetCellBackgroundColour(o.Ptr())
+func (o *PropertyGrid) GetCellBackgroundColour() *Colour {
+	ptr := cgo_wxPropertyGrid_GetCellBackgroundColour(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *PropertyGrid) GetCellDisabledTextColour() unsafe.Pointer {
-	return cgo_wxPropertyGrid_GetCellDisabledTextColour(o.Ptr())
+func (o *PropertyGrid) GetCellDisabledTextColour() *Colour {
+	ptr := cgo_wxPropertyGrid_GetCellDisabledTextColour(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *PropertyGrid) GetCellTextColour() unsafe.Pointer {
-	return cgo_wxPropertyGrid_GetCellTextColour(o.Ptr())
+func (o *PropertyGrid) GetCellTextColour() *Colour {
+	ptr := cgo_wxPropertyGrid_GetCellTextColour(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *PropertyGrid) GetEmptySpaceColour() unsafe.Pointer {
-	return cgo_wxPropertyGrid_GetEmptySpaceColour(o.Ptr())
+func (o *PropertyGrid) GetEmptySpaceColour() *Colour {
+	ptr := cgo_wxPropertyGrid_GetEmptySpaceColour(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *PropertyGrid) GetLineColour() unsafe.Pointer {
-	return cgo_wxPropertyGrid_GetLineColour(o.Ptr())
+func (o *PropertyGrid) GetLineColour() *Colour {
+	ptr := cgo_wxPropertyGrid_GetLineColour(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *PropertyGrid) GetMarginColour() unsafe.Pointer {
-	return cgo_wxPropertyGrid_GetMarginColour(o.Ptr())
+func (o *PropertyGrid) GetMarginColour() *Colour {
+	ptr := cgo_wxPropertyGrid_GetMarginColour(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *PropertyGrid) GetSelectionBackgroundColour() unsafe.Pointer {
-	return cgo_wxPropertyGrid_GetSelectionBackgroundColour(o.Ptr())
+func (o *PropertyGrid) GetSelectionBackgroundColour() *Colour {
+	ptr := cgo_wxPropertyGrid_GetSelectionBackgroundColour(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *PropertyGrid) GetSelectionForegroundColour() unsafe.Pointer {
-	return cgo_wxPropertyGrid_GetSelectionForegroundColour(o.Ptr())
+func (o *PropertyGrid) GetSelectionForegroundColour() *Colour {
+	ptr := cgo_wxPropertyGrid_GetSelectionForegroundColour(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *PropertyGrid) SetCaptionBackgroundColour(colour unsafe.Pointer) {
@@ -199,16 +271,34 @@ func (o *PropertyGrid) SetSelectionTextColour(colour unsafe.Pointer) {
 	cgo_wxPropertyGrid_SetSelectionTextColour(o.Ptr(), colour)
 }
 
-func (o *PropertyGrid) GetPropertyDefaultCell() unsafe.Pointer {
-	return cgo_wxPropertyGrid_GetPropertyDefaultCell(o.Ptr())
+func (o *PropertyGrid) GetPropertyDefaultCell() *PGCell {
+	ptr := cgo_wxPropertyGrid_GetPropertyDefaultCell(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &PGCell{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *PropertyGrid) GetCategoryDefaultCell() unsafe.Pointer {
-	return cgo_wxPropertyGrid_GetCategoryDefaultCell(o.Ptr())
+func (o *PropertyGrid) GetCategoryDefaultCell() *PGCell {
+	ptr := cgo_wxPropertyGrid_GetCategoryDefaultCell(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &PGCell{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *PropertyGrid) GetUnspecifiedValueAppearance() unsafe.Pointer {
-	return cgo_wxPropertyGrid_GetUnspecifiedValueAppearance(o.Ptr())
+func (o *PropertyGrid) GetUnspecifiedValueAppearance() *PGCell {
+	ptr := cgo_wxPropertyGrid_GetUnspecifiedValueAppearance(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &PGCell{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *PropertyGrid) SetUnspecifiedValueAppearance(cell unsafe.Pointer) {
@@ -343,8 +433,82 @@ func (o *PropertyGrid) SetFont(font unsafe.Pointer) bool {
 	return cgo_wxPropertyGrid_SetFont(o.Ptr(), font)
 }
 
-func (o *PropertyGrid) GetPropertyValue(id unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxPropertyGrid_GetPropertyValue(o.Ptr(), id)
+func PropertyGrid_AutoGetTranslation(enable bool) {
+	cgo_wxPropertyGrid_AutoGetTranslation(enable)
+}
+
+func PropertyGrid_ExpandEscapeSequences(dest string, source string) string {
+	wxDest := NewWxString(dest)
+	defer wxDest.Free()
+	wxSource := NewWxString(source)
+	defer wxSource.Free()
+	retPtr := cgo_wxPropertyGrid_ExpandEscapeSequences(wxDest.Ptr(), wxSource.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func PropertyGrid_IsSmallScreen() bool {
+	return cgo_wxPropertyGrid_IsSmallScreen()
+}
+
+func (o *PropertyGrid) EnableSystemTheme(enable bool) {
+	cgo_wxPropertyGrid_EnableSystemTheme(o.Ptr(), enable)
+}
+
+func (o *PropertyGrid) IsSystemThemeDisabled() bool {
+	return cgo_wxPropertyGrid_IsSystemThemeDisabled(o.Ptr())
+}
+
+func (o *PropertyGrid) GetCommonValueCount() uint {
+	return cgo_wxPropertyGrid_GetCommonValueCount(o.Ptr())
+}
+
+func (o *PropertyGrid) GetCommonValueLabel(index uint) string {
+	retPtr := cgo_wxPropertyGrid_GetCommonValueLabel(o.Ptr(), index)
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *PropertyGrid) GetItemAtY(y int) unsafe.Pointer {
+	return cgo_wxPropertyGrid_GetItemAtY(o.Ptr(), y)
+}
+
+func (o *PropertyGrid) GetPrimaryEditor() unsafe.Pointer {
+	return cgo_wxPropertyGrid_GetPrimaryEditor(o.Ptr())
+}
+
+func (o *PropertyGrid) GetUnspecifiedCommonValue() int {
+	return cgo_wxPropertyGrid_GetUnspecifiedCommonValue(o.Ptr())
+}
+
+func (o *PropertyGrid) SetUnspecifiedCommonValue(index int) {
+	cgo_wxPropertyGrid_SetUnspecifiedCommonValue(o.Ptr(), index)
+}
+
+func (o *PropertyGrid) SetCurControlBoldFont() {
+	cgo_wxPropertyGrid_SetCurControlBoldFont(o.Ptr())
+}
+
+func (o *PropertyGrid) SetupTextCtrlValue(text string) {
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	cgo_wxPropertyGrid_SetupTextCtrlValue(o.Ptr(), wxText.Ptr())
+}
+
+func (o *PropertyGrid) WasValueChangedInEvent() bool {
+	return cgo_wxPropertyGrid_WasValueChangedInEvent(o.Ptr())
+}
+
+func (o *PropertyGrid) GetStatusBar() unsafe.Pointer {
+	return cgo_wxPropertyGrid_GetStatusBar(o.Ptr())
+}
+
+func (o *PropertyGrid) GetPropertyValue(id unsafe.Pointer) *Variant {
+	ptr := cgo_wxPropertyGrid_GetPropertyValue(o.Ptr(), id)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Variant{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *PropertyGrid) SetPropertyValue(id unsafe.Pointer, value unsafe.Pointer) {
@@ -370,8 +534,14 @@ func (o *PropertyGrid) IsPropertyModified(id unsafe.Pointer) bool {
 	return cgo_wxPropertyGrid_IsPropertyModified(o.Ptr(), id)
 }
 
-func (o *PropertyGrid) GetUncommittedPropertyValue() unsafe.Pointer {
-	return cgo_wxPropertyGrid_GetUncommittedPropertyValue(o.Ptr())
+func (o *PropertyGrid) GetUncommittedPropertyValue() *Variant {
+	ptr := cgo_wxPropertyGrid_GetUncommittedPropertyValue(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Variant{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *PropertyGrid) Append(prop unsafe.Pointer) unsafe.Pointer {

@@ -49,3 +49,23 @@ func (o *PreferencesPage) SetOnGetIconResult(bundle unsafe.Pointer) {
 	cgo_wxPreferencesPage_SetOnGetIconResult(o.Ptr(), bundle)
 }
 
+func (o *PreferencesPage) GetIcon() *BitmapBundle {
+	ptr := cgo_wxPreferencesPage_GetIcon(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &BitmapBundle{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *PreferencesPage) GetLargeIcon() *Bitmap {
+	ptr := cgo_wxPreferencesPage_GetLargeIcon(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
+}
+

@@ -38,3 +38,8 @@ func NewDataViewBitmapRenderer(variantType string, mode int, align int) *DataVie
 	return obj
 }
 
+func DataViewBitmapRenderer_GetDefaultType() string {
+	retPtr := cgo_wxDataViewBitmapRenderer_GetDefaultType()
+	return CStringToGoAndFree(retPtr)
+}
+

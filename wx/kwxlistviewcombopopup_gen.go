@@ -38,3 +38,78 @@ func (o *KwxListViewComboPopup) GetItemCount() int {
 	return cgo_kwxListViewComboPopup_GetItemCount(o.Ptr())
 }
 
+func (o *KwxListViewComboPopup) Init() {
+	cgo_wxComboPopup_Init(o.Ptr())
+}
+
+func (o *KwxListViewComboPopup) DestroyPopup() {
+	cgo_wxComboPopup_DestroyPopup(o.Ptr())
+}
+
+func (o *KwxListViewComboPopup) GetControl() unsafe.Pointer {
+	return cgo_wxComboPopup_GetControl(o.Ptr())
+}
+
+func (o *KwxListViewComboPopup) OnPopup() {
+	cgo_wxComboPopup_OnPopup(o.Ptr())
+}
+
+func (o *KwxListViewComboPopup) OnDismiss() {
+	cgo_wxComboPopup_OnDismiss(o.Ptr())
+}
+
+func (o *KwxListViewComboPopup) SetStringValue(value string) {
+	wxValue := NewWxString(value)
+	defer wxValue.Free()
+	cgo_wxComboPopup_SetStringValue(o.Ptr(), wxValue.Ptr())
+}
+
+func (o *KwxListViewComboPopup) GetStringValue() string {
+	retPtr := cgo_wxComboPopup_GetStringValue(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *KwxListViewComboPopup) FindItem(item string, trueItem string) bool {
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	wxTrueItem := NewWxString(trueItem)
+	defer wxTrueItem.Free()
+	return cgo_wxComboPopup_FindItem(o.Ptr(), wxItem.Ptr(), wxTrueItem.Ptr())
+}
+
+func (o *KwxListViewComboPopup) PaintComboControl(dc unsafe.Pointer, x int, y int, width int, height int) {
+	cgo_wxComboPopup_PaintComboControl(o.Ptr(), dc, x, y, width, height)
+}
+
+func (o *KwxListViewComboPopup) OnComboKeyEvent(event unsafe.Pointer) {
+	cgo_wxComboPopup_OnComboKeyEvent(o.Ptr(), event)
+}
+
+func (o *KwxListViewComboPopup) OnComboCharEvent(event unsafe.Pointer) {
+	cgo_wxComboPopup_OnComboCharEvent(o.Ptr(), event)
+}
+
+func (o *KwxListViewComboPopup) OnComboDoubleClick() {
+	cgo_wxComboPopup_OnComboDoubleClick(o.Ptr())
+}
+
+func (o *KwxListViewComboPopup) GetAdjustedSize(minWidth int, prefHeight int, maxHeight int, width unsafe.Pointer, height unsafe.Pointer) {
+	cgo_wxComboPopup_GetAdjustedSize(o.Ptr(), minWidth, prefHeight, maxHeight, width, height)
+}
+
+func (o *KwxListViewComboPopup) LazyCreate() bool {
+	return cgo_wxComboPopup_LazyCreate(o.Ptr())
+}
+
+func (o *KwxListViewComboPopup) Dismiss() {
+	cgo_wxComboPopup_Dismiss(o.Ptr())
+}
+
+func (o *KwxListViewComboPopup) IsCreated() bool {
+	return cgo_wxComboPopup_IsCreated(o.Ptr())
+}
+
+func (o *KwxListViewComboPopup) GetComboCtrl() unsafe.Pointer {
+	return cgo_wxComboPopup_GetComboCtrl(o.Ptr())
+}
+

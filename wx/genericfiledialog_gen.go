@@ -120,6 +120,44 @@ func (o *GenericFileDialog) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxGenericFileDialog_Delete(o.Ptr())
+}
+
+func (o *GenericFileDialog) GetExtraControl() unsafe.Pointer {
+	return cgo_wxGenericFileDialog_GetExtraControl(o.Ptr())
+}
+
+func (o *GenericFileDialog) HasFdFlag(flag int) bool {
+	return cgo_wxGenericFileDialog_HasFdFlag(o.Ptr(), flag)
+}
+
+func (o *GenericFileDialog) SetFilterIndexFromExt(ext string) {
+	wxExt := NewWxString(ext)
+	defer wxExt.Free()
+	cgo_wxGenericFileDialog_SetFilterIndexFromExt(o.Ptr(), wxExt.Ptr())
+}
+
+func GenericFileDialog_AppendExtension(filePath string, extensionList string) string {
+	wxFilePath := NewWxString(filePath)
+	defer wxFilePath.Free()
+	wxExtensionList := NewWxString(extensionList)
+	defer wxExtensionList.Free()
+	retPtr := cgo_wxGenericFileDialog_AppendExtension(wxFilePath.Ptr(), wxExtensionList.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *GenericFileDialog) AddShortcut(directory string, flags int) bool {
+	wxDirectory := NewWxString(directory)
+	defer wxDirectory.Free()
+	return cgo_wxGenericFileDialog_AddShortcut(o.Ptr(), wxDirectory.Ptr(), flags)
+}
+
+func (o *GenericFileDialog) GetCurrentlySelectedFilterIndex() int {
+	return cgo_wxGenericFileDialog_GetCurrentlySelectedFilterIndex(o.Ptr())
+}
+
+func (o *GenericFileDialog) SupportsExtraControl() bool {
+	return cgo_wxGenericFileDialog_SupportsExtraControl(o.Ptr())
 }
 

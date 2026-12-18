@@ -34,3 +34,11 @@ func (o *ScrollWinEvent) SetPosition(pos int) {
 	cgo_wxScrollWinEvent_SetPosition(o.Ptr(), pos)
 }
 
+func (o *ScrollWinEvent) GetPixelOffset() int {
+	return cgo_wxScrollWinEvent_GetPixelOffset(o.Ptr())
+}
+
+func (o *ScrollWinEvent) SetPixelOffset(pixelOffset int) {
+	cgo_wxScrollWinEvent_SetPixelOffset(o.Ptr(), pixelOffset)
+}
+

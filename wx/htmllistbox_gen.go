@@ -46,3 +46,88 @@ func (o *HtmlListBox) SetOnGetSelectedTextColour(pFunction unsafe.Pointer) {
 	cgo_wxHtmlListBox_SetOnGetSelectedTextColour(o.Ptr(), pFunction)
 }
 
+func (o *HtmlListBox) CalcScrolledPosition(coord int) int {
+	return cgo_wxHtmlListBox_CalcScrolledPosition(o.Ptr(), coord)
+}
+
+func (o *HtmlListBox) CalcUnscrolledPosition(coord int) int {
+	return cgo_wxHtmlListBox_CalcUnscrolledPosition(o.Ptr(), coord)
+}
+
+func (o *HtmlListBox) DisableKeyboardScrolling() {
+	cgo_wxHtmlListBox_DisableKeyboardScrolling(o.Ptr())
+}
+
+func (o *HtmlListBox) EnablePhysicalScrolling(scrolling bool) {
+	cgo_wxHtmlListBox_EnablePhysicalScrolling(o.Ptr(), scrolling)
+}
+
+func (o *HtmlListBox) GetCurrent() int {
+	return cgo_wxHtmlListBox_GetCurrent(o.Ptr())
+}
+
+func (o *HtmlListBox) SetCurrent(current int) {
+	cgo_wxHtmlListBox_SetCurrent(o.Ptr(), current)
+}
+
+func (o *HtmlListBox) GetMargins() Point {
+	retPtr := cgo_wxHtmlListBox_GetMargins(o.Ptr())
+	return pointFromPtr(retPtr)
+}
+
+func (o *HtmlListBox) GetTargetWindow() unsafe.Pointer {
+	return cgo_wxHtmlListBox_GetTargetWindow(o.Ptr())
+}
+
+func (o *HtmlListBox) IsVisible(unit int) bool {
+	return cgo_wxHtmlListBox_IsVisible(o.Ptr(), unit)
+}
+
+func (o *HtmlListBox) RefreshSelected() {
+	cgo_wxHtmlListBox_RefreshSelected(o.Ptr())
+}
+
+func (o *HtmlListBox) RemoveScrollbar() {
+	cgo_wxHtmlListBox_RemoveScrollbar(o.Ptr())
+}
+
+func (o *HtmlListBox) GetRowCount() int {
+	return cgo_wxHtmlListBox_GetRowCount(o.Ptr())
+}
+
+func (o *HtmlListBox) SetRowCount(rowCount int) {
+	cgo_wxHtmlListBox_SetRowCount(o.Ptr(), rowCount)
+}
+
+func (o *HtmlListBox) GetVisibleBegin() int {
+	return cgo_wxHtmlListBox_GetVisibleBegin(o.Ptr())
+}
+
+func (o *HtmlListBox) GetVisibleEnd() int {
+	return cgo_wxHtmlListBox_GetVisibleEnd(o.Ptr())
+}
+
+func (o *HtmlListBox) GetVisibleRowsBegin() int {
+	return cgo_wxHtmlListBox_GetVisibleRowsBegin(o.Ptr())
+}
+
+func (o *HtmlListBox) GetVisibleRowsEnd() int {
+	return cgo_wxHtmlListBox_GetVisibleRowsEnd(o.Ptr())
+}
+
+func (o *HtmlListBox) IsRowVisible(row int) bool {
+	return cgo_wxHtmlListBox_IsRowVisible(o.Ptr(), row)
+}
+
+func (o *HtmlListBox) ScrollToRow(row int) bool {
+	return cgo_wxHtmlListBox_ScrollToRow(o.Ptr(), row)
+}
+
+func (o *HtmlListBox) ScrollRows(rows int) bool {
+	return cgo_wxHtmlListBox_ScrollRows(o.Ptr(), rows)
+}
+
+func (o *HtmlListBox) ScrollRowPages(pages int) bool {
+	return cgo_wxHtmlListBox_ScrollRowPages(o.Ptr(), pages)
+}
+

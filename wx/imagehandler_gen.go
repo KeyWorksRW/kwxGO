@@ -81,3 +81,7 @@ func (o *ImageHandler) SaveFile(image unsafe.Pointer, stream unsafe.Pointer, ver
 	return cgo_wxImageHandler_SaveFile(o.Ptr(), image, stream, verbose)
 }
 
+func (o *ImageHandler) GetAltExtensions() unsafe.Pointer {
+	return cgo_wxImageHandler_GetAltExtensions(o.Ptr())
+}
+

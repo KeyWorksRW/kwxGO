@@ -64,6 +64,10 @@ func (o *Printout) IsPreview() bool {
 	return cgo_wxPrintout_IsPreview(o.Ptr())
 }
 
+func (o *Printout) OnBeginDocument(startPage int, endPage int) bool {
+	return cgo_wxPrintout_OnBeginDocument(o.Ptr(), startPage, endPage)
+}
+
 func Printout_SetDC(pObject unsafe.Pointer, dc unsafe.Pointer) {
 	cgo_wxPrintout_SetDC(pObject, dc)
 }
@@ -82,5 +86,32 @@ func Printout_SetPPIPrinter(pObject unsafe.Pointer, x int, y int) {
 
 func Printout_SetPPIScreen(pObject unsafe.Pointer, x int, y int) {
 	cgo_wxPrintout_SetPPIScreen(pObject, x, y)
+}
+
+func (o *Printout) GetLogicalPageRect() Rect {
+	retPtr := cgo_wxPrintout_GetLogicalPageRect(o.Ptr())
+	return rectFromPtr(retPtr)
+}
+
+func (o *Printout) GetLogicalPaperRect() Rect {
+	retPtr := cgo_wxPrintout_GetLogicalPaperRect(o.Ptr())
+	return rectFromPtr(retPtr)
+}
+
+func (o *Printout) GetPaperRectPixels() Rect {
+	retPtr := cgo_wxPrintout_GetPaperRectPixels(o.Ptr())
+	return rectFromPtr(retPtr)
+}
+
+func (o *Printout) GetPreview() unsafe.Pointer {
+	return cgo_wxPrintout_GetPreview(o.Ptr())
+}
+
+func (o *Printout) MapScreenSizeToDevice() {
+	cgo_wxPrintout_MapScreenSizeToDevice(o.Ptr())
+}
+
+func (o *Printout) MapScreenSizeToPaper() {
+	cgo_wxPrintout_MapScreenSizeToPaper(o.Ptr())
 }
 

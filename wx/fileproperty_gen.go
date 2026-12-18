@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type FileProperty struct{ PGProperty }
+type FileProperty struct{ EditorDialogProperty }
 
 // FilePropertyFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -23,6 +23,16 @@ func (o *FileProperty) Delete() {
 		return
 	}
 	cgo_wxFileProperty_Delete(o.Ptr())
+}
+
+func (o *FileProperty) GetFileName() *FileName {
+	ptr := cgo_wxFileProperty_GetFileName(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &FileName{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func NewFileProperty(label string, name string, value string) *FileProperty {

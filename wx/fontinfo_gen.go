@@ -18,6 +18,89 @@ func FontInfoFromPtr(ptr unsafe.Pointer) *FontInfo {
 	return obj
 }
 
+func (o *FontInfo) AllFlags(flags int) {
+	cgo_wxFontInfo_AllFlags(o.Ptr(), flags)
+}
+
+func (o *FontInfo) AntiAliased(antiAliased bool) {
+	cgo_wxFontInfo_AntiAliased(o.Ptr(), antiAliased)
+}
+
+func (o *FontInfo) Bold(bold bool) {
+	cgo_wxFontInfo_Bold(o.Ptr(), bold)
+}
+
+func (o *FontInfo) Encoding(encoding int) {
+	cgo_wxFontInfo_Encoding(o.Ptr(), encoding)
+}
+
+func (o *FontInfo) FaceName(faceName string) {
+	wxFaceName := NewWxString(faceName)
+	defer wxFaceName.Free()
+	cgo_wxFontInfo_FaceName(o.Ptr(), wxFaceName.Ptr())
+}
+
+func (o *FontInfo) Family(family int) {
+	cgo_wxFontInfo_Family(o.Ptr(), family)
+}
+
+func (o *FontInfo) Italic(italic bool) {
+	cgo_wxFontInfo_Italic(o.Ptr(), italic)
+}
+
+func (o *FontInfo) Light(light bool) {
+	cgo_wxFontInfo_Light(o.Ptr(), light)
+}
+
+func (o *FontInfo) Slant(slant bool) {
+	cgo_wxFontInfo_Slant(o.Ptr(), slant)
+}
+
+func (o *FontInfo) Style(style int) {
+	cgo_wxFontInfo_Style(o.Ptr(), style)
+}
+
+func (o *FontInfo) Strikethrough(strikethrough bool) {
+	cgo_wxFontInfo_Strikethrough(o.Ptr(), strikethrough)
+}
+
+func (o *FontInfo) Underlined(underlined bool) {
+	cgo_wxFontInfo_Underlined(o.Ptr(), underlined)
+}
+
+func (o *FontInfo) Weight(weight int) {
+	cgo_wxFontInfo_Weight(o.Ptr(), weight)
+}
+
+func (o *FontInfo) GetPixelSize() Size {
+	retPtr := cgo_wxFontInfo_GetPixelSize(o.Ptr())
+	return sizeFromPtr(retPtr)
+}
+
+func (o *FontInfo) GetPointSize() int {
+	return cgo_wxFontInfo_GetPointSize(o.Ptr())
+}
+
+func (o *FontInfo) GetWeight() int {
+	return cgo_wxFontInfo_GetWeight(o.Ptr())
+}
+
+func FontInfo_GetWeightClosestToNumericValue(numWeight int) int {
+	return cgo_wxFontInfo_GetWeightClosestToNumericValue(numWeight)
+}
+
+func (o *FontInfo) HasFaceName() bool {
+	return cgo_wxFontInfo_HasFaceName(o.Ptr())
+}
+
+func (o *FontInfo) IsAntiAliased() bool {
+	return cgo_wxFontInfo_IsAntiAliased(o.Ptr())
+}
+
+func (o *FontInfo) IsUsingSizeInPixels() bool {
+	return cgo_wxFontInfo_IsUsingSizeInPixels(o.Ptr())
+}
+
 func NewFontInfo(pointSize float64) *FontInfo {
 	ptr := cgo_wxFontInfo_Create(pointSize)
 	if ptr == nil {

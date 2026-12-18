@@ -69,9 +69,12 @@ if not exist "%KWXFFI_INC%\kwx_classes.h" (
 set "KWXFFI_INC=%KWXFFI_INC:\=/%"
 set "CGO_CFLAGS=-I%KWXFFI_INC%"
 
-rem Locate the wxWidgets static archives matching the requested config.
+rem Locate the wxWidgets static archives matching the requested config. The
+rem libkwxGO.a, libkwxFFI.a and cgo glue are built with clang/libc++, so prefer
+rem the clang_x64_lib tree; gcc_x64_lib is libstdc++ and does not define the
+rem libc++ symbols this link requests.
 set "WXLIB="
-for /D %%D in ("%ROOT%build\_deps\wxwidgets-build\lib\*") do (
+for /D %%D in ("%ROOT%build\_deps\wxwidgets-build\lib\clang_x64_lib") do (
     if exist "%%~D\wxbase33u%WXSUF%.a" set "WXLIB=%%~D"
 )
 if not defined WXLIB (
@@ -108,7 +111,7 @@ rem -static makes the link fully self-contained (libc++.a + libunwind.a instead
 rem of libc++.dll). Drop -static and restore -lstdc++ for a smaller .exe that
 rem needs C:\msys64\clang64\bin on PATH when it runs.
 rem GCC preset users: replace "-lc++ -lunwind" with "-lstdc++ -lgcc_s -lgcc".
-set "CGO_LDFLAGS=-L%KWXGO_ROOT%lib/%CONFIG% -Wl,--start-group -lkwxGO -lkwxFFI %WXLIB%/wxbase33u%WXSUF%.a %WXLIB%/wxmsw33u%WXSUF%_core.a %WXLIB%/wxlunasvg%WXSUF%.a %WXLIB%/wxmsw33u%WXSUF%_aui.a %WXLIB%/wxmsw33u%WXSUF%_html.a %WXLIB%/wxmsw33u%WXSUF%_ribbon.a %WXLIB%/wxmsw33u%WXSUF%_richtext.a %WXLIB%/wxmsw33u%WXSUF%_propgrid.a %WXLIB%/wxmsw33u%WXSUF%_webview.a %WXLIB%/wxmsw33u%WXSUF%_stc.a %WXLIB%/wxbase33u%WXSUF%_xml.a %WXLIB%/wxmsw33u%WXSUF%_xrc.a %WXLIB%/wxmsw33u%WXSUF%_gl.a %WXLIB%/wxmsw33u%WXSUF%_media.a %WXLIB%/wxbase33u%WXSUF%_net.a %WXLIB%/wxzlib%WXSUF%.a %WXLIB%/wxpng%WXSUF%.a %WXLIB%/wxjpeg%WXSUF%.a %WXLIB%/wxexpat%WXSUF%.a %WXLIB%/wxscintilla%WXSUF%.a %WXLIB%/wxlexilla%WXSUF%.a %WXLIB%/wxwebp%WXSUF%.a %WXLIB%/wxwebpdemux%WXSUF%.a %WXLIB%/wxsharpyuv%WXSUF%.a %WXLIB%/wxregexu%WXSUF%.a %WXLIB%/wxtiff%WXSUF%.a -Wl,--end-group -lgdiplus -lmsimg32 -lcomctl32 -luuid -loleacc -lgdi32 -luser32 -lole32 -loleaut32 -luxtheme -lwinspool -lwinmm -lshell32 -lcomdlg32 -ladvapi32 -lwsock32 -lws2_32 -lshlwapi -lversion -lopengl32 -static -lc++ -lunwind -Wl,--error-limit=0"
+set "CGO_LDFLAGS=-L%KWXGO_ROOT%lib/%CONFIG% -Wl,--start-group -lkwxGO -lkwxFFI %WXLIB%/wxmsw33u%WXSUF%_qa.a %WXLIB%/wxbase33u%WXSUF%.a %WXLIB%/wxmsw33u%WXSUF%_core.a %WXLIB%/wxlunasvg%WXSUF%.a %WXLIB%/wxmsw33u%WXSUF%_aui.a %WXLIB%/wxmsw33u%WXSUF%_html.a %WXLIB%/wxmsw33u%WXSUF%_ribbon.a %WXLIB%/wxmsw33u%WXSUF%_richtext.a %WXLIB%/wxmsw33u%WXSUF%_propgrid.a %WXLIB%/wxmsw33u%WXSUF%_webview.a %WXLIB%/wxmsw33u%WXSUF%_stc.a %WXLIB%/wxbase33u%WXSUF%_xml.a %WXLIB%/wxmsw33u%WXSUF%_xrc.a %WXLIB%/wxmsw33u%WXSUF%_gl.a %WXLIB%/wxmsw33u%WXSUF%_media.a %WXLIB%/wxbase33u%WXSUF%_net.a %WXLIB%/wxzlib%WXSUF%.a %WXLIB%/wxpng%WXSUF%.a %WXLIB%/wxjpeg%WXSUF%.a %WXLIB%/wxexpat%WXSUF%.a %WXLIB%/wxscintilla%WXSUF%.a %WXLIB%/wxlexilla%WXSUF%.a %WXLIB%/wxwebp%WXSUF%.a %WXLIB%/wxwebpdemux%WXSUF%.a %WXLIB%/wxsharpyuv%WXSUF%.a %WXLIB%/wxregexu%WXSUF%.a %WXLIB%/wxtiff%WXSUF%.a -Wl,--end-group -lgdiplus -lmsimg32 -lcomctl32 -luuid -loleacc -lgdi32 -luser32 -lole32 -loleaut32 -luxtheme -lwinspool -lwinmm -lshell32 -lcomdlg32 -ladvapi32 -lwsock32 -lws2_32 -lshlwapi -lversion -lopengl32 -static -lc++ -lunwind -Wl,--error-limit=0"
 
 rem ---------------------------------------------------------------------------
 rem Windows resources: embed the application manifest (Common Controls v6).

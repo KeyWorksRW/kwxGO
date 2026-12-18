@@ -161,3 +161,47 @@ func Log_IsLevelEnabled(level int, component string) bool {
 	return cgo_wxLog_IsLevelEnabled(level, wxComponent.Ptr())
 }
 
+func (o *Log) LogText(msg string) {
+	wxMsg := NewWxString(msg)
+	defer wxMsg.Free()
+	cgo_wxLog_LogText(o.Ptr(), wxMsg.Ptr())
+}
+
+func Log_DoCreateOnDemand() {
+	cgo_wxLog_DoCreateOnDemand()
+}
+
+func Log_ClearTraceMasks() {
+	cgo_wxLog_ClearTraceMasks()
+}
+
+func Log_GetTraceMasks() unsafe.Pointer {
+	return cgo_wxLog_GetTraceMasks()
+}
+
+func Log_GetRepetitionCounting() bool {
+	return cgo_wxLog_GetRepetitionCounting()
+}
+
+func Log_SetRepetitionCounting(repet_counting bool) {
+	cgo_wxLog_SetRepetitionCounting(repet_counting)
+}
+
+func Log_TimeStamp(str string) {
+	wxStr := NewWxString(str)
+	defer wxStr.Free()
+	cgo_wxLog_TimeStamp(wxStr.Ptr())
+}
+
+func Log_TimeStampMS(str string, msec int64) {
+	wxStr := NewWxString(str)
+	defer wxStr.Free()
+	cgo_wxLog_TimeStampMS(wxStr.Ptr(), msec)
+}
+
+func (o *Log) LogRecord(level int, message string, info unsafe.Pointer) {
+	wxMessage := NewWxString(message)
+	defer wxMessage.Free()
+	cgo_wxLog_LogRecord(o.Ptr(), level, wxMessage.Ptr(), info)
+}
+

@@ -129,6 +129,10 @@ func (o *HtmlWindow) GetParser() unsafe.Pointer {
 	return cgo_wxHtmlWindow_GetParser(o.Ptr())
 }
 
+func (o *HtmlWindow) AddTagHandler(handler unsafe.Pointer) {
+	cgo_wxHtmlWindow_AddTagHandler(o.Ptr(), handler)
+}
+
 func (o *HtmlWindow) LoadFile(filename unsafe.Pointer) bool {
 	return cgo_wxHtmlWindow_LoadFile(o.Ptr(), filename)
 }
@@ -169,5 +173,35 @@ func (o *HtmlWindow) SetStandardFonts(size int, normal_face string, fixed_face s
 func (o *HtmlWindow) ToText() string {
 	retPtr := cgo_wxHtmlWindow_ToText(o.Ptr())
 	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *HtmlWindow) GetHTMLWindow() unsafe.Pointer {
+	return cgo_wxHtmlWindow_GetHTMLWindow(o.Ptr())
+}
+
+func (o *HtmlWindow) GetHTMLBackgroundColour() *Colour {
+	ptr := cgo_wxHtmlWindow_GetHTMLBackgroundColour(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *HtmlWindow) SetHTMLStatusText(text string) {
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	cgo_wxHtmlWindow_SetHTMLStatusText(o.Ptr(), wxText.Ptr())
+}
+
+func (o *HtmlWindow) SetHTMLWindowTitle(title string) {
+	wxTitle := NewWxString(title)
+	defer wxTitle.Free()
+	cgo_wxHtmlWindow_SetHTMLWindowTitle(o.Ptr(), wxTitle.Ptr())
+}
+
+func (o *HtmlWindow) AddProcessor(processor unsafe.Pointer) {
+	cgo_wxHtmlWindow_AddProcessor(o.Ptr(), processor)
 }
 

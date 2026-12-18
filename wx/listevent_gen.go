@@ -81,3 +81,27 @@ func (o *ListEvent) GetText() string {
 	return WxStringToGoAndFree(retPtr)
 }
 
+func (o *ListEvent) SetCacheFrom(cacheFrom int) {
+	cgo_wxListEvent_SetCacheFrom(o.Ptr(), cacheFrom)
+}
+
+func (o *ListEvent) SetCacheTo(cacheTo int) {
+	cgo_wxListEvent_SetCacheTo(o.Ptr(), cacheTo)
+}
+
+func (o *ListEvent) SetColumn(col int) {
+	cgo_wxListEvent_SetColumn(o.Ptr(), col)
+}
+
+func (o *ListEvent) SetEditCanceled(editCancelled bool) {
+	cgo_wxListEvent_SetEditCanceled(o.Ptr(), editCancelled)
+}
+
+func (o *ListEvent) SetIndex(index int) {
+	cgo_wxListEvent_SetIndex(o.Ptr(), index)
+}
+
+func (o *ListEvent) SetKeyCode(code int) {
+	cgo_wxListEvent_SetKeyCode(o.Ptr(), code)
+}
+

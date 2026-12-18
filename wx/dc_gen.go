@@ -162,8 +162,14 @@ func (o *DC) StretchBlit(dstX int, dstY int, dstWidth int, dstHeight int, source
 	return cgo_wxDC_StretchBlit(o.Ptr(), dstX, dstY, dstWidth, dstHeight, source, srcX, srcY, srcWidth, srcHeight, rop, useMask, maskX, maskY)
 }
 
-func (o *DC) GetAsBitmap(x int, y int, width int, height int, useRect bool) unsafe.Pointer {
-	return cgo_wxDC_GetAsBitmap(o.Ptr(), x, y, width, height, useRect)
+func (o *DC) GetAsBitmap(x int, y int, width int, height int, useRect bool) *Bitmap {
+	ptr := cgo_wxDC_GetAsBitmap(o.Ptr(), x, y, width, height, useRect)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *DC) DrawSpline(x1 int, y1 int, x2 int, y2 int, x3 int, y3 int) {
@@ -553,5 +559,29 @@ func (o *DC) StartDoc(msg string) bool {
 
 func (o *DC) StartPage() {
 	cgo_wxDC_StartPage(o.Ptr())
+}
+
+func (o *DC) GetSizeValue() Size {
+	retPtr := cgo_wxDC_GetSizeValue(o.Ptr())
+	return sizeFromPtr(retPtr)
+}
+
+func (o *DC) GetSizeMMValue() Size {
+	retPtr := cgo_wxDC_GetSizeMMValue(o.Ptr())
+	return sizeFromPtr(retPtr)
+}
+
+func (o *DC) GetTransformMatrix() *AffineMatrix2D {
+	ptr := cgo_wxDC_GetTransformMatrix(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &AffineMatrix2D{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *DC) ResetTransformMatrix() {
+	cgo_wxDC_ResetTransformMatrix(o.Ptr())
 }
 

@@ -62,6 +62,11 @@ func (o *GenericDirDialog) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxGenericDirDialog_Delete(o.Ptr())
+}
+
+func (o *GenericDirDialog) GetInputCtrl() unsafe.Pointer {
+	return cgo_wxGenericDirDialog_GetInputCtrl(o.Ptr())
 }
 

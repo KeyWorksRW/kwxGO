@@ -28,6 +28,21 @@ func (o *Control) ShouldInheritColours() bool {
 	return cgo_wxControl_ShouldInheritColours(o.Ptr())
 }
 
+func Control_GetLabelTextOf(label string) string {
+	wxLabel := NewWxString(label)
+	defer wxLabel.Free()
+	retPtr := cgo_wxControl_GetLabelTextOf(wxLabel.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *Control) GetSubcontrolsCount() int {
+	return cgo_wxControl_GetSubcontrolsCount(o.Ptr())
+}
+
+func (o *Control) GetSubcontrolAt(index int) int {
+	return cgo_wxControl_GetSubcontrolAt(o.Ptr(), index)
+}
+
 func NewControl(parent unsafe.Pointer, id int, pos_x int, pos_y int, width int, height int, style int) *Control {
 	ptr := cgo_wxControl_Create(parent, id, pos_x, pos_y, width, height, style)
 	if ptr == nil {
@@ -82,6 +97,11 @@ func (o *Control) GetSizeFromText(text string, width unsafe.Pointer, height unsa
 
 func (o *Control) GetSizeFromTextSize(xlen int, ylen int, width unsafe.Pointer, height unsafe.Pointer) {
 	cgo_wxControl_GetSizeFromTextSize(o.Ptr(), xlen, ylen, width, height)
+}
+
+func (o *Control) GetSizeFromTextSizeWH(xlen int, ylen int) Size {
+	retPtr := cgo_wxControl_GetSizeFromTextSizeWH(o.Ptr(), xlen, ylen)
+	return sizeFromPtr(retPtr)
 }
 
 func Control_RemoveMnemonics(str string) string {

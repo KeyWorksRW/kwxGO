@@ -46,8 +46,8 @@ func (o *EvtHandler) CallAfter(closure unsafe.Pointer) {
 	cgo_wxEvtHandler_CallAfter(o.Ptr(), closure)
 }
 
-func (o *EvtHandler) GetClientData() unsafe.Pointer {
-	return cgo_wxEvtHandler_GetClientData(o.Ptr())
+func (o *EvtHandler) GetClientData() *ClientData {
+	return ClientDataFromPtr(cgo_wxEvtHandler_GetClientData(o.Ptr()))
 }
 
 func (o *EvtHandler) Connect(first int, last int, typ int, data unsafe.Pointer) int {
@@ -68,6 +68,7 @@ func (o *EvtHandler) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxEvtHandler_Delete(o.Ptr())
 }
 

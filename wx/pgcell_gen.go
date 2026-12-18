@@ -90,19 +90,43 @@ func (o *PGCell) GetText() string {
 	return WxStringToGoAndFree(retPtr)
 }
 
-func (o *PGCell) GetBitmap() unsafe.Pointer {
-	return cgo_wxPGCell_GetBitmap(o.Ptr())
+func (o *PGCell) GetBitmap() *BitmapBundle {
+	ptr := cgo_wxPGCell_GetBitmap(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &BitmapBundle{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *PGCell) GetFgCol() unsafe.Pointer {
-	return cgo_wxPGCell_GetFgCol(o.Ptr())
+func (o *PGCell) GetFgCol() *Colour {
+	ptr := cgo_wxPGCell_GetFgCol(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *PGCell) GetBgCol() unsafe.Pointer {
-	return cgo_wxPGCell_GetBgCol(o.Ptr())
+func (o *PGCell) GetBgCol() *Colour {
+	ptr := cgo_wxPGCell_GetBgCol(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *PGCell) GetFont() unsafe.Pointer {
-	return cgo_wxPGCell_GetFont(o.Ptr())
+func (o *PGCell) GetFont() *Font {
+	ptr := cgo_wxPGCell_GetFont(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Font{}
+	obj.SetPtr(ptr)
+	return obj
 }
 

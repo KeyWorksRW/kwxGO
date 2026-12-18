@@ -36,6 +36,7 @@ func (o *SingleChoiceDialog) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxSingleChoiceDialog_Delete(o.Ptr())
 }
 

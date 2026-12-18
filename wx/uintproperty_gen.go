@@ -39,3 +39,17 @@ func (o *UIntProperty) Delete() {
 	cgo_wxUIntProperty_Delete(o.Ptr())
 }
 
+func (o *UIntProperty) AddSpinStepValue(step_scale int) *Variant {
+	ptr := cgo_wxUIntProperty_AddSpinStepValue(o.Ptr(), step_scale)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Variant{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *UIntProperty) UseSpinMotion() bool {
+	return cgo_wxUIntProperty_UseSpinMotion(o.Ptr())
+}
+

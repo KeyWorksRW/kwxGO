@@ -22,6 +22,7 @@ func (o *ColourDialog) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxColourDialog_Delete(o.Ptr())
 }
 

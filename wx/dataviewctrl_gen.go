@@ -62,6 +62,137 @@ func (o *DataViewCtrl) HitTestColumnPosition(x int, y int, item unsafe.Pointer) 
 	return cgo_wxDataViewCtrl_HitTestColumnPosition(o.Ptr(), x, y, item)
 }
 
+func (o *DataViewCtrl) GetAlternateRowColour() *Colour {
+	ptr := cgo_wxDataViewCtrl_GetAlternateRowColour(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *DataViewCtrl) GetBestColumnWidth(idx int) uint {
+	return cgo_wxDataViewCtrl_GetBestColumnWidth(o.Ptr(), idx)
+}
+
+func (o *DataViewCtrl) GetColumnAt(pos uint) unsafe.Pointer {
+	return cgo_wxDataViewCtrl_GetColumnAt(o.Ptr(), pos)
+}
+
+func (o *DataViewCtrl) GetModelColumnIndex(model_column uint) int {
+	return cgo_wxDataViewCtrl_GetModelColumnIndex(o.Ptr(), model_column)
+}
+
+func (o *DataViewCtrl) OnColumnChange(idx uint) {
+	cgo_wxDataViewCtrl_OnColumnChange(o.Ptr(), idx)
+}
+
+func (o *DataViewCtrl) OnColumnResized() {
+	cgo_wxDataViewCtrl_OnColumnResized(o.Ptr())
+}
+
+func (o *DataViewCtrl) OnColumnWidthChange(idx uint) {
+	cgo_wxDataViewCtrl_OnColumnWidthChange(o.Ptr(), idx)
+}
+
+func (o *DataViewCtrl) OnColumnsCountChanged() {
+	cgo_wxDataViewCtrl_OnColumnsCountChanged(o.Ptr())
+}
+
+func (o *DataViewCtrl) GetDefaultBorder() int {
+	return cgo_wxDataViewCtrl_GetDefaultBorder(o.Ptr())
+}
+
+func (o *DataViewCtrl) CalcScrolledPosition(x int, y int, xx unsafe.Pointer, yy unsafe.Pointer) {
+	cgo_wxDataViewCtrl_CalcScrolledPosition(o.Ptr(), x, y, xx, yy)
+}
+
+func (o *DataViewCtrl) CalcUnscrolledPosition(x int, y int, xx unsafe.Pointer, yy unsafe.Pointer) {
+	cgo_wxDataViewCtrl_CalcUnscrolledPosition(o.Ptr(), x, y, xx, yy)
+}
+
+func (o *DataViewCtrl) DisableAutoScrollOutside() {
+	cgo_wxDataViewCtrl_DisableAutoScrollOutside(o.Ptr())
+}
+
+func (o *DataViewCtrl) DisableAutoscrollWithoutCapture() {
+	cgo_wxDataViewCtrl_DisableAutoscrollWithoutCapture(o.Ptr())
+}
+
+func (o *DataViewCtrl) DisableKeyboardScrolling() {
+	cgo_wxDataViewCtrl_DisableKeyboardScrolling(o.Ptr())
+}
+
+func (o *DataViewCtrl) EnableAutoscrollWithoutCapture() {
+	cgo_wxDataViewCtrl_EnableAutoscrollWithoutCapture(o.Ptr())
+}
+
+func (o *DataViewCtrl) EnableScrolling(x_scrolling bool, y_scrolling bool) {
+	cgo_wxDataViewCtrl_EnableScrolling(o.Ptr(), x_scrolling, y_scrolling)
+}
+
+func (o *DataViewCtrl) GetScrollPixelsPerUnit(pixelsPerUnitX unsafe.Pointer, pixelsPerUnitY unsafe.Pointer) {
+	cgo_wxDataViewCtrl_GetScrollPixelsPerUnit(o.Ptr(), pixelsPerUnitX, pixelsPerUnitY)
+}
+
+func (o *DataViewCtrl) GetTargetRect() Rect {
+	retPtr := cgo_wxDataViewCtrl_GetTargetRect(o.Ptr())
+	return rectFromPtr(retPtr)
+}
+
+func (o *DataViewCtrl) GetTargetWindow() unsafe.Pointer {
+	return cgo_wxDataViewCtrl_GetTargetWindow(o.Ptr())
+}
+
+func (o *DataViewCtrl) IsAutoScrolling() bool {
+	return cgo_wxDataViewCtrl_IsAutoScrolling(o.Ptr())
+}
+
+func (o *DataViewCtrl) IsScrollbarShown(orient int) bool {
+	return cgo_wxDataViewCtrl_IsScrollbarShown(o.Ptr(), orient)
+}
+
+func (o *DataViewCtrl) SetScale(xs float64, ys float64) {
+	cgo_wxDataViewCtrl_SetScale(o.Ptr(), xs, ys)
+}
+
+func (o *DataViewCtrl) SetScrollPageSize(orient int, pageSize int) {
+	cgo_wxDataViewCtrl_SetScrollPageSize(o.Ptr(), orient, pageSize)
+}
+
+func (o *DataViewCtrl) SetScrollRate(xstep int, ystep int) {
+	cgo_wxDataViewCtrl_SetScrollRate(o.Ptr(), xstep, ystep)
+}
+
+func (o *DataViewCtrl) SetScrollbars(pixelsPerUnitX int, pixelsPerUnitY int, noUnitsX int, noUnitsY int, xPos int, yPos int, noRefresh bool) {
+	cgo_wxDataViewCtrl_SetScrollbars(o.Ptr(), pixelsPerUnitX, pixelsPerUnitY, noUnitsX, noUnitsY, xPos, yPos, noRefresh)
+}
+
+func (o *DataViewCtrl) StopAutoScrolling() {
+	cgo_wxDataViewCtrl_StopAutoScrolling(o.Ptr())
+}
+
+func (o *DataViewCtrl) AdjustScrollbars() {
+	cgo_wxDataViewCtrl_AdjustScrollbars(o.Ptr())
+}
+
+func (o *DataViewCtrl) GetScaleX() float64 {
+	return cgo_wxDataViewCtrl_GetScaleX(o.Ptr())
+}
+
+func (o *DataViewCtrl) GetScaleY() float64 {
+	return cgo_wxDataViewCtrl_GetScaleY(o.Ptr())
+}
+
+func (o *DataViewCtrl) GetScrollLines(orient int) int {
+	return cgo_wxDataViewCtrl_GetScrollLines(o.Ptr(), orient)
+}
+
+func (o *DataViewCtrl) GetScrollPageSize(orient int) int {
+	return cgo_wxDataViewCtrl_GetScrollPageSize(o.Ptr(), orient)
+}
+
 func NewDataViewCtrl(parent unsafe.Pointer, id int, x int, y int, width int, height int, style int) *DataViewCtrl {
 	ptr := cgo_wxDataViewCtrl_Create(parent, id, x, y, width, height, style)
 	if ptr == nil {

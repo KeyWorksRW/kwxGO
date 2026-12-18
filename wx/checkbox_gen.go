@@ -50,11 +50,16 @@ func (o *CheckBox) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxCheckBox_Delete(o.Ptr())
 }
 
 func (o *CheckBox) GetValue() bool {
 	return cgo_wxCheckBox_GetValue(o.Ptr())
+}
+
+func (o *CheckBox) IsChecked() bool {
+	return cgo_wxCheckBox_IsChecked(o.Ptr())
 }
 
 func (o *CheckBox) SetValue(value int) {

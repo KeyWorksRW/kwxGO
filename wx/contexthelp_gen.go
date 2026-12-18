@@ -18,6 +18,14 @@ func ContextHelpFromPtr(ptr unsafe.Pointer) *ContextHelp {
 	return obj
 }
 
+func (o *ContextHelp) EventLoop() bool {
+	return cgo_wxContextHelp_EventLoop(o.Ptr())
+}
+
+func (o *ContextHelp) SetStatus(status bool) {
+	cgo_wxContextHelp_SetStatus(o.Ptr(), status)
+}
+
 func (o *ContextHelp) BeginContextHelp(win unsafe.Pointer) bool {
 	return cgo_wxContextHelp_BeginContextHelp(o.Ptr(), win)
 }

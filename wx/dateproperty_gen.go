@@ -25,6 +25,31 @@ func (o *DateProperty) Delete() {
 	cgo_wxDateProperty_Delete(o.Ptr())
 }
 
+func (o *DateProperty) GetDatePickerStyle() int {
+	return cgo_wxDateProperty_GetDatePickerStyle(o.Ptr())
+}
+
+func (o *DateProperty) GetDateValue() *DateTime {
+	ptr := cgo_wxDateProperty_GetDateValue(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &DateTime{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *DateProperty) GetFormat() string {
+	retPtr := cgo_wxDateProperty_GetFormat(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *DateProperty) SetFormat(format string) {
+	wxFormat := NewWxString(format)
+	defer wxFormat.Free()
+	cgo_wxDateProperty_SetFormat(o.Ptr(), wxFormat.Ptr())
+}
+
 func NewDateProperty(label string, name string, value unsafe.Pointer) *DateProperty {
 	wxLabel := NewWxString(label)
 	defer wxLabel.Free()

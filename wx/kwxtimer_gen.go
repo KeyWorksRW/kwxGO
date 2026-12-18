@@ -32,6 +32,7 @@ func (o *KwxTimer) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_kwxTimer_Delete(o.Ptr())
 }
 

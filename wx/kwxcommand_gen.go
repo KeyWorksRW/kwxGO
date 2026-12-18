@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type KwxCommand struct{ BaseObject }
+type KwxCommand struct{ Command }
 
 // KwxCommandFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -44,5 +44,9 @@ func (o *KwxCommand) Delete() {
 func (o *KwxCommand) GetName() string {
 	retPtr := cgo_kwxCommand_GetName(o.Ptr())
 	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *KwxCommand) SetDoResult(result bool) {
+	cgo_kwxCommand_SetDoResult(o.Ptr(), result)
 }
 

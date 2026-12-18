@@ -18,6 +18,18 @@ func TaskBarIconFromPtr(ptr unsafe.Pointer) *TaskBarIcon {
 	return obj
 }
 
+func TaskBarIcon_IsAvailable() bool {
+	return cgo_wxTaskBarIcon_IsAvailable()
+}
+
+func (o *TaskBarIcon) ShowBalloon(title string, text string, msec uint, flags int) bool {
+	wxTitle := NewWxString(title)
+	defer wxTitle.Free()
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	return cgo_wxTaskBarIcon_ShowBalloon(o.Ptr(), wxTitle.Ptr(), wxText.Ptr(), msec, flags)
+}
+
 func NewTaskBarIcon() *TaskBarIcon {
 	ptr := cgo_wxTaskBarIcon_Create()
 	if ptr == nil {
@@ -32,6 +44,7 @@ func (o *TaskBarIcon) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxTaskBarIcon_Delete(o.Ptr())
 }
 
@@ -55,5 +68,9 @@ func (o *TaskBarIcon) SetIcon(icon unsafe.Pointer, text string) bool {
 	wxText := NewWxString(text)
 	defer wxText.Free()
 	return cgo_wxTaskBarIcon_SetIcon(o.Ptr(), icon, wxText.Ptr())
+}
+
+func (o *TaskBarIcon) Destroy() {
+	cgo_wxTaskBarIcon_Destroy(o.Ptr())
 }
 

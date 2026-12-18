@@ -82,3 +82,23 @@ func (o *AuiMDIParentFrame) GetNotebook() unsafe.Pointer {
 	return cgo_wxAuiMDIParentFrame_GetNotebook(o.Ptr())
 }
 
+func (o *AuiMDIParentFrame) GetArtProvider() unsafe.Pointer {
+	return cgo_wxAuiMDIParentFrame_GetArtProvider(o.Ptr())
+}
+
+func (o *AuiMDIParentFrame) GetClientWindow() unsafe.Pointer {
+	return cgo_wxAuiMDIParentFrame_GetClientWindow(o.Ptr())
+}
+
+func (o *AuiMDIParentFrame) GetWindowMenu() unsafe.Pointer {
+	return cgo_wxAuiMDIParentFrame_GetWindowMenu(o.Ptr())
+}
+
+func (o *AuiMDIParentFrame) ArrangeIcons() {
+	cgo_wxAuiMDIParentFrame_ArrangeIcons(o.Ptr())
+}
+
+func (o *AuiMDIParentFrame) OnCreateClient() unsafe.Pointer {
+	return cgo_wxAuiMDIParentFrame_OnCreateClient(o.Ptr())
+}
+

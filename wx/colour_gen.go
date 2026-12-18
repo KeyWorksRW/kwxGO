@@ -146,3 +146,79 @@ func Colour_ValidName(name unsafe.Pointer) bool {
 	return cgo_wxColour_ValidName(name)
 }
 
+func NewColourUTF8(colourName string) *Colour {
+	ptr := cgo_wxColour_CreateUTF8(colourName)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *Colour) ChangeLightness(alpha int) *Colour {
+	ptr := cgo_wxColour_ChangeLightness(o.Ptr(), alpha)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *Colour) GetRed() uint32 {
+	return cgo_wxColour_GetRed(o.Ptr())
+}
+
+func (o *Colour) GetGreen() uint32 {
+	return cgo_wxColour_GetGreen(o.Ptr())
+}
+
+func (o *Colour) GetBlue() uint32 {
+	return cgo_wxColour_GetBlue(o.Ptr())
+}
+
+func (o *Colour) GetAlpha() uint32 {
+	return cgo_wxColour_GetAlpha(o.Ptr())
+}
+
+func (o *Colour) GetLuminance() float64 {
+	return cgo_wxColour_GetLuminance(o.Ptr())
+}
+
+func (o *Colour) GetRGB() uint32 {
+	return cgo_wxColour_GetRGB(o.Ptr())
+}
+
+func (o *Colour) GetRGBA() uint32 {
+	return cgo_wxColour_GetRGBA(o.Ptr())
+}
+
+func (o *Colour) IsOpaque() bool {
+	return cgo_wxColour_IsOpaque(o.Ptr())
+}
+
+func (o *Colour) IsTranslucent() bool {
+	return cgo_wxColour_IsTranslucent(o.Ptr())
+}
+
+func (o *Colour) IsTransparent() bool {
+	return cgo_wxColour_IsTransparent(o.Ptr())
+}
+
+func (o *Colour) IsSolid() bool {
+	return cgo_wxColour_IsSolid(o.Ptr())
+}
+
+func (o *Colour) Ok() bool {
+	return cgo_wxColour_Ok(o.Ptr())
+}
+
+func (o *Colour) MakeDisabledInPlace(brightness int) {
+	cgo_wxColour_MakeDisabledInPlace(o.Ptr(), brightness)
+}
+
+func Colour_AlphaBlend(foreground int, background int, alpha float64) uint8 {
+	return cgo_wxColour_AlphaBlend(foreground, background, alpha)
+}
+

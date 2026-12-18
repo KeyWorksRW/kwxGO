@@ -18,6 +18,10 @@ func ChoicebookFromPtr(ptr unsafe.Pointer) *Choicebook {
 	return obj
 }
 
+func (o *Choicebook) SetFocusIgnoringChildren() {
+	cgo_wxChoicebook_SetFocusIgnoringChildren(o.Ptr())
+}
+
 func (o *Choicebook) AddPage(pPage unsafe.Pointer, strText string, bSelect bool, imageId int) bool {
 	wxStrText := NewWxString(strText)
 	defer wxStrText.Free()

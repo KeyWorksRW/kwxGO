@@ -18,6 +18,28 @@ func AnimationCtrlFromPtr(ptr unsafe.Pointer) *AnimationCtrl {
 	return obj
 }
 
+func (o *AnimationCtrl) IsUsingWindowBackgroundColour() bool {
+	return cgo_wxAnimationCtrl_IsUsingWindowBackgroundColour(o.Ptr())
+}
+
+func (o *AnimationCtrl) SetUseWindowBackgroundColour(useWinBackground bool) {
+	cgo_wxAnimationCtrl_SetUseWindowBackgroundColour(o.Ptr(), useWinBackground)
+}
+
+func (o *AnimationCtrl) PlayEx(looped bool) bool {
+	return cgo_wxAnimationCtrl_PlayEx(o.Ptr(), looped)
+}
+
+func (o *AnimationCtrl) GetBackingStore() *Bitmap {
+	ptr := cgo_wxAnimationCtrl_GetBackingStore(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
 func NewAnimationCtrl(parent unsafe.Pointer, id int, x int, y int, width int, height int, style int) *AnimationCtrl {
 	ptr := cgo_wxAnimationCtrl_Create(parent, id, x, y, width, height, style)
 	if ptr == nil {

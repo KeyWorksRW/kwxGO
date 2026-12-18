@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type ArrayString struct{ BaseObject }
+type ArrayString struct{ Array }
 
 // ArrayStringFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -20,6 +20,38 @@ func ArrayStringFromPtr(ptr unsafe.Pointer) *ArrayString {
 
 func NewArrayString() *ArrayString {
 	ptr := cgo_wxArrayString_Create()
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayString{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func NewArrayStringFromStrings(strings []string) *ArrayString {
+	stringsPtr, releaseStrings := wxStringTable(strings)
+	defer releaseStrings()
+	ptr := cgo_wxArrayString_CreateFromStrings(len(strings), stringsPtr)
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayString{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func NewArrayStringFromArray(count int, strings unsafe.Pointer) *ArrayString {
+	ptr := cgo_wxArrayString_CreateFromArray(count, strings)
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayString{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func NewArrayStringCount(count int) *ArrayString {
+	ptr := cgo_wxArrayString_CreateCount(count)
 	if ptr == nil {
 		return nil
 	}
@@ -71,6 +103,31 @@ func (o *ArrayString) Alloc(count int) {
 
 func (o *ArrayString) Clear() {
 	cgo_wxArrayString_Clear(o.Ptr())
+}
+
+func (o *ArrayString) Empty() {
+	cgo_wxArrayString_Empty(o.Ptr())
+}
+
+func (o *ArrayString) Shrink() {
+	cgo_wxArrayString_Shrink(o.Ptr())
+}
+
+func (o *ArrayString) Index(item string, case_sensitive bool, from_end bool) int {
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	return cgo_wxArrayString_Index(o.Ptr(), wxItem.Ptr(), case_sensitive, from_end)
+}
+
+func (o *ArrayString) Last() string {
+	retPtr := cgo_wxArrayString_Last(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *ArrayString) Remove(item string) {
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	cgo_wxArrayString_Remove(o.Ptr(), wxItem.Ptr())
 }
 
 func (o *ArrayString) Delete() {

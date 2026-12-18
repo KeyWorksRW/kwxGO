@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type HVScrolledWindow struct{ BaseObject }
+type HVScrolledWindow struct{ Panel }
 
 // HVScrolledWindowFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -34,5 +34,204 @@ func (o *HVScrolledWindow) RefreshRowsColumns(fromRow int, toRow int, fromCol in
 
 func (o *HVScrolledWindow) ScrollToRowColumn(row int, column int) bool {
 	return cgo_wxHVScrolledWindow_ScrollToRowColumn(o.Ptr(), row, column)
+}
+
+func NewHVScrolledWindowWithHooks(pObject unsafe.Pointer, parent unsafe.Pointer, id int, x int, y int, width int, height int, style int) *HVScrolledWindow {
+	ptr := cgo_wxHVScrolledWindow_CreateWithHooks(pObject, parent, id, x, y, width, height, style)
+	if ptr == nil {
+		return nil
+	}
+	obj := &HVScrolledWindow{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *HVScrolledWindow) SetOnOnGetRowHeight(pFunction unsafe.Pointer) {
+	cgo_wxHVScrolledWindow_SetOnOnGetRowHeight(o.Ptr(), pFunction)
+}
+
+func (o *HVScrolledWindow) SetOnOnGetRowHeightWithData(pFunction unsafe.Pointer, data unsafe.Pointer) {
+	cgo_wxHVScrolledWindow_SetOnOnGetRowHeightWithData(o.Ptr(), pFunction, data)
+}
+
+func (o *HVScrolledWindow) SetOnGetRowHeightResult(result int) {
+	cgo_wxHVScrolledWindow_SetOnGetRowHeightResult(o.Ptr(), result)
+}
+
+func (o *HVScrolledWindow) GetPendingRow() uint {
+	return cgo_wxHVScrolledWindow_GetPendingRow(o.Ptr())
+}
+
+func (o *HVScrolledWindow) SetOnOnGetColumnWidth(pFunction unsafe.Pointer) {
+	cgo_wxHVScrolledWindow_SetOnOnGetColumnWidth(o.Ptr(), pFunction)
+}
+
+func (o *HVScrolledWindow) SetOnOnGetColumnWidthWithData(pFunction unsafe.Pointer, data unsafe.Pointer) {
+	cgo_wxHVScrolledWindow_SetOnOnGetColumnWidthWithData(o.Ptr(), pFunction, data)
+}
+
+func (o *HVScrolledWindow) SetOnGetColumnWidthResult(result int) {
+	cgo_wxHVScrolledWindow_SetOnGetColumnWidthResult(o.Ptr(), result)
+}
+
+func (o *HVScrolledWindow) GetPendingColumn() uint {
+	return cgo_wxHVScrolledWindow_GetPendingColumn(o.Ptr())
+}
+
+func (o *HVScrolledWindow) SetRowColumnCount(rowCount int, columnCount int) {
+	cgo_wxHVScrolledWindow_SetRowColumnCount(o.Ptr(), rowCount, columnCount)
+}
+
+func (o *HVScrolledWindow) SetRowCount(rowCount int) {
+	cgo_wxHVScrolledWindow_SetRowCount(o.Ptr(), rowCount)
+}
+
+func (o *HVScrolledWindow) SetColumnCount(columnCount int) {
+	cgo_wxHVScrolledWindow_SetColumnCount(o.Ptr(), columnCount)
+}
+
+func (o *HVScrolledWindow) GetRowCount() int {
+	return cgo_wxHVScrolledWindow_GetRowCount(o.Ptr())
+}
+
+func (o *HVScrolledWindow) GetColumnCount() int {
+	return cgo_wxHVScrolledWindow_GetColumnCount(o.Ptr())
+}
+
+func (o *HVScrolledWindow) GetVisibleRowsBegin() int {
+	return cgo_wxHVScrolledWindow_GetVisibleRowsBegin(o.Ptr())
+}
+
+func (o *HVScrolledWindow) GetVisibleRowsEnd() int {
+	return cgo_wxHVScrolledWindow_GetVisibleRowsEnd(o.Ptr())
+}
+
+func (o *HVScrolledWindow) GetVisibleColumnsBegin() int {
+	return cgo_wxHVScrolledWindow_GetVisibleColumnsBegin(o.Ptr())
+}
+
+func (o *HVScrolledWindow) GetVisibleColumnsEnd() int {
+	return cgo_wxHVScrolledWindow_GetVisibleColumnsEnd(o.Ptr())
+}
+
+func (o *HVScrolledWindow) IsRowVisible(row int) bool {
+	return cgo_wxHVScrolledWindow_IsRowVisible(o.Ptr(), row)
+}
+
+func (o *HVScrolledWindow) IsColumnVisible(column int) bool {
+	return cgo_wxHVScrolledWindow_IsColumnVisible(o.Ptr(), column)
+}
+
+func (o *HVScrolledWindow) RefreshRow(row int) {
+	cgo_wxHVScrolledWindow_RefreshRow(o.Ptr(), row)
+}
+
+func (o *HVScrolledWindow) RefreshColumn(column int) {
+	cgo_wxHVScrolledWindow_RefreshColumn(o.Ptr(), column)
+}
+
+func (o *HVScrolledWindow) ScrollRows(rows int) bool {
+	return cgo_wxHVScrolledWindow_ScrollRows(o.Ptr(), rows)
+}
+
+func (o *HVScrolledWindow) ScrollColumns(columns int) bool {
+	return cgo_wxHVScrolledWindow_ScrollColumns(o.Ptr(), columns)
+}
+
+func (o *HVScrolledWindow) ScrollToRow(row int) bool {
+	return cgo_wxHVScrolledWindow_ScrollToRow(o.Ptr(), row)
+}
+
+func (o *HVScrolledWindow) ScrollToColumn(column int) bool {
+	return cgo_wxHVScrolledWindow_ScrollToColumn(o.Ptr(), column)
+}
+
+func (o *HVScrolledWindow) CalcScrolledPosition(coord int) int {
+	return cgo_wxHVScrolledWindow_CalcScrolledPosition(o.Ptr(), coord)
+}
+
+func (o *HVScrolledWindow) CalcUnscrolledPosition(coord int) int {
+	return cgo_wxHVScrolledWindow_CalcUnscrolledPosition(o.Ptr(), coord)
+}
+
+func (o *HVScrolledWindow) DisableKeyboardScrolling() {
+	cgo_wxHVScrolledWindow_DisableKeyboardScrolling(o.Ptr())
+}
+
+func (o *HVScrolledWindow) EnablePhysicalScrolling(scrolling bool) {
+	cgo_wxHVScrolledWindow_EnablePhysicalScrolling(o.Ptr(), scrolling)
+}
+
+func (o *HVScrolledWindow) EnablePhysicalScrollingBoth(vscrolling bool, hscrolling bool) {
+	cgo_wxHVScrolledWindow_EnablePhysicalScrollingBoth(o.Ptr(), vscrolling, hscrolling)
+}
+
+func (o *HVScrolledWindow) GetRowColumnCount() Size {
+	retPtr := cgo_wxHVScrolledWindow_GetRowColumnCount(o.Ptr())
+	return sizeFromPtr(retPtr)
+}
+
+func (o *HVScrolledWindow) GetTargetWindow() unsafe.Pointer {
+	return cgo_wxHVScrolledWindow_GetTargetWindow(o.Ptr())
+}
+
+func (o *HVScrolledWindow) GetVisibleBegin() int {
+	return cgo_wxHVScrolledWindow_GetVisibleBegin(o.Ptr())
+}
+
+func (o *HVScrolledWindow) GetVisibleEnd() int {
+	return cgo_wxHVScrolledWindow_GetVisibleEnd(o.Ptr())
+}
+
+func (o *HVScrolledWindow) IsVisible(unit int) bool {
+	return cgo_wxHVScrolledWindow_IsVisible(o.Ptr(), unit)
+}
+
+func (o *HVScrolledWindow) IsVisibleCell(row int, column int) bool {
+	return cgo_wxHVScrolledWindow_IsVisibleCell(o.Ptr(), row, column)
+}
+
+func (o *HVScrolledWindow) RemoveScrollbar() {
+	cgo_wxHVScrolledWindow_RemoveScrollbar(o.Ptr())
+}
+
+func (o *HVScrolledWindow) ScrollLayout() bool {
+	return cgo_wxHVScrolledWindow_ScrollLayout(o.Ptr())
+}
+
+func (o *HVScrolledWindow) GetOrientationTargetSize() int {
+	return cgo_wxHVScrolledWindow_GetOrientationTargetSize(o.Ptr())
+}
+
+func (o *HVScrolledWindow) GetNonOrientationTargetSize() int {
+	return cgo_wxHVScrolledWindow_GetNonOrientationTargetSize(o.Ptr())
+}
+
+func (o *HVScrolledWindow) GetOrientation() int {
+	return cgo_wxHVScrolledWindow_GetOrientation(o.Ptr())
+}
+
+func (o *HVScrolledWindow) RefreshAll() {
+	cgo_wxHVScrolledWindow_RefreshAll(o.Ptr())
+}
+
+func (o *HVScrolledWindow) RefreshColumns(from int, to int) {
+	cgo_wxHVScrolledWindow_RefreshColumns(o.Ptr(), from, to)
+}
+
+func (o *HVScrolledWindow) RefreshRows(from int, to int) {
+	cgo_wxHVScrolledWindow_RefreshRows(o.Ptr(), from, to)
+}
+
+func (o *HVScrolledWindow) ScrollColumnPages(pages int) bool {
+	return cgo_wxHVScrolledWindow_ScrollColumnPages(o.Ptr(), pages)
+}
+
+func (o *HVScrolledWindow) ScrollRowPages(pages int) bool {
+	return cgo_wxHVScrolledWindow_ScrollRowPages(o.Ptr(), pages)
+}
+
+func (o *HVScrolledWindow) UpdateScrollbar() {
+	cgo_wxHVScrolledWindow_UpdateScrollbar(o.Ptr())
 }
 

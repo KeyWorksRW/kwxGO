@@ -62,9 +62,46 @@ func (o *FontMapper) GetAltForEncoding(encoding int, alt_encoding unsafe.Pointer
 	return cgo_wxFontMapper_GetAltForEncoding(o.Ptr(), encoding, alt_encoding, wxBuffer.Ptr())
 }
 
+func (o *FontMapper) GetAltForEncodingInteractive(encoding int, alt_encoding unsafe.Pointer, facename string, interactive bool) bool {
+	wxFacename := NewWxString(facename)
+	defer wxFacename.Free()
+	return cgo_wxFontMapper_GetAltForEncodingInteractive(o.Ptr(), encoding, alt_encoding, wxFacename.Ptr(), interactive)
+}
+
 func (o *FontMapper) IsEncodingAvailable(encoding int, buffer string) bool {
 	wxBuffer := NewWxString(buffer)
 	defer wxBuffer.Free()
 	return cgo_wxFontMapper_IsEncodingAvailable(o.Ptr(), encoding, wxBuffer.Ptr())
+}
+
+func (o *FontMapper) SetConfigPath(prefix string) {
+	wxPrefix := NewWxString(prefix)
+	defer wxPrefix.Free()
+	cgo_wxFontMapper_SetConfigPath(o.Ptr(), wxPrefix.Ptr())
+}
+
+func (o *FontMapper) SetDialogTitle(title string) {
+	wxTitle := NewWxString(title)
+	defer wxTitle.Free()
+	cgo_wxFontMapper_SetDialogTitle(o.Ptr(), wxTitle.Ptr())
+}
+
+func FontMapper_GetDefaultConfigPath() string {
+	retPtr := cgo_wxFontMapper_GetDefaultConfigPath()
+	return CStringToGoAndFree(retPtr)
+}
+
+func FontMapper_GetEncodingFromName(name string) int {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	return cgo_wxFontMapper_GetEncodingFromName(wxName.Ptr())
+}
+
+func FontMapper_Reset() {
+	cgo_wxFontMapper_Reset()
+}
+
+func (o *FontMapper) IsDummy() bool {
+	return cgo_wxFontMapper_IsDummy(o.Ptr())
 }
 

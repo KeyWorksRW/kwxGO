@@ -95,3 +95,7 @@ func (o *PropertyGridPageState) VirtualHeightChanged() {
 	cgo_wxPropertyGridPageState_VirtualHeightChanged(o.Ptr())
 }
 
+func (o *PropertyGridPageState) EnsureVirtualHeight() {
+	cgo_wxPropertyGridPageState_EnsureVirtualHeight(o.Ptr())
+}
+

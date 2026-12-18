@@ -18,6 +18,21 @@ func ViewFromPtr(ptr unsafe.Pointer) *View {
 	return obj
 }
 
+func (o *View) GetDocumentManager() unsafe.Pointer {
+	return cgo_wxView_GetDocumentManager(o.Ptr())
+}
+
+func (o *View) GetViewName() string {
+	retPtr := cgo_wxView_GetViewName(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *View) SetViewName(name string) {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	cgo_wxView_SetViewName(o.Ptr(), wxName.Ptr())
+}
+
 func (o *View) SetOnOnDraw(pFunction unsafe.Pointer) {
 	cgo_wxView_SetOnOnDraw(o.Ptr(), pFunction)
 }
@@ -48,6 +63,18 @@ func (o *View) SetOnOnCloseWithData(pFunction unsafe.Pointer, data unsafe.Pointe
 
 func (o *View) SetOnCloseResult(result bool) {
 	cgo_wxView_SetOnCloseResult(o.Ptr(), result)
+}
+
+func (o *View) OnClose(deleteWindow bool) bool {
+	return cgo_wxView_OnClose(o.Ptr(), deleteWindow)
+}
+
+func (o *View) OnCreate(document unsafe.Pointer, flags int) bool {
+	return cgo_wxView_OnCreate(o.Ptr(), document, flags)
+}
+
+func (o *View) OnUpdate(sender unsafe.Pointer, hint unsafe.Pointer) {
+	cgo_wxView_OnUpdate(o.Ptr(), sender, hint)
 }
 
 func (o *View) Activate(activate bool) {

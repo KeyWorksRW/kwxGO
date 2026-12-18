@@ -2,7 +2,28 @@
 
 package wx
 
-import "unsafe"
+/*
+// Forward-declare the Go-exported dispatcher with the matching export attributes so CGo's
+// generated redeclaration in _cgo_export.h is identical and harmless.
+#if defined(_WIN32) || defined(__CYGWIN__)
+extern __declspec(dllexport) void kwxGoDispatchHtmlTagHandlerHandleTag(void *data, void *tag, void *unused);
+#else
+extern void __attribute__((visibility("default"))) kwxGoDispatchHtmlTagHandlerHandleTag(void *data, void *tag, void *unused);
+#endif
+
+// Address of the dispatcher as the C function pointer the with-data setter stores; Go
+// itself never forms a C function pointer.
+static void *kwxGoHtmlTagHandlerHandleTagPointer(void)
+{
+    return (void *) kwxGoDispatchHtmlTagHandlerHandleTag;
+}
+*/
+import "C"
+import (
+	"runtime/cgo"
+	"sync"
+	"unsafe"
+)
 
 type KwxHtmlTagHandler struct{ HtmlTagHandler }
 
@@ -32,6 +53,10 @@ func (o *KwxHtmlTagHandler) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	if value, ok := htmlTagHandlerHandles.Load(o.Ptr()); ok {
+		htmlTagHandlerHandles.Delete(o.Ptr())
+		value.(cgo.Handle).Delete()
+	}
 	cgo_kwxHtmlTagHandler_Delete(o.Ptr())
 }
 
@@ -39,7 +64,88 @@ func (o *KwxHtmlTagHandler) SetOnGetSupportedTags(pFunction unsafe.Pointer) {
 	cgo_kwxHtmlTagHandler_SetOnGetSupportedTags(o.Ptr(), pFunction)
 }
 
-func (o *KwxHtmlTagHandler) SetOnHandleTag(pFunction unsafe.Pointer) {
-	cgo_kwxHtmlTagHandler_SetOnHandleTag(o.Ptr(), pFunction)
+func (o *KwxHtmlTagHandler) SetSupportedTags(tags string) {
+	wxTags := NewWxString(tags)
+	defer wxTags.Free()
+	cgo_kwxHtmlTagHandler_SetSupportedTags(o.Ptr(), wxTags.Ptr())
+}
+
+func (o *KwxHtmlTagHandler) SetOnHandleTagWithData(pFunction unsafe.Pointer, data unsafe.Pointer) {
+	cgo_kwxHtmlTagHandler_SetOnHandleTagWithData(o.Ptr(), pFunction, data)
+}
+
+func (o *KwxHtmlTagHandler) GetParser() unsafe.Pointer {
+	return cgo_kwxHtmlTagHandler_GetParser(o.Ptr())
+}
+
+// HtmlTagHook is the tag handler's HandleTag callback. tag is only valid for
+// the duration of the call; call SetHandleTagResult from inside it to publish
+// the bool HandleTag returns.
+type HtmlTagHook func(tag *HtmlTag)
+
+// htmlTagHandlerState is what the C with-data thunk recovers from its data
+// pointer: the caller's callback.
+type htmlTagHandlerState struct {
+	mu      sync.Mutex
+	handler HtmlTagHook
+}
+
+// htmlTagHandlerHandles maps a tag handler's native pointer to the cgo handle
+// whose value is its htmlTagHandlerState. Delete drops both.
+var htmlTagHandlerHandles sync.Map
+
+// hookHandle returns the cgo handle carrying this handler's callback, creating it
+// on first use so a handler that never installs one allocates nothing.
+func (o *KwxHtmlTagHandler) hookHandle() cgo.Handle {
+	if value, ok := htmlTagHandlerHandles.Load(o.Ptr()); ok {
+		return value.(cgo.Handle)
+	}
+	handle := cgo.NewHandle(&htmlTagHandlerState{})
+	if actual, loaded := htmlTagHandlerHandles.LoadOrStore(o.Ptr(), handle); loaded {
+		handle.Delete()
+		return actual.(cgo.Handle)
+	}
+	return handle
+}
+
+// SetOnHandleTag installs fn as this handler's HandleTag callback.
+func (o *KwxHtmlTagHandler) SetOnHandleTag(fn HtmlTagHook) {
+	handle := o.hookHandle()
+	state, ok := handle.Value().(*htmlTagHandlerState)
+	if !ok {
+		return
+	}
+	state.mu.Lock()
+	state.handler = fn
+	state.mu.Unlock()
+	cgo_kwxHtmlTagHandler_SetOnHandleTagWithData(o.Ptr(), C.kwxGoHtmlTagHandlerHandleTagPointer(), unsafe.Pointer(uintptr(handle)))
+}
+
+// SetHandleTagResult publishes what HandleTag returns; call it from inside the
+// SetOnHandleTag callback.
+func (o *KwxHtmlTagHandler) SetHandleTagResult(result bool) {
+	if result {
+		cgo_kwxHtmlTagHandler_SetHandleTagResult(o.Ptr(), 1)
+		return
+	}
+	cgo_kwxHtmlTagHandler_SetHandleTagResult(o.Ptr(), 0)
+}
+
+//export kwxGoDispatchHtmlTagHandlerHandleTag
+func kwxGoDispatchHtmlTagHandlerHandleTag(data unsafe.Pointer, tag unsafe.Pointer, unused unsafe.Pointer) {
+	if data == nil {
+		return
+	}
+	state, ok := cgo.Handle(uintptr(data)).Value().(*htmlTagHandlerState)
+	if !ok {
+		return
+	}
+	state.mu.Lock()
+	callback := state.handler
+	state.mu.Unlock()
+	if callback == nil {
+		return
+	}
+	callback(HtmlTagFromPtr(tag))
 }
 

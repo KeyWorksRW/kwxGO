@@ -30,3 +30,25 @@ func (o *DropTarget) SetDataObject(dataObject unsafe.Pointer) {
 	cgo_wxDropTarget_SetDataObject(o.Ptr(), dataObject)
 }
 
+func (o *DropTarget) OnDrop(x_coord int, y_coord int) bool {
+	return cgo_wxDropTarget_OnDrop(o.Ptr(), x_coord, y_coord)
+}
+
+func (o *DropTarget) GetDefaultAction() int {
+	return cgo_wxDropTarget_GetDefaultAction(o.Ptr())
+}
+
+func (o *DropTarget) GetMatchingPair() *DataFormat {
+	ptr := cgo_wxDropTarget_GetMatchingPair(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &DataFormat{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *DropTarget) OnLeave() {
+	cgo_wxDropTarget_OnLeave(o.Ptr())
+}
+

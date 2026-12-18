@@ -32,3 +32,7 @@ func NewGenericNotificationMessage(title string, message string, parent unsafe.P
 	return obj
 }
 
+func GenericNotificationMessage_SetDefaultTimeout(timeout int) {
+	cgo_wxGenericNotificationMessage_SetDefaultTimeout(timeout)
+}
+

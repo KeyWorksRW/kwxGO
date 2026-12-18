@@ -80,3 +80,15 @@ func NumberFormatter_ToStringLongLong(value int64, style int) string {
 	return CStringToGoAndFree(retPtr)
 }
 
+func NumberFormatter_FromStringLongLong(s string, value unsafe.Pointer) bool {
+	wxS := NewWxString(s)
+	defer wxS.Free()
+	return cgo_wxNumberFormatter_FromStringLongLong(wxS.Ptr(), value)
+}
+
+func NumberFormatter_FromStringULongLong(s string, value unsafe.Pointer) bool {
+	wxS := NewWxString(s)
+	defer wxS.Free()
+	return cgo_wxNumberFormatter_FromStringULongLong(wxS.Ptr(), value)
+}
+

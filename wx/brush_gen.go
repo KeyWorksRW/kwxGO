@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type Brush struct{ BaseObject }
+type Brush struct{ GDIObject }
 
 // BrushFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -103,5 +103,17 @@ func (o *Brush) SetStipple(stipple unsafe.Pointer) {
 
 func (o *Brush) SetStyle(style int) {
 	cgo_wxBrush_SetStyle(o.Ptr(), style)
+}
+
+func (o *Brush) IsHatch() bool {
+	return cgo_wxBrush_IsHatch(o.Ptr())
+}
+
+func (o *Brush) IsTransparent() bool {
+	return cgo_wxBrush_IsTransparent(o.Ptr())
+}
+
+func (o *Brush) IsNonTransparent() bool {
+	return cgo_wxBrush_IsNonTransparent(o.Ptr())
 }
 

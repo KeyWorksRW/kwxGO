@@ -22,3 +22,7 @@ func (o *TimerEvent) GetInterval() int {
 	return cgo_wxTimerEvent_GetInterval(o.Ptr())
 }
 
+func (o *TimerEvent) GetTimer() unsafe.Pointer {
+	return cgo_wxTimerEvent_GetTimer(o.Ptr())
+}
+

@@ -22,3 +22,63 @@ func (o *VarHScrollHelper) SetOnOnGetColumnWidth(pFunction unsafe.Pointer) {
 	cgo_wxVarHScrollHelper_SetOnOnGetColumnWidth(o.Ptr(), pFunction)
 }
 
+func (o *VarHScrollHelper) SetOnOnGetColumnWidthWithData(pFunction unsafe.Pointer, data unsafe.Pointer) {
+	cgo_wxVarHScrollHelper_SetOnOnGetColumnWidthWithData(o.Ptr(), pFunction, data)
+}
+
+func (o *VarHScrollHelper) SetOnGetColumnWidthResult(result int) {
+	cgo_wxVarHScrollHelper_SetOnGetColumnWidthResult(o.Ptr(), result)
+}
+
+func (o *VarHScrollHelper) GetPendingColumn() uint {
+	return cgo_wxVarHScrollHelper_GetPendingColumn(o.Ptr())
+}
+
+func (o *VarHScrollHelper) SetColumnCount(columnCount int) {
+	cgo_wxVarHScrollHelper_SetColumnCount(o.Ptr(), columnCount)
+}
+
+func (o *VarHScrollHelper) GetColumnCount() int {
+	return cgo_wxVarHScrollHelper_GetColumnCount(o.Ptr())
+}
+
+func (o *VarHScrollHelper) GetVisibleBegin() int {
+	return cgo_wxVarHScrollHelper_GetVisibleBegin(o.Ptr())
+}
+
+func (o *VarHScrollHelper) GetVisibleEnd() int {
+	return cgo_wxVarHScrollHelper_GetVisibleEnd(o.Ptr())
+}
+
+func (o *VarHScrollHelper) IsColumnVisible(column int) bool {
+	return cgo_wxVarHScrollHelper_IsColumnVisible(o.Ptr(), column)
+}
+
+func (o *VarHScrollHelper) RefreshColumn(column int) {
+	cgo_wxVarHScrollHelper_RefreshColumn(o.Ptr(), column)
+}
+
+func (o *VarHScrollHelper) RefreshColumns(from int, to int) {
+	cgo_wxVarHScrollHelper_RefreshColumns(o.Ptr(), from, to)
+}
+
+func (o *VarHScrollHelper) ScrollColumns(columns int) bool {
+	return cgo_wxVarHScrollHelper_ScrollColumns(o.Ptr(), columns)
+}
+
+func (o *VarHScrollHelper) ScrollColumnPages(pages int) bool {
+	return cgo_wxVarHScrollHelper_ScrollColumnPages(o.Ptr(), pages)
+}
+
+func (o *VarHScrollHelper) ScrollToColumn(column int) bool {
+	return cgo_wxVarHScrollHelper_ScrollToColumn(o.Ptr(), column)
+}
+
+func (o *VarHScrollHelper) RefreshAll() {
+	cgo_wxVarHScrollHelper_RefreshAll(o.Ptr())
+}
+
+func (o *VarHScrollHelper) EnablePhysicalScrolling(scrolling bool) {
+	cgo_wxVarHScrollHelper_EnablePhysicalScrolling(o.Ptr(), scrolling)
+}
+

@@ -85,8 +85,14 @@ func (o *Notebook) GetTabOrientation() int {
 	return cgo_wxNotebook_GetTabOrientation(o.Ptr())
 }
 
-func (o *Notebook) GetThemeBackgroundColour() unsafe.Pointer {
-	return cgo_wxNotebook_GetThemeBackgroundColour(o.Ptr())
+func (o *Notebook) GetThemeBackgroundColour() *Colour {
+	ptr := cgo_wxNotebook_GetThemeBackgroundColour(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *Notebook) SendPageChangingEvent(nPage int) bool {

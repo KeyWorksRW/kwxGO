@@ -32,6 +32,7 @@ func (o *KwxWizardPage) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_kwxWizardPage_Delete(o.Ptr())
 }
 

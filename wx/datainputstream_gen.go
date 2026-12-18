@@ -31,3 +31,61 @@ func (o *DataInputStream) ReadString() string {
 	return WxStringToGoAndFree(retPtr)
 }
 
+func (o *DataInputStream) BigEndianOrdered(beOrder bool) {
+	cgo_wxDataInputStream_BigEndianOrdered(o.Ptr(), beOrder)
+}
+
+func (o *DataInputStream) IsOk() bool {
+	return cgo_wxDataInputStream_IsOk(o.Ptr())
+}
+
+func (o *DataInputStream) UseBasicPrecisions() {
+	cgo_wxDataInputStream_UseBasicPrecisions(o.Ptr())
+}
+
+func (o *DataInputStream) Read16Buffer(buffer unsafe.Pointer, size int) {
+	cgo_wxDataInputStream_Read16Buffer(o.Ptr(), buffer, size)
+}
+
+func (o *DataInputStream) Read32() uint32 {
+	return cgo_wxDataInputStream_Read32(o.Ptr())
+}
+
+func (o *DataInputStream) Read32Buffer(buffer unsafe.Pointer, size int) {
+	cgo_wxDataInputStream_Read32Buffer(o.Ptr(), buffer, size)
+}
+
+func (o *DataInputStream) Read64() int64 {
+	return cgo_wxDataInputStream_Read64(o.Ptr())
+}
+
+func (o *DataInputStream) Read64Buffer(buffer unsafe.Pointer, size int) {
+	cgo_wxDataInputStream_Read64Buffer(o.Ptr(), buffer, size)
+}
+
+func (o *DataInputStream) ReadLL() *LongLong {
+	ptr := cgo_wxDataInputStream_ReadLL(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &LongLong{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *DataInputStream) Read8() uint8 {
+	return cgo_wxDataInputStream_Read8(o.Ptr())
+}
+
+func (o *DataInputStream) Read8Buffer(buffer unsafe.Pointer, size int) {
+	cgo_wxDataInputStream_Read8Buffer(o.Ptr(), buffer, size)
+}
+
+func (o *DataInputStream) ReadDoubleBuffer(buffer unsafe.Pointer, size int) {
+	cgo_wxDataInputStream_ReadDoubleBuffer(o.Ptr(), buffer, size)
+}
+
+func (o *DataInputStream) ReadFloat() float32 {
+	return cgo_wxDataInputStream_ReadFloat(o.Ptr())
+}
+

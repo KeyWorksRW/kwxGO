@@ -18,6 +18,106 @@ func AppFromPtr(ptr unsafe.Pointer) *App {
 	return obj
 }
 
+func App_CheckBuildOptions(options_signature string, component_name string) bool {
+	return cgo_wxApp_CheckBuildOptions(options_signature, component_name)
+}
+
+func App_GetInstance() unsafe.Pointer {
+	return cgo_wxApp_GetInstance()
+}
+
+func (o *App) GetClassName() string {
+	retPtr := cgo_wxApp_GetClassName(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *App) GetVendorDisplayName() string {
+	retPtr := cgo_wxApp_GetVendorDisplayName(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *App) SetClassName(name string) {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	cgo_wxApp_SetClassName(o.Ptr(), wxName.Ptr())
+}
+
+func (o *App) SetVendorDisplayName(name string) {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	cgo_wxApp_SetVendorDisplayName(o.Ptr(), wxName.Ptr())
+}
+
+func (o *App) GetErrorExitCode() int {
+	return cgo_wxApp_GetErrorExitCode(o.Ptr())
+}
+
+func (o *App) GetMainLoop() unsafe.Pointer {
+	return cgo_wxApp_GetMainLoop(o.Ptr())
+}
+
+func (o *App) HasPendingEvents() bool {
+	return cgo_wxApp_HasPendingEvents(o.Ptr())
+}
+
+func (o *App) SuspendProcessingOfPendingEvents() {
+	cgo_wxApp_SuspendProcessingOfPendingEvents(o.Ptr())
+}
+
+func (o *App) ResumeProcessingOfPendingEvents() {
+	cgo_wxApp_ResumeProcessingOfPendingEvents(o.Ptr())
+}
+
+func (o *App) CallOnExit() int {
+	return cgo_wxApp_CallOnExit(o.Ptr())
+}
+
+func App_GetFatalErrorExitCode() int {
+	return cgo_wxApp_GetFatalErrorExitCode()
+}
+
+func App_SetFatalErrorExitCode(code int) {
+	cgo_wxApp_SetFatalErrorExitCode(code)
+}
+
+func App_GetTraitsIfExists() unsafe.Pointer {
+	return cgo_wxApp_GetTraitsIfExists()
+}
+
+func App_IsMainLoopRunning() bool {
+	return cgo_wxApp_IsMainLoopRunning()
+}
+
+func (o *App) GetUseBestVisual() bool {
+	return cgo_wxApp_GetUseBestVisual(o.Ptr())
+}
+
+func (o *App) SetUseBestVisual(flag bool, force_true_colour bool) {
+	cgo_wxApp_SetUseBestVisual(o.Ptr(), flag, force_true_colour)
+}
+
+func (o *App) MSWProcessPendingEventsIfNeeded() {
+	cgo_wxApp_MSWProcessPendingEventsIfNeeded(o.Ptr())
+}
+
+func App_GetGUIInstance() unsafe.Pointer {
+	return cgo_wxApp_GetGUIInstance()
+}
+
+func App_GetMainTopWindow() unsafe.Pointer {
+	return cgo_wxApp_GetMainTopWindow()
+}
+
+func App_IsRegisteredClassName(name string) bool {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	return cgo_wxApp_IsRegisteredClassName(wxName.Ptr())
+}
+
+func App_UnregisterWindowClasses() {
+	cgo_wxApp_UnregisterWindowClasses()
+}
+
 func App_GetApp() unsafe.Pointer {
 	return cgo_wxApp_GetApp()
 }
@@ -89,6 +189,61 @@ func (o *App) GetTraits() unsafe.Pointer {
 
 func (o *App) ExitMainLoop() {
 	cgo_wxApp_ExitMainLoop(o.Ptr())
+}
+
+func (o *App) GetArgc() int {
+	return cgo_wxApp_GetArgc(o.Ptr())
+}
+
+func (o *App) GetCommandLine() string {
+	retPtr := cgo_wxApp_GetCommandLine(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *App) GetArgvArray() *ArrayString {
+	ptr := cgo_wxApp_GetArgvArray(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayString{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *App) OnInit() bool {
+	return cgo_wxApp_OnInit(o.Ptr())
+}
+
+func (o *App) OnExit() int {
+	return cgo_wxApp_OnExit(o.Ptr())
+}
+
+func (o *App) OnRun() int {
+	return cgo_wxApp_OnRun(o.Ptr())
+}
+
+func (o *App) OnCmdLineParsed(parser unsafe.Pointer) bool {
+	return cgo_wxApp_OnCmdLineParsed(o.Ptr(), parser)
+}
+
+func (o *App) OnInitCmdLine(parser unsafe.Pointer) {
+	cgo_wxApp_OnInitCmdLine(o.Ptr(), parser)
+}
+
+func (o *App) FilterEvent(event unsafe.Pointer) int {
+	return cgo_wxApp_FilterEvent(o.Ptr(), event)
+}
+
+func (o *App) OnAssertFailure(file string, line int, fn string, cond string, msg string) {
+	cgo_wxApp_OnAssertFailure(o.Ptr(), file, line, fn, cond, msg)
+}
+
+func (o *App) SetOnOnInit(pFunction unsafe.Pointer) {
+	cgo_wxApp_SetOnOnInit(o.Ptr(), pFunction)
+}
+
+func (o *App) SetOnOnRun(pFunction unsafe.Pointer) {
+	cgo_wxApp_SetOnOnRun(o.Ptr(), pFunction)
 }
 
 func (o *App) SetOnOnCmdLineParsed(pFunction unsafe.Pointer) {

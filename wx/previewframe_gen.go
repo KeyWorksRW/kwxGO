@@ -40,10 +40,15 @@ func (o *PreviewFrame) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxPreviewFrame_Delete(o.Ptr())
 }
 
 func (o *PreviewFrame) Initialize() {
 	cgo_wxPreviewFrame_Initialize(o.Ptr())
+}
+
+func (o *PreviewFrame) GetControlBar() unsafe.Pointer {
+	return cgo_wxPreviewFrame_GetControlBar(o.Ptr())
 }
 

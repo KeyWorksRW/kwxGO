@@ -67,8 +67,14 @@ func (o *ColourPropertyValue) SetType(typ uint) {
 	cgo_wxColourPropertyValue_SetType(o.Ptr(), typ)
 }
 
-func (o *ColourPropertyValue) GetColour() unsafe.Pointer {
-	return cgo_wxColourPropertyValue_GetColour(o.Ptr())
+func (o *ColourPropertyValue) GetColour() *Colour {
+	ptr := cgo_wxColourPropertyValue_GetColour(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *ColourPropertyValue) SetColour(colour unsafe.Pointer) {

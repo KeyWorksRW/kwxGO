@@ -32,6 +32,7 @@ func (o *RichTextStyleComboCtrl) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxRichTextStyleComboCtrl_Delete(o.Ptr())
 }
 
@@ -53,5 +54,9 @@ func (o *RichTextStyleComboCtrl) SetRichTextCtrl(ctrl unsafe.Pointer) {
 
 func (o *RichTextStyleComboCtrl) GetRichTextCtrl() unsafe.Pointer {
 	return cgo_wxRichTextStyleComboCtrl_GetRichTextCtrl(o.Ptr())
+}
+
+func (o *RichTextStyleComboCtrl) GetButton() unsafe.Pointer {
+	return cgo_wxRichTextStyleComboCtrl_GetButton(o.Ptr())
 }
 

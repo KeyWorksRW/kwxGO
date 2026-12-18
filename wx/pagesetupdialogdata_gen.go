@@ -18,6 +18,14 @@ func PageSetupDialogDataFromPtr(ptr unsafe.Pointer) *PageSetupDialogData {
 	return obj
 }
 
+func (o *PageSetupDialogData) IsOk() bool {
+	return cgo_wxPageSetupDialogData_IsOk(o.Ptr())
+}
+
+func (o *PageSetupDialogData) Ok() bool {
+	return cgo_wxPageSetupDialogData_Ok(o.Ptr())
+}
+
 func (o *PageSetupDialogData) Assign(data unsafe.Pointer) {
 	cgo_wxPageSetupDialogData_Assign(o.Ptr(), data)
 }

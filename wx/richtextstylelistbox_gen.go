@@ -32,6 +32,7 @@ func (o *RichTextStyleListBox) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxRichTextStyleListBox_Delete(o.Ptr())
 }
 

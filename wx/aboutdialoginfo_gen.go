@@ -181,3 +181,45 @@ func (o *AboutDialogInfo) SetWebSite(url string, desc string) {
 	cgo_wxAboutDialogInfo_SetWebSite(o.Ptr(), wxUrl.Ptr(), wxDesc.Ptr())
 }
 
+func (o *AboutDialogInfo) GetArtists() unsafe.Pointer {
+	return cgo_wxAboutDialogInfo_GetArtists(o.Ptr())
+}
+
+func (o *AboutDialogInfo) GetCopyrightToDisplay() string {
+	retPtr := cgo_wxAboutDialogInfo_GetCopyrightToDisplay(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *AboutDialogInfo) GetDescriptionAndCredits() string {
+	retPtr := cgo_wxAboutDialogInfo_GetDescriptionAndCredits(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *AboutDialogInfo) GetDevelopers() unsafe.Pointer {
+	return cgo_wxAboutDialogInfo_GetDevelopers(o.Ptr())
+}
+
+func (o *AboutDialogInfo) GetDocWriters() unsafe.Pointer {
+	return cgo_wxAboutDialogInfo_GetDocWriters(o.Ptr())
+}
+
+func (o *AboutDialogInfo) GetTranslators() unsafe.Pointer {
+	return cgo_wxAboutDialogInfo_GetTranslators(o.Ptr())
+}
+
+func (o *AboutDialogInfo) HasCopyright() bool {
+	return cgo_wxAboutDialogInfo_HasCopyright(o.Ptr())
+}
+
+func (o *AboutDialogInfo) HasDescription() bool {
+	return cgo_wxAboutDialogInfo_HasDescription(o.Ptr())
+}
+
+func (o *AboutDialogInfo) HasVersion() bool {
+	return cgo_wxAboutDialogInfo_HasVersion(o.Ptr())
+}
+
+func (o *AboutDialogInfo) IsSimple() bool {
+	return cgo_wxAboutDialogInfo_IsSimple(o.Ptr())
+}
+

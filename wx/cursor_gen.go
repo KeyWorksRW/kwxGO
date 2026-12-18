@@ -67,3 +67,8 @@ func NewCursorFromXPMString(xpm string) *Cursor {
 	return obj
 }
 
+func (o *Cursor) GetHotSpot() Point {
+	retPtr := cgo_wxCursor_GetHotSpot(o.Ptr())
+	return pointFromPtr(retPtr)
+}
+

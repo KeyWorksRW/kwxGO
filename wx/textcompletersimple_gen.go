@@ -22,3 +22,14 @@ func (o *TextCompleterSimple) SetOnGetCompletions(pFunction unsafe.Pointer) {
 	cgo_wxTextCompleterSimple_SetOnGetCompletions(o.Ptr(), pFunction)
 }
 
+func (o *TextCompleterSimple) Start(prefix string) bool {
+	wxPrefix := NewWxString(prefix)
+	defer wxPrefix.Free()
+	return cgo_wxTextCompleterSimple_Start(o.Ptr(), wxPrefix.Ptr())
+}
+
+func (o *TextCompleterSimple) GetNext() string {
+	retPtr := cgo_wxTextCompleterSimple_GetNext(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+

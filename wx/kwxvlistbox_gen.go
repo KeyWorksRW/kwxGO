@@ -32,6 +32,7 @@ func (o *KwxVListBox) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_kwxVListBox_Delete(o.Ptr())
 }
 

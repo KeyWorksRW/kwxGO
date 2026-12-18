@@ -43,7 +43,13 @@ func (o *BitmapVector) Add(item unsafe.Pointer) {
 	cgo_wxBitmapVector_Add(o.Ptr(), item)
 }
 
-func (o *BitmapVector) Item(index int) unsafe.Pointer {
-	return cgo_wxBitmapVector_Item(o.Ptr(), index)
+func (o *BitmapVector) Item(index int) *Bitmap {
+	ptr := cgo_wxBitmapVector_Item(o.Ptr(), index)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
 }
 

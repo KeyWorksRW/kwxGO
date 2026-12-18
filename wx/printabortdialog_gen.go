@@ -34,6 +34,7 @@ func (o *PrintAbortDialog) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxPrintAbortDialog_Delete(o.Ptr())
 }
 

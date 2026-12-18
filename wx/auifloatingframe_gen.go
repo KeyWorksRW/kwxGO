@@ -32,6 +32,7 @@ func (o *AuiFloatingFrame) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxAuiFloatingFrame_Delete(o.Ptr())
 }
 

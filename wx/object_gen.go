@@ -33,6 +33,10 @@ func (o *Object) GetClassInfo() unsafe.Pointer {
 	return cgo_wxObject_GetClassInfo(o.Ptr())
 }
 
+func (o *Object) UnShare() {
+	cgo_wxObject_UnShare(o.Ptr())
+}
+
 func (o *Object) GetClientClosure() unsafe.Pointer {
 	return cgo_wxObject_GetClientClosure(o.Ptr())
 }

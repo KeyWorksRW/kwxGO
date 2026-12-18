@@ -30,6 +30,12 @@ func (o *OwnerDrawnComboBox) AppendWithClientData(item string, clientData unsafe
 	return cgo_wxOwnerDrawnComboBox_AppendWithClientData(o.Ptr(), wxItem.Ptr(), clientData)
 }
 
+func (o *OwnerDrawnComboBox) AppendWithClientObject(item string, clientObject *ClientData) int {
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	return cgo_wxOwnerDrawnComboBox_AppendWithClientObject(o.Ptr(), wxItem.Ptr(), clientDataPtr(clientObject))
+}
+
 func (o *OwnerDrawnComboBox) Clear() {
 	cgo_wxOwnerDrawnComboBox_Clear(o.Ptr())
 }
@@ -46,10 +52,12 @@ func NewOwnerDrawnComboBox(parent unsafe.Pointer, id int, value string, x int, y
 	return obj
 }
 
-func NewOwnerDrawnComboBoxWithChoices(parent unsafe.Pointer, id int, value string, x int, y int, width int, height int, count int, choices unsafe.Pointer, style int) *OwnerDrawnComboBox {
+func NewOwnerDrawnComboBoxWithChoices(parent unsafe.Pointer, id int, value string, x int, y int, width int, height int, choices []string, style int) *OwnerDrawnComboBox {
 	wxValue := NewWxString(value)
 	defer wxValue.Free()
-	ptr := cgo_wxOwnerDrawnComboBox_CreateWithChoices(parent, id, wxValue.Ptr(), x, y, width, height, count, choices, style)
+	choicesPtr, releaseChoices := wxStringTable(choices)
+	defer releaseChoices()
+	ptr := cgo_wxOwnerDrawnComboBox_CreateWithChoices(parent, id, wxValue.Ptr(), x, y, width, height, len(choices), choicesPtr, style)
 	if ptr == nil {
 		return nil
 	}
@@ -58,7 +66,7 @@ func NewOwnerDrawnComboBoxWithChoices(parent unsafe.Pointer, id int, value strin
 	return obj
 }
 
-func (o *OwnerDrawnComboBox) Delete(index uint) {
+func (o *OwnerDrawnComboBox) DeleteItem(index uint) {
 	cgo_wxOwnerDrawnComboBox_Delete(o.Ptr(), index)
 }
 
@@ -68,8 +76,12 @@ func (o *OwnerDrawnComboBox) FindString(str string, caseSensitive bool) int {
 	return cgo_wxOwnerDrawnComboBox_FindString(o.Ptr(), wxStr.Ptr(), caseSensitive)
 }
 
-func (o *OwnerDrawnComboBox) GetClientData(index uint) unsafe.Pointer {
-	return cgo_wxOwnerDrawnComboBox_GetClientData(o.Ptr(), index)
+func (o *OwnerDrawnComboBox) GetClientData(index uint) *ClientData {
+	return ClientDataFromPtr(cgo_wxOwnerDrawnComboBox_GetClientData(o.Ptr(), index))
+}
+
+func (o *OwnerDrawnComboBox) GetClientObject(index uint) *ClientData {
+	return ClientDataFromPtr(cgo_wxOwnerDrawnComboBox_GetClientObject(o.Ptr(), index))
 }
 
 func (o *OwnerDrawnComboBox) GetCount() uint {
@@ -88,6 +100,10 @@ func (o *OwnerDrawnComboBox) GetString(index uint) string {
 func (o *OwnerDrawnComboBox) GetStringSelection() string {
 	retPtr := cgo_wxOwnerDrawnComboBox_GetStringSelection(o.Ptr())
 	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *OwnerDrawnComboBox) HasClientObjectData() bool {
+	return cgo_wxOwnerDrawnComboBox_HasClientObjectData(o.Ptr())
 }
 
 func (o *OwnerDrawnComboBox) Insert(item string, pos uint) int {
@@ -114,6 +130,10 @@ func (o *OwnerDrawnComboBox) SetClientData(index uint, data unsafe.Pointer) {
 	cgo_wxOwnerDrawnComboBox_SetClientData(o.Ptr(), index, data)
 }
 
+func (o *OwnerDrawnComboBox) SetClientObject(index uint, data *ClientData) {
+	cgo_wxOwnerDrawnComboBox_SetClientObject(o.Ptr(), index, clientDataPtr(data))
+}
+
 func (o *OwnerDrawnComboBox) SetSelection(index int) {
 	cgo_wxOwnerDrawnComboBox_SetSelection(o.Ptr(), index)
 }
@@ -128,5 +148,97 @@ func (o *OwnerDrawnComboBox) SetStringSelection(str string) {
 	wxStr := NewWxString(str)
 	defer wxStr.Free()
 	cgo_wxOwnerDrawnComboBox_SetStringSelection(o.Ptr(), wxStr.Ptr())
+}
+
+func (o *OwnerDrawnComboBox) SetPopupControl(popup unsafe.Pointer) {
+	cgo_wxOwnerDrawnComboBox_SetPopupControl(o.Ptr(), popup)
+}
+
+func (o *OwnerDrawnComboBox) GetWidestItem() int {
+	return cgo_wxOwnerDrawnComboBox_GetWidestItem(o.Ptr())
+}
+
+func (o *OwnerDrawnComboBox) GetWidestItemWidth() int {
+	return cgo_wxOwnerDrawnComboBox_GetWidestItemWidth(o.Ptr())
+}
+
+func (o *OwnerDrawnComboBox) IsSorted() bool {
+	return cgo_wxOwnerDrawnComboBox_IsSorted(o.Ptr())
+}
+
+func (o *OwnerDrawnComboBox) AppendString(item string) {
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	cgo_wxItemContainer_AppendString(o.Ptr(), wxItem.Ptr())
+}
+
+func (o *OwnerDrawnComboBox) DetachClientObject(n uint) *ClientData {
+	return ClientDataFromPtr(cgo_wxItemContainer_DetachClientObject(o.Ptr(), n))
+}
+
+func (o *OwnerDrawnComboBox) GetClientDataType() int {
+	return cgo_wxItemContainer_GetClientDataType(o.Ptr())
+}
+
+func (o *OwnerDrawnComboBox) HasClientUntypedData() bool {
+	return cgo_wxItemContainer_HasClientUntypedData(o.Ptr())
+}
+
+func (o *OwnerDrawnComboBox) GetStrings() *ArrayString {
+	ptr := cgo_wxItemContainer_GetStrings(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayString{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *OwnerDrawnComboBox) IsEmpty() bool {
+	return cgo_wxItemContainer_IsEmpty(o.Ptr())
+}
+
+func (o *OwnerDrawnComboBox) Select(n int) {
+	cgo_wxItemContainer_Select(o.Ptr(), n)
+}
+
+func (o *OwnerDrawnComboBox) AppendItems(count int, items unsafe.Pointer) int {
+	return cgo_wxItemContainer_AppendItems(o.Ptr(), count, items)
+}
+
+func (o *OwnerDrawnComboBox) AppendItemsWithData(count int, items unsafe.Pointer, data unsafe.Pointer) int {
+	return cgo_wxItemContainer_AppendItemsWithData(o.Ptr(), count, items, data)
+}
+
+func (o *OwnerDrawnComboBox) AppendItemsWithClientObject(count int, items unsafe.Pointer, clientObjects unsafe.Pointer) int {
+	return cgo_wxItemContainer_AppendItemsWithClientObject(o.Ptr(), count, items, clientObjects)
+}
+
+func (o *OwnerDrawnComboBox) InsertItems(count int, items unsafe.Pointer, pos uint) int {
+	return cgo_wxItemContainer_InsertItems(o.Ptr(), count, items, pos)
+}
+
+func (o *OwnerDrawnComboBox) InsertStrings(items []string, pos uint) {
+	itemsPtr, releaseItems := wxStringTable(items)
+	defer releaseItems()
+	cgo_wxItemContainer_InsertStrings(o.Ptr(), len(items), itemsPtr, pos)
+}
+
+func (o *OwnerDrawnComboBox) Set(count int, items unsafe.Pointer) {
+	cgo_wxItemContainer_Set(o.Ptr(), count, items)
+}
+
+func (o *OwnerDrawnComboBox) SetStrings(items []string) {
+	itemsPtr, releaseItems := wxStringTable(items)
+	defer releaseItems()
+	cgo_wxItemContainer_SetStrings(o.Ptr(), len(items), itemsPtr)
+}
+
+func (o *OwnerDrawnComboBox) Delete(pos uint) {
+	cgo_wxItemContainer_Delete(o.Ptr(), pos)
+}
+
+func (o *OwnerDrawnComboBox) HasClientData() bool {
+	return cgo_wxItemContainer_HasClientData(o.Ptr())
 }
 

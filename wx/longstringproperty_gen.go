@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type LongStringProperty struct{ PGProperty }
+type LongStringProperty struct{ EditorDialogProperty }
 
 // LongStringPropertyFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.

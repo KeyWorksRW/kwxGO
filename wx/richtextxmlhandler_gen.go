@@ -39,3 +39,15 @@ func (o *RichTextXMLHandler) Delete() {
 	cgo_wxRichTextXMLHandler_Delete(o.Ptr())
 }
 
+func RichTextXMLHandler_ClearNodeToClassMap() {
+	cgo_wxRichTextXMLHandler_ClearNodeToClassMap()
+}
+
+func RichTextXMLHandler_RegisterNodeName(nodeName string, className string) {
+	wxNodeName := NewWxString(nodeName)
+	defer wxNodeName.Free()
+	wxClassName := NewWxString(className)
+	defer wxClassName.Free()
+	cgo_wxRichTextXMLHandler_RegisterNodeName(wxNodeName.Ptr(), wxClassName.Ptr())
+}
+

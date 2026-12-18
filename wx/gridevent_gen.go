@@ -18,6 +18,50 @@ func GridEventFromPtr(ptr unsafe.Pointer) *GridEvent {
 	return obj
 }
 
+func (o *GridEvent) Clone() unsafe.Pointer {
+	return cgo_wxGridEvent_Clone(o.Ptr())
+}
+
+func (o *GridEvent) CmdDown() bool {
+	return cgo_wxGridEvent_CmdDown(o.Ptr())
+}
+
+func (o *GridEvent) GetModifiers() int {
+	return cgo_wxGridEvent_GetModifiers(o.Ptr())
+}
+
+func (o *GridEvent) HasAnyModifiers() bool {
+	return cgo_wxGridEvent_HasAnyModifiers(o.Ptr())
+}
+
+func (o *GridEvent) HasModifiers() bool {
+	return cgo_wxGridEvent_HasModifiers(o.Ptr())
+}
+
+func (o *GridEvent) RawControlDown() bool {
+	return cgo_wxGridEvent_RawControlDown(o.Ptr())
+}
+
+func (o *GridEvent) SetAltDown(down bool) {
+	cgo_wxGridEvent_SetAltDown(o.Ptr(), down)
+}
+
+func (o *GridEvent) SetControlDown(down bool) {
+	cgo_wxGridEvent_SetControlDown(o.Ptr(), down)
+}
+
+func (o *GridEvent) SetMetaDown(down bool) {
+	cgo_wxGridEvent_SetMetaDown(o.Ptr(), down)
+}
+
+func (o *GridEvent) SetRawControlDown(down bool) {
+	cgo_wxGridEvent_SetRawControlDown(o.Ptr(), down)
+}
+
+func (o *GridEvent) SetShiftDown(down bool) {
+	cgo_wxGridEvent_SetShiftDown(o.Ptr(), down)
+}
+
 func (o *GridEvent) AltDown() bool {
 	return cgo_wxGridEvent_AltDown(o.Ptr())
 }

@@ -46,3 +46,25 @@ func (o *NavigationKeyEvent) ShouldPropagate() int {
 	return cgo_wxNavigationKeyEvent_ShouldPropagate(o.Ptr())
 }
 
+func NewNavigationKeyEventDefault() *NavigationKeyEvent {
+	ptr := cgo_wxNavigationKeyEvent_CreateDefault()
+	if ptr == nil {
+		return nil
+	}
+	obj := &NavigationKeyEvent{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *NavigationKeyEvent) IsFromTab() bool {
+	return cgo_wxNavigationKeyEvent_IsFromTab(o.Ptr())
+}
+
+func (o *NavigationKeyEvent) SetFlags(flags int) {
+	cgo_wxNavigationKeyEvent_SetFlags(o.Ptr(), flags)
+}
+
+func (o *NavigationKeyEvent) SetFromTab(bIs bool) {
+	cgo_wxNavigationKeyEvent_SetFromTab(o.Ptr(), bIs)
+}
+

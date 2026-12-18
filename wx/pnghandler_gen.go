@@ -28,3 +28,13 @@ func NewPNGHandler() *PNGHandler {
 	return obj
 }
 
+func PNGHandler_GetLibraryVersionInfo() *VersionInfo {
+	ptr := cgo_wxPNGHandler_GetLibraryVersionInfo()
+	if ptr == nil {
+		return nil
+	}
+	obj := &VersionInfo{}
+	obj.SetPtr(ptr)
+	return obj
+}
+

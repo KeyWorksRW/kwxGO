@@ -30,18 +30,30 @@ func NewUILocaleFromTag(tag string) *UILocale {
 	return obj
 }
 
-func UILocale_FromTag(tag string) unsafe.Pointer {
+func UILocale_FromTag(tag string) *UILocale {
 	wxTag := NewWxString(tag)
 	defer wxTag.Free()
-	return cgo_wxUILocale_FromTag(wxTag.Ptr())
+	ptr := cgo_wxUILocale_FromTag(wxTag.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &UILocale{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func UILocale_GetLanguageInfo(lang int) unsafe.Pointer {
 	return cgo_wxUILocale_GetLanguageInfo(lang)
 }
 
-func UILocale_GetCurrent() unsafe.Pointer {
-	return cgo_wxUILocale_GetCurrent()
+func UILocale_GetCurrent() *UILocale {
+	ptr := cgo_wxUILocale_GetCurrent()
+	if ptr == nil {
+		return nil
+	}
+	obj := &UILocale{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *UILocale) Delete() {
@@ -141,6 +153,86 @@ func UILocale_GetLanguageName(language int) string {
 func UILocale_GetLanguageCanonicalName(language int) string {
 	retPtr := cgo_wxUILocale_GetLanguageCanonicalName(language)
 	return WxStringToGoAndFree(retPtr)
+}
+
+func UILocale_GetPreferredUILanguages() *ArrayString {
+	ptr := cgo_wxUILocale_GetPreferredUILanguages()
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayString{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func UILocale_FindLanguageInfo(locale string) unsafe.Pointer {
+	wxLocale := NewWxString(locale)
+	defer wxLocale.Free()
+	return cgo_wxUILocale_FindLanguageInfo(wxLocale.Ptr())
+}
+
+func (o *UILocale) GetLocaleIdName() string {
+	retPtr := cgo_wxUILocale_GetLocaleIdName(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *UILocale) GetLocaleIdTag() string {
+	retPtr := cgo_wxUILocale_GetLocaleIdTag(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func UILocale_GetSystemLocaleIdName() string {
+	retPtr := cgo_wxUILocale_GetSystemLocaleIdName()
+	return CStringToGoAndFree(retPtr)
+}
+
+func UILocale_GetSystemLocaleIdTag() string {
+	retPtr := cgo_wxUILocale_GetSystemLocaleIdTag()
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *UILocale) GetNumberFormattingGroupSeparator() string {
+	retPtr := cgo_wxUILocale_GetNumberFormattingGroupSeparator(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *UILocale) GetNumberFormattingDecimalSeparator() string {
+	retPtr := cgo_wxUILocale_GetNumberFormattingDecimalSeparator(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *UILocale) GetNumberFormattingFractionalDigits() int {
+	return cgo_wxUILocale_GetNumberFormattingFractionalDigits(o.Ptr())
+}
+
+func (o *UILocale) GetNumberFormattingGroupingCount() int {
+	return cgo_wxUILocale_GetNumberFormattingGroupingCount(o.Ptr())
+}
+
+func (o *UILocale) GetNumberFormattingGroupingAt(index int) int {
+	return cgo_wxUILocale_GetNumberFormattingGroupingAt(o.Ptr(), index)
+}
+
+func (o *UILocale) GetCurrencyInfoGroupSeparator() string {
+	retPtr := cgo_wxUILocale_GetCurrencyInfoGroupSeparator(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *UILocale) GetCurrencyInfoDecimalSeparator() string {
+	retPtr := cgo_wxUILocale_GetCurrencyInfoDecimalSeparator(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *UILocale) GetCurrencyInfoFractionalDigits() int {
+	return cgo_wxUILocale_GetCurrencyInfoFractionalDigits(o.Ptr())
+}
+
+func (o *UILocale) GetCurrencyInfoGroupingCount() int {
+	return cgo_wxUILocale_GetCurrencyInfoGroupingCount(o.Ptr())
+}
+
+func (o *UILocale) GetCurrencyInfoGroupingAt(index int) int {
+	return cgo_wxUILocale_GetCurrencyInfoGroupingAt(o.Ptr(), index)
 }
 
 func UILocale_GetInfo(index int, category int) string {

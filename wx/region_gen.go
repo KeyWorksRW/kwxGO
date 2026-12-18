@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type Region struct{ BaseObject }
+type Region struct{ GDIObject }
 
 // RegionFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -54,6 +54,26 @@ func NewRegionFromRect(x int, y int, width int, height int) *Region {
 	return obj
 }
 
+func NewRegionFromBitmap(bmp unsafe.Pointer, transColour unsafe.Pointer, tolerance int) *Region {
+	ptr := cgo_wxRegion_CreateFromBitmap(bmp, transColour, tolerance)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Region{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func NewRegionFromBitmapMask(bmp unsafe.Pointer) *Region {
+	ptr := cgo_wxRegion_CreateFromBitmapMask(bmp)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Region{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
 func (o *Region) Delete() {
 	if o.Borrowed() {
 		return
@@ -63,6 +83,10 @@ func (o *Region) Delete() {
 
 func (o *Region) IsEmpty() bool {
 	return cgo_wxRegion_IsEmpty(o.Ptr())
+}
+
+func (o *Region) Offset(x int, y int) bool {
+	return cgo_wxRegion_Offset(o.Ptr(), x, y)
 }
 
 func (o *Region) GetBox(x unsafe.Pointer, y unsafe.Pointer, width unsafe.Pointer, height unsafe.Pointer) {
@@ -99,5 +123,19 @@ func (o *Region) XorRect(x int, y int, width int, height int) bool {
 
 func (o *Region) XorRegion(region unsafe.Pointer) bool {
 	return cgo_wxRegion_XorRegion(o.Ptr(), region)
+}
+
+func (o *Region) ConvertToBitmap() *Bitmap {
+	ptr := cgo_wxRegion_ConvertToBitmap(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *Region) Empty() bool {
+	return cgo_wxRegion_Empty(o.Ptr())
 }
 

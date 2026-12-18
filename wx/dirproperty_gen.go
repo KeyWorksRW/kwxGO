@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type DirProperty struct{ PGProperty }
+type DirProperty struct{ EditorDialogProperty }
 
 // DirPropertyFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.

@@ -62,6 +62,13 @@ func (o *CredentialEntryDialog) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxCredentialEntryDialog_Delete(o.Ptr())
+}
+
+func (o *CredentialEntryDialog) GetCredentials(user_out string, password_out unsafe.Pointer) {
+	wxUser_out := NewWxString(user_out)
+	defer wxUser_out.Free()
+	cgo_wxCredentialEntryDialog_GetCredentials(o.Ptr(), wxUser_out.Ptr(), password_out)
 }
 

@@ -28,3 +28,8 @@ func NewDataViewDateRenderer(variantType string, mode int, align int) *DataViewD
 	return obj
 }
 
+func DataViewDateRenderer_GetDefaultType() string {
+	retPtr := cgo_wxDataViewDateRenderer_GetDefaultType()
+	return CStringToGoAndFree(retPtr)
+}
+

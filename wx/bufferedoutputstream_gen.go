@@ -22,3 +22,7 @@ func (o *BufferedOutputStream) SeekO(pos int, mode int) int {
 	return cgo_wxBufferedOutputStream_SeekO(o.Ptr(), pos, mode)
 }
 
+func (o *BufferedOutputStream) GetOutputStreamBuffer() unsafe.Pointer {
+	return cgo_wxBufferedOutputStream_GetOutputStreamBuffer(o.Ptr())
+}
+

@@ -64,3 +64,85 @@ func (o *VScrolledWindow) SetRowCount(rowCount int) {
 	cgo_wxVScrolledWindow_SetRowCount(o.Ptr(), rowCount)
 }
 
+func NewVScrolledWindowWithHooks(pObject unsafe.Pointer, parent unsafe.Pointer, id int, x int, y int, width int, height int, style int) *VScrolledWindow {
+	ptr := cgo_wxVScrolledWindow_CreateWithHooks(pObject, parent, id, x, y, width, height, style)
+	if ptr == nil {
+		return nil
+	}
+	obj := &VScrolledWindow{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *VScrolledWindow) SetOnOnGetRowHeight(pFunction unsafe.Pointer) {
+	cgo_wxVScrolledWindow_SetOnOnGetRowHeight(o.Ptr(), pFunction)
+}
+
+func (o *VScrolledWindow) SetOnOnGetRowHeightWithData(pFunction unsafe.Pointer, data unsafe.Pointer) {
+	cgo_wxVScrolledWindow_SetOnOnGetRowHeightWithData(o.Ptr(), pFunction, data)
+}
+
+func (o *VScrolledWindow) SetOnGetRowHeightResult(result int) {
+	cgo_wxVScrolledWindow_SetOnGetRowHeightResult(o.Ptr(), result)
+}
+
+func (o *VScrolledWindow) GetPendingRow() uint {
+	return cgo_wxVScrolledWindow_GetPendingRow(o.Ptr())
+}
+
+func (o *VScrolledWindow) GetVisibleBegin() int {
+	return cgo_wxVScrolledWindow_GetVisibleBegin(o.Ptr())
+}
+
+func (o *VScrolledWindow) GetVisibleEnd() int {
+	return cgo_wxVScrolledWindow_GetVisibleEnd(o.Ptr())
+}
+
+func (o *VScrolledWindow) CalcScrolledPosition(coord int) int {
+	return cgo_wxVScrolledWindow_CalcScrolledPosition(o.Ptr(), coord)
+}
+
+func (o *VScrolledWindow) CalcUnscrolledPosition(coord int) int {
+	return cgo_wxVScrolledWindow_CalcUnscrolledPosition(o.Ptr(), coord)
+}
+
+func (o *VScrolledWindow) DisableKeyboardScrolling() {
+	cgo_wxVScrolledWindow_DisableKeyboardScrolling(o.Ptr())
+}
+
+func (o *VScrolledWindow) EnablePhysicalScrolling(scrolling bool) {
+	cgo_wxVScrolledWindow_EnablePhysicalScrolling(o.Ptr(), scrolling)
+}
+
+func (o *VScrolledWindow) GetTargetWindow() unsafe.Pointer {
+	return cgo_wxVScrolledWindow_GetTargetWindow(o.Ptr())
+}
+
+func (o *VScrolledWindow) IsVisible(unit int) bool {
+	return cgo_wxVScrolledWindow_IsVisible(o.Ptr(), unit)
+}
+
+func (o *VScrolledWindow) RemoveScrollbar() {
+	cgo_wxVScrolledWindow_RemoveScrollbar(o.Ptr())
+}
+
+func (o *VScrolledWindow) GetOrientationTargetSize() int {
+	return cgo_wxVScrolledWindow_GetOrientationTargetSize(o.Ptr())
+}
+
+func (o *VScrolledWindow) GetNonOrientationTargetSize() int {
+	return cgo_wxVScrolledWindow_GetNonOrientationTargetSize(o.Ptr())
+}
+
+func (o *VScrolledWindow) GetOrientation() int {
+	return cgo_wxVScrolledWindow_GetOrientation(o.Ptr())
+}
+
+func (o *VScrolledWindow) RefreshAll() {
+	cgo_wxVScrolledWindow_RefreshAll(o.Ptr())
+}
+
+func (o *VScrolledWindow) UpdateScrollbar() {
+	cgo_wxVScrolledWindow_UpdateScrollbar(o.Ptr())
+}
+

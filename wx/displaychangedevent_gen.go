@@ -18,3 +18,13 @@ func DisplayChangedEventFromPtr(ptr unsafe.Pointer) *DisplayChangedEvent {
 	return obj
 }
 
+func NewDisplayChangedEventDefault() *DisplayChangedEvent {
+	ptr := cgo_wxDisplayChangedEvent_CreateDefault()
+	if ptr == nil {
+		return nil
+	}
+	obj := &DisplayChangedEvent{}
+	obj.SetPtr(ptr)
+	return obj
+}
+

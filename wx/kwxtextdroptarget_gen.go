@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type KwxTextDropTarget struct{ BaseObject }
+type KwxTextDropTarget struct{ TextDropTarget }
 
 // KwxTextDropTargetFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.

@@ -32,7 +32,7 @@ func (o *SimpleHtmlListBox) Clear() {
 	cgo_wxSimpleHtmlListBox_Clear(o.Ptr())
 }
 
-func (o *SimpleHtmlListBox) Delete(index int) {
+func (o *SimpleHtmlListBox) DeleteItem(index int) {
 	cgo_wxSimpleHtmlListBox_Delete(o.Ptr(), index)
 }
 
@@ -103,5 +103,15 @@ func (o *SimpleHtmlListBox) IsEmpty() bool {
 
 func (o *SimpleHtmlListBox) GetItemCount() int {
 	return cgo_wxSimpleHtmlListBox_GetItemCount(o.Ptr())
+}
+
+func (o *SimpleHtmlListBox) GetStrings() *ArrayString {
+	ptr := cgo_wxSimpleHtmlListBox_GetStrings(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayString{}
+	obj.SetPtr(ptr)
+	return obj
 }
 

@@ -62,6 +62,26 @@ func (o *RichMessageDialog) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxRichMessageDialog_Delete(o.Ptr())
+}
+
+func (o *RichMessageDialog) GetCheckBoxText() string {
+	retPtr := cgo_wxRichMessageDialog_GetCheckBoxText(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *RichMessageDialog) GetDetailedText() string {
+	retPtr := cgo_wxRichMessageDialog_GetDetailedText(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *RichMessageDialog) GetFooterIcon() int {
+	return cgo_wxRichMessageDialog_GetFooterIcon(o.Ptr())
+}
+
+func (o *RichMessageDialog) GetFooterText() string {
+	retPtr := cgo_wxRichMessageDialog_GetFooterText(o.Ptr())
+	return CStringToGoAndFree(retPtr)
 }
 

@@ -190,3 +190,107 @@ func (o *TimeSpan) Format(format string) string {
 	return WxStringToGoAndFree(retPtr)
 }
 
+func TimeSpan_Day() *TimeSpan {
+	ptr := cgo_wxTimeSpan_Day()
+	if ptr == nil {
+		return nil
+	}
+	obj := &TimeSpan{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func TimeSpan_Days(days int) *TimeSpan {
+	ptr := cgo_wxTimeSpan_Days(days)
+	if ptr == nil {
+		return nil
+	}
+	obj := &TimeSpan{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func TimeSpan_Hour() *TimeSpan {
+	ptr := cgo_wxTimeSpan_Hour()
+	if ptr == nil {
+		return nil
+	}
+	obj := &TimeSpan{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func TimeSpan_Hours(hours int) *TimeSpan {
+	ptr := cgo_wxTimeSpan_Hours(hours)
+	if ptr == nil {
+		return nil
+	}
+	obj := &TimeSpan{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func TimeSpan_Millisecond() *TimeSpan {
+	ptr := cgo_wxTimeSpan_Millisecond()
+	if ptr == nil {
+		return nil
+	}
+	obj := &TimeSpan{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func TimeSpan_Minute() *TimeSpan {
+	ptr := cgo_wxTimeSpan_Minute()
+	if ptr == nil {
+		return nil
+	}
+	obj := &TimeSpan{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func TimeSpan_Minutes(minutes int) *TimeSpan {
+	ptr := cgo_wxTimeSpan_Minutes(minutes)
+	if ptr == nil {
+		return nil
+	}
+	obj := &TimeSpan{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func TimeSpan_Second() *TimeSpan {
+	ptr := cgo_wxTimeSpan_Second()
+	if ptr == nil {
+		return nil
+	}
+	obj := &TimeSpan{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func TimeSpan_Week() *TimeSpan {
+	ptr := cgo_wxTimeSpan_Week()
+	if ptr == nil {
+		return nil
+	}
+	obj := &TimeSpan{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func TimeSpan_Weeks(weeks int) *TimeSpan {
+	ptr := cgo_wxTimeSpan_Weeks(weeks)
+	if ptr == nil {
+		return nil
+	}
+	obj := &TimeSpan{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *TimeSpan) Neg() {
+	cgo_wxTimeSpan_Neg(o.Ptr())
+}
+

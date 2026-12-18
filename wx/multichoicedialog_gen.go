@@ -50,6 +50,7 @@ func (o *MultiChoiceDialog) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxMultiChoiceDialog_Delete(o.Ptr())
 }
 

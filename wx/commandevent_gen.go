@@ -35,12 +35,12 @@ func (o *CommandEvent) Delete() {
 	cgo_wxCommandEvent_Delete(o.Ptr())
 }
 
-func (o *CommandEvent) GetClientData() unsafe.Pointer {
-	return cgo_wxCommandEvent_GetClientData(o.Ptr())
+func (o *CommandEvent) GetClientData() *ClientData {
+	return ClientDataFromPtr(cgo_wxCommandEvent_GetClientData(o.Ptr()))
 }
 
-func (o *CommandEvent) GetClientObject() unsafe.Pointer {
-	return cgo_wxCommandEvent_GetClientObject(o.Ptr())
+func (o *CommandEvent) GetClientObject() *ClientData {
+	return ClientDataFromPtr(cgo_wxCommandEvent_GetClientObject(o.Ptr()))
 }
 
 func (o *CommandEvent) GetExtraLong() int {
@@ -68,12 +68,12 @@ func (o *CommandEvent) IsSelection() bool {
 	return cgo_wxCommandEvent_IsSelection(o.Ptr())
 }
 
-func (o *CommandEvent) SetClientData(clientData unsafe.Pointer) {
-	cgo_wxCommandEvent_SetClientData(o.Ptr(), clientData)
+func (o *CommandEvent) SetClientData(clientData *ClientData) {
+	cgo_wxCommandEvent_SetClientData(o.Ptr(), clientDataPtr(clientData))
 }
 
-func (o *CommandEvent) SetClientObject(clientObject unsafe.Pointer) {
-	cgo_wxCommandEvent_SetClientObject(o.Ptr(), clientObject)
+func (o *CommandEvent) SetClientObject(clientObject *ClientData) {
+	cgo_wxCommandEvent_SetClientObject(o.Ptr(), clientDataPtr(clientObject))
 }
 
 func (o *CommandEvent) SetExtraLong(extraLong int) {

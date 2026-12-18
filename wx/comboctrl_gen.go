@@ -46,20 +46,44 @@ func (o *ComboCtrl) EnablePopupAnimation(enable bool) {
 	cgo_wxComboCtrl_EnablePopupAnimation(o.Ptr(), enable)
 }
 
-func (o *ComboCtrl) GetBitmapDisabled() unsafe.Pointer {
-	return cgo_wxComboCtrl_GetBitmapDisabled(o.Ptr())
+func (o *ComboCtrl) GetBitmapDisabled() *Bitmap {
+	ptr := cgo_wxComboCtrl_GetBitmapDisabled(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *ComboCtrl) GetBitmapHover() unsafe.Pointer {
-	return cgo_wxComboCtrl_GetBitmapHover(o.Ptr())
+func (o *ComboCtrl) GetBitmapHover() *Bitmap {
+	ptr := cgo_wxComboCtrl_GetBitmapHover(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *ComboCtrl) GetBitmapNormal() unsafe.Pointer {
-	return cgo_wxComboCtrl_GetBitmapNormal(o.Ptr())
+func (o *ComboCtrl) GetBitmapNormal() *Bitmap {
+	ptr := cgo_wxComboCtrl_GetBitmapNormal(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *ComboCtrl) GetBitmapPressed() unsafe.Pointer {
-	return cgo_wxComboCtrl_GetBitmapPressed(o.Ptr())
+func (o *ComboCtrl) GetBitmapPressed() *Bitmap {
+	ptr := cgo_wxComboCtrl_GetBitmapPressed(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *ComboCtrl) GetButtonSize() Size {
@@ -258,5 +282,145 @@ func (o *ComboCtrl) Undo() {
 
 func (o *ComboCtrl) UseAltPopupWindow(enable bool) {
 	cgo_wxComboCtrl_UseAltPopupWindow(o.Ptr(), enable)
+}
+
+func (o *ComboCtrl) GetButton() unsafe.Pointer {
+	return cgo_wxComboCtrl_GetButton(o.Ptr())
+}
+
+func (o *ComboCtrl) IsCreated() bool {
+	return cgo_wxComboCtrl_IsCreated(o.Ptr())
+}
+
+func (o *ComboCtrl) OnPopupDestroy() {
+	cgo_wxComboCtrl_OnPopupDestroy(o.Ptr())
+}
+
+func (o *ComboCtrl) OnPopupDismiss(generateEvent bool) {
+	cgo_wxComboCtrl_OnPopupDismiss(o.Ptr(), generateEvent)
+}
+
+func (o *ComboCtrl) OnButtonClick() {
+	cgo_wxComboCtrl_OnButtonClick(o.Ptr())
+}
+
+func (o *ComboCtrl) ConvertToUpperCase() {
+	cgo_wxTextEntry_ConvertToUpperCase(o.Ptr())
+}
+
+func (o *ComboCtrl) ForwardEnableTextChangedEvents(enable bool) {
+	cgo_wxTextEntry_ForwardEnableTextChangedEvents(o.Ptr(), enable)
+}
+
+func (o *ComboCtrl) ChangeValue(value string) {
+	wxValue := NewWxString(value)
+	defer wxValue.Free()
+	cgo_wxTextEntry_ChangeValue(o.Ptr(), wxValue.Ptr())
+}
+
+func (o *ComboCtrl) GetRange(from int, to int) string {
+	retPtr := cgo_wxTextEntry_GetRange(o.Ptr(), from, to)
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *ComboCtrl) IsEmpty() bool {
+	return cgo_wxTextEntry_IsEmpty(o.Ptr())
+}
+
+func (o *ComboCtrl) WriteText(text string) {
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	cgo_wxTextEntry_WriteText(o.Ptr(), wxText.Ptr())
+}
+
+func (o *ComboCtrl) AppendText(text string) {
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	cgo_wxTextEntry_AppendText(o.Ptr(), wxText.Ptr())
+}
+
+func (o *ComboCtrl) Clear() {
+	cgo_wxTextEntry_Clear(o.Ptr())
+}
+
+func (o *ComboCtrl) RemoveSelection() {
+	cgo_wxTextEntry_RemoveSelection(o.Ptr())
+}
+
+func (o *ComboCtrl) CanCopy() bool {
+	return cgo_wxTextEntry_CanCopy(o.Ptr())
+}
+
+func (o *ComboCtrl) CanCut() bool {
+	return cgo_wxTextEntry_CanCut(o.Ptr())
+}
+
+func (o *ComboCtrl) CanPaste() bool {
+	return cgo_wxTextEntry_CanPaste(o.Ptr())
+}
+
+func (o *ComboCtrl) Redo() {
+	cgo_wxTextEntry_Redo(o.Ptr())
+}
+
+func (o *ComboCtrl) CanUndo() bool {
+	return cgo_wxTextEntry_CanUndo(o.Ptr())
+}
+
+func (o *ComboCtrl) CanRedo() bool {
+	return cgo_wxTextEntry_CanRedo(o.Ptr())
+}
+
+func (o *ComboCtrl) SelectNone() {
+	cgo_wxTextEntry_SelectNone(o.Ptr())
+}
+
+func (o *ComboCtrl) GetSelection(from unsafe.Pointer, to unsafe.Pointer) {
+	cgo_wxTextEntry_GetSelection(o.Ptr(), from, to)
+}
+
+func (o *ComboCtrl) HasSelection() bool {
+	return cgo_wxTextEntry_HasSelection(o.Ptr())
+}
+
+func (o *ComboCtrl) GetStringSelection() string {
+	retPtr := cgo_wxTextEntry_GetStringSelection(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *ComboCtrl) SetEditable(editable bool) {
+	cgo_wxTextEntry_SetEditable(o.Ptr(), editable)
+}
+
+func (o *ComboCtrl) SetMaxLength(len uint) {
+	cgo_wxTextEntry_SetMaxLength(o.Ptr(), len)
+}
+
+func (o *ComboCtrl) ForceUpper() {
+	cgo_wxTextEntry_ForceUpper(o.Ptr())
+}
+
+func (o *ComboCtrl) AutoComplete(count int, items unsafe.Pointer) bool {
+	return cgo_wxTextEntry_AutoComplete(o.Ptr(), count, items)
+}
+
+func (o *ComboCtrl) AutoCompleteStrings(items unsafe.Pointer) bool {
+	return cgo_wxTextEntry_AutoCompleteStrings(o.Ptr(), items)
+}
+
+func (o *ComboCtrl) AutoCompleteFileNames() bool {
+	return cgo_wxTextEntry_AutoCompleteFileNames(o.Ptr())
+}
+
+func (o *ComboCtrl) AutoCompleteDirectories() bool {
+	return cgo_wxTextEntry_AutoCompleteDirectories(o.Ptr())
+}
+
+func (o *ComboCtrl) AutoCompleteCompleter(completer unsafe.Pointer) bool {
+	return cgo_wxTextEntry_AutoCompleteCompleter(o.Ptr(), completer)
+}
+
+func (o *ComboCtrl) SetCompleter(completer unsafe.Pointer) {
+	cgo_wxTextEntry_SetCompleter(o.Ptr(), completer)
 }
 

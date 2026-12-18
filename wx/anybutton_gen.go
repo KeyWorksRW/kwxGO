@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type AnyButton struct{ Control }
+type AnyButton struct{ AnyButtonBase }
 
 // AnyButtonFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -18,36 +18,84 @@ func AnyButtonFromPtr(ptr unsafe.Pointer) *AnyButton {
 	return obj
 }
 
-func (o *AnyButton) GetBitmap() unsafe.Pointer {
-	return cgo_wxAnyButton_GetBitmap(o.Ptr())
+func (o *AnyButton) GetBitmap() *Bitmap {
+	ptr := cgo_wxAnyButton_GetBitmap(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *AnyButton) GetBitmapLabel() unsafe.Pointer {
-	return cgo_wxAnyButton_GetBitmapLabel(o.Ptr())
+func (o *AnyButton) GetBitmapLabel() *Bitmap {
+	ptr := cgo_wxAnyButton_GetBitmapLabel(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *AnyButton) GetBitmapPressed() unsafe.Pointer {
-	return cgo_wxAnyButton_GetBitmapPressed(o.Ptr())
+func (o *AnyButton) GetBitmapPressed() *Bitmap {
+	ptr := cgo_wxAnyButton_GetBitmapPressed(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *AnyButton) GetBitmapDisabled() unsafe.Pointer {
-	return cgo_wxAnyButton_GetBitmapDisabled(o.Ptr())
+func (o *AnyButton) GetBitmapDisabled() *Bitmap {
+	ptr := cgo_wxAnyButton_GetBitmapDisabled(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *AnyButton) GetBitmapCurrent() unsafe.Pointer {
-	return cgo_wxAnyButton_GetBitmapCurrent(o.Ptr())
+func (o *AnyButton) GetBitmapCurrent() *Bitmap {
+	ptr := cgo_wxAnyButton_GetBitmapCurrent(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *AnyButton) GetBitmapFocus() unsafe.Pointer {
-	return cgo_wxAnyButton_GetBitmapFocus(o.Ptr())
+func (o *AnyButton) GetBitmapFocus() *Bitmap {
+	ptr := cgo_wxAnyButton_GetBitmapFocus(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *AnyButton) GetBitmapSelected() unsafe.Pointer {
-	return cgo_wxAnyButton_GetBitmapSelected(o.Ptr())
+func (o *AnyButton) GetBitmapSelected() *Bitmap {
+	ptr := cgo_wxAnyButton_GetBitmapSelected(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *AnyButton) GetBitmapHover() unsafe.Pointer {
-	return cgo_wxAnyButton_GetBitmapHover(o.Ptr())
+func (o *AnyButton) GetBitmapHover() *Bitmap {
+	ptr := cgo_wxAnyButton_GetBitmapHover(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *AnyButton) SetBitmap(bitmap unsafe.Pointer, dir int) {

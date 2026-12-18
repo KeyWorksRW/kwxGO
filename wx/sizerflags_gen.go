@@ -18,6 +18,18 @@ func SizerFlagsFromPtr(ptr unsafe.Pointer) *SizerFlags {
 	return obj
 }
 
+func (o *SizerFlags) Centre() {
+	cgo_wxSizerFlags_Centre(o.Ptr())
+}
+
+func (o *SizerFlags) CentreHorizontal() {
+	cgo_wxSizerFlags_CentreHorizontal(o.Ptr())
+}
+
+func (o *SizerFlags) CentreVertical() {
+	cgo_wxSizerFlags_CentreVertical(o.Ptr())
+}
+
 func NewSizerFlags(proportion int) *SizerFlags {
 	ptr := cgo_wxSizerFlags_Create(proportion)
 	if ptr == nil {

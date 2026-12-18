@@ -53,10 +53,16 @@ func (o *Translations) SetLanguageName(language string) {
 	cgo_wxTranslations_SetLanguageName(o.Ptr(), wxLanguage.Ptr())
 }
 
-func (o *Translations) GetAvailableTranslations(domain string) unsafe.Pointer {
+func (o *Translations) GetAvailableTranslations(domain string) *ArrayString {
 	wxDomain := NewWxString(domain)
 	defer wxDomain.Free()
-	return cgo_wxTranslations_GetAvailableTranslations(o.Ptr(), wxDomain.Ptr())
+	ptr := cgo_wxTranslations_GetAvailableTranslations(o.Ptr(), wxDomain.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayString{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *Translations) GetBestAvailableTranslation(domain string) string {
@@ -112,6 +118,17 @@ func (o *Translations) GetTranslatedString(text string, domain string, context s
 	wxContext := NewWxString(context)
 	defer wxContext.Free()
 	retPtr := cgo_wxTranslations_GetTranslatedString(o.Ptr(), wxText.Ptr(), wxDomain.Ptr(), wxContext.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *Translations) GetTranslatedStringPlural(text string, n uint, domain string, context string) string {
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	wxDomain := NewWxString(domain)
+	defer wxDomain.Free()
+	wxContext := NewWxString(context)
+	defer wxContext.Free()
+	retPtr := cgo_wxTranslations_GetTranslatedStringPlural(o.Ptr(), wxText.Ptr(), n, wxDomain.Ptr(), wxContext.Ptr())
 	return WxStringToGoAndFree(retPtr)
 }
 

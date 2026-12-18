@@ -46,8 +46,10 @@ func (o *XmlResource) AddSubclassFactory(factory unsafe.Pointer) {
 	cgo_wxXmlResource_AddSubclassFactory(o.Ptr(), factory)
 }
 
-func (o *XmlResource) AttachUnknownControl(control unsafe.Pointer, parent unsafe.Pointer) int {
-	return cgo_wxXmlResource_AttachUnknownControl(o.Ptr(), control, parent)
+func (o *XmlResource) AttachUnknownControl(name string, control unsafe.Pointer, parent unsafe.Pointer) bool {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	return cgo_wxXmlResource_AttachUnknownControl(o.Ptr(), wxName.Ptr(), control, parent)
 }
 
 func (o *XmlResource) ClearHandlers() {
@@ -418,5 +420,22 @@ func (o *XmlResource) SetDomain(domain string) {
 
 func (o *XmlResource) SetFlags(flags int) {
 	cgo_wxXmlResource_SetFlags(o.Ptr(), flags)
+}
+
+func (o *XmlResource) EnableFeature(feature string) {
+	wxFeature := NewWxString(feature)
+	defer wxFeature.Free()
+	cgo_wxXmlResource_EnableFeature(o.Ptr(), wxFeature.Ptr())
+}
+
+func (o *XmlResource) GetResourceNode(name string) unsafe.Pointer {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	return cgo_wxXmlResource_GetResourceNode(o.Ptr(), wxName.Ptr())
+}
+
+func XmlResource_FindXRCIDById(numId int) string {
+	retPtr := cgo_wxXmlResource_FindXRCIDById(numId)
+	return CStringToGoAndFree(retPtr)
 }
 

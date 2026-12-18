@@ -22,8 +22,14 @@ func (o *RibbonArtProvider) Clone() unsafe.Pointer {
 	return cgo_wxRibbonArtProvider_Clone(o.Ptr())
 }
 
-func (o *RibbonArtProvider) GetColor(id int) unsafe.Pointer {
-	return cgo_wxRibbonArtProvider_GetColor(o.Ptr(), id)
+func (o *RibbonArtProvider) GetColor(id int) *Colour {
+	ptr := cgo_wxRibbonArtProvider_GetColor(o.Ptr(), id)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *RibbonArtProvider) GetColourScheme(primary unsafe.Pointer, secondary unsafe.Pointer, tertiary unsafe.Pointer) {
@@ -45,12 +51,24 @@ func (o *RibbonArtProvider) Delete() {
 	cgo_wxRibbonArtProvider_Delete(o.Ptr())
 }
 
-func (o *RibbonArtProvider) GetColour(id int) unsafe.Pointer {
-	return cgo_wxRibbonArtProvider_GetColour(o.Ptr(), id)
+func (o *RibbonArtProvider) GetColour(id int) *Colour {
+	ptr := cgo_wxRibbonArtProvider_GetColour(o.Ptr(), id)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *RibbonArtProvider) GetFont(id int) unsafe.Pointer {
-	return cgo_wxRibbonArtProvider_GetFont(o.Ptr(), id)
+func (o *RibbonArtProvider) GetFont(id int) *Font {
+	ptr := cgo_wxRibbonArtProvider_GetFont(o.Ptr(), id)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Font{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *RibbonArtProvider) SetColour(id int, colour unsafe.Pointer) {
@@ -59,5 +77,25 @@ func (o *RibbonArtProvider) SetColour(id int, colour unsafe.Pointer) {
 
 func (o *RibbonArtProvider) SetFont(id int, font unsafe.Pointer) {
 	cgo_wxRibbonArtProvider_SetFont(o.Ptr(), id, font)
+}
+
+func (o *RibbonArtProvider) GetFlags() int {
+	return cgo_wxRibbonArtProvider_GetFlags(o.Ptr())
+}
+
+func (o *RibbonArtProvider) GetMetric(id int) int {
+	return cgo_wxRibbonArtProvider_GetMetric(o.Ptr(), id)
+}
+
+func (o *RibbonArtProvider) SetFlags(flags int) {
+	cgo_wxRibbonArtProvider_SetFlags(o.Ptr(), flags)
+}
+
+func (o *RibbonArtProvider) SetMetric(id int, new_value int) {
+	cgo_wxRibbonArtProvider_SetMetric(o.Ptr(), id, new_value)
+}
+
+func (o *RibbonArtProvider) UpdateColoursFromSystem() {
+	cgo_wxRibbonArtProvider_UpdateColoursFromSystem(o.Ptr())
 }
 

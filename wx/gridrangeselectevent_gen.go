@@ -18,6 +18,50 @@ func GridRangeSelectEventFromPtr(ptr unsafe.Pointer) *GridRangeSelectEvent {
 	return obj
 }
 
+func (o *GridRangeSelectEvent) Clone() unsafe.Pointer {
+	return cgo_wxGridRangeSelectEvent_Clone(o.Ptr())
+}
+
+func (o *GridRangeSelectEvent) CmdDown() bool {
+	return cgo_wxGridRangeSelectEvent_CmdDown(o.Ptr())
+}
+
+func (o *GridRangeSelectEvent) GetModifiers() int {
+	return cgo_wxGridRangeSelectEvent_GetModifiers(o.Ptr())
+}
+
+func (o *GridRangeSelectEvent) HasAnyModifiers() bool {
+	return cgo_wxGridRangeSelectEvent_HasAnyModifiers(o.Ptr())
+}
+
+func (o *GridRangeSelectEvent) HasModifiers() bool {
+	return cgo_wxGridRangeSelectEvent_HasModifiers(o.Ptr())
+}
+
+func (o *GridRangeSelectEvent) RawControlDown() bool {
+	return cgo_wxGridRangeSelectEvent_RawControlDown(o.Ptr())
+}
+
+func (o *GridRangeSelectEvent) SetAltDown(down bool) {
+	cgo_wxGridRangeSelectEvent_SetAltDown(o.Ptr(), down)
+}
+
+func (o *GridRangeSelectEvent) SetControlDown(down bool) {
+	cgo_wxGridRangeSelectEvent_SetControlDown(o.Ptr(), down)
+}
+
+func (o *GridRangeSelectEvent) SetMetaDown(down bool) {
+	cgo_wxGridRangeSelectEvent_SetMetaDown(o.Ptr(), down)
+}
+
+func (o *GridRangeSelectEvent) SetRawControlDown(down bool) {
+	cgo_wxGridRangeSelectEvent_SetRawControlDown(o.Ptr(), down)
+}
+
+func (o *GridRangeSelectEvent) SetShiftDown(down bool) {
+	cgo_wxGridRangeSelectEvent_SetShiftDown(o.Ptr(), down)
+}
+
 func (o *GridRangeSelectEvent) GetTopLeftCoords(col unsafe.Pointer, row unsafe.Pointer) {
 	cgo_wxGridRangeSelectEvent_GetTopLeftCoords(o.Ptr(), col, row)
 }

@@ -18,6 +18,23 @@ func DirPickerCtrlFromPtr(ptr unsafe.Pointer) *DirPickerCtrl {
 	return obj
 }
 
+func (o *DirPickerCtrl) SetFocusIgnoringChildren() {
+	cgo_wxDirPickerCtrl_SetFocusIgnoringChildren(o.Ptr())
+}
+
+func (o *DirPickerCtrl) GetEventType() int {
+	return cgo_wxDirPickerCtrl_GetEventType(o.Ptr())
+}
+
+func (o *DirPickerCtrl) GetTextCtrlValue() string {
+	retPtr := cgo_wxDirPickerCtrl_GetTextCtrlValue(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *DirPickerCtrl) IsCwdToUpdate() bool {
+	return cgo_wxDirPickerCtrl_IsCwdToUpdate(o.Ptr())
+}
+
 func NewDirPickerCtrl(parent unsafe.Pointer, id int, x int, y int, width int, height int, path string, message string, style int) *DirPickerCtrl {
 	wxPath := NewWxString(path)
 	defer wxPath.Free()

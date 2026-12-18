@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type PropertyGridXmlHandler struct{ BaseObject }
+type PropertyGridXmlHandler struct{ XmlResourceHandler }
 
 // PropertyGridXmlHandlerFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -33,5 +33,15 @@ func (o *PropertyGridXmlHandler) Delete() {
 		return
 	}
 	cgo_wxPropertyGridXmlHandler_Delete(o.Ptr())
+}
+
+func (o *PropertyGridXmlHandler) AddStyle(name string, value int) {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	cgo_wxPropertyGridXmlHandler_AddStyle(o.Ptr(), wxName.Ptr(), value)
+}
+
+func (o *PropertyGridXmlHandler) AddWindowStyles() {
+	cgo_wxPropertyGridXmlHandler_AddWindowStyles(o.Ptr())
 }
 

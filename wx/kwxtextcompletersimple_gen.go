@@ -2,7 +2,29 @@
 
 package wx
 
-import "unsafe"
+/*
+// Forward-declare the Go-exported dispatcher with the matching export attributes so CGo's
+// generated redeclaration in _cgo_export.h is identical and harmless.  The callback shape is
+// kwxTextCompleterFunc (kwx_helper_hooks.h): it appends its completions to the wxArrayString.
+#if defined(_WIN32) || defined(__CYGWIN__)
+extern __declspec(dllexport) void kwxGoDispatchTextCompleter(void *state, void *prefix, void *result);
+#else
+extern void __attribute__((visibility("default"))) kwxGoDispatchTextCompleter(void *state, void *prefix, void *result);
+#endif
+
+// Address of the dispatcher as the C function pointer
+// kwxTextCompleterSimple_SetOnGetCompletions stores; Go itself never forms a C function pointer.
+static void *kwxGoTextCompleterDispatchPointer(void)
+{
+    return (void *) kwxGoDispatchTextCompleter;
+}
+*/
+import "C"
+import (
+	"runtime/cgo"
+	"sync"
+	"unsafe"
+)
 
 type KwxTextCompleterSimple struct{ TextCompleterSimple }
 
@@ -18,24 +40,103 @@ func KwxTextCompleterSimpleFromPtr(ptr unsafe.Pointer) *KwxTextCompleterSimple {
 	return obj
 }
 
+func (o *KwxTextCompleterSimple) Delete() {
+	if o.Borrowed() {
+		return
+	}
+	if value, ok := textCompleterHandles.Load(o.Ptr()); ok {
+		textCompleterHandles.Delete(o.Ptr())
+		value.(cgo.Handle).Delete()
+	}
+	cgo_kwxTextCompleterSimple_Delete(o.Ptr())
+}
+
+// TextCompleterHandler produces the completions for one prefix: it appends
+// them to res, the wxArrayString wxWidgets then offers. It runs on the main
+// thread: the C helper marshals IAutoComplete's request there, so the handler
+// may touch UI state. Neither prefix nor res outlives the call.
+type TextCompleterHandler func(prefix string, res *ArrayString)
+
+// textCompleterState is what the C hook dispatcher recovers from the
+// completer's opaque object pointer: the caller's handler.
+type textCompleterState struct {
+	mu      sync.Mutex
+	handler TextCompleterHandler
+}
+
+// textCompleterHandles maps a completer's native pointer to the cgo handle
+// whose value is its textCompleterState. Delete drops both.
+var textCompleterHandles sync.Map
+
+// NewKwxTextCompleterSimple creates the completer through the kwxTextCompleterSimple
+// subclass. A nil pObject seeds the subclass's opaque object pointer with a
+// cgo.Handle so SetOnGetCompletions can reach Go; pass nil unless the C++
+// side expects an opaque pointer of its own.
 func NewKwxTextCompleterSimple(pObject unsafe.Pointer) *KwxTextCompleterSimple {
+	var hookHandle cgo.Handle
+	if pObject == nil {
+		hookHandle = cgo.NewHandle(&textCompleterState{})
+		pObject = unsafe.Pointer(uintptr(hookHandle))
+	}
 	ptr := cgo_kwxTextCompleterSimple_Create(pObject)
 	if ptr == nil {
+		if hookHandle != 0 {
+			hookHandle.Delete()
+		}
 		return nil
+	}
+	if hookHandle != 0 {
+		textCompleterHandles.Store(ptr, hookHandle)
 	}
 	obj := &KwxTextCompleterSimple{}
 	obj.SetPtr(ptr)
 	return obj
 }
 
-func (o *KwxTextCompleterSimple) Delete() {
-	if o.Borrowed() {
-		return
+// completerState returns the handler slot registered for this completer, or
+// nil when its opaque object pointer was supplied by the caller instead of
+// seeded here.
+func (o *KwxTextCompleterSimple) completerState() *textCompleterState {
+	value, ok := textCompleterHandles.Load(o.Ptr())
+	if !ok {
+		return nil
 	}
-	cgo_kwxTextCompleterSimple_Delete(o.Ptr())
+	state, ok := value.(cgo.Handle).Value().(*textCompleterState)
+	if !ok {
+		return nil
+	}
+	return state
 }
 
-func (o *KwxTextCompleterSimple) SetOnGetCompletions(pFunction unsafe.Pointer) {
-	cgo_kwxTextCompleterSimple_SetOnGetCompletions(o.Ptr(), pFunction)
+// SetOnGetCompletions installs fn as this completer's completion source. It
+// is a no-op on a completer created with a non-nil opaque object pointer,
+// which leaves no handle for the dispatcher to recover.
+func (o *KwxTextCompleterSimple) SetOnGetCompletions(fn TextCompleterHandler) {
+	state := o.completerState()
+	if state == nil {
+		return
+	}
+	state.mu.Lock()
+	state.handler = fn
+	state.mu.Unlock()
+	cgo_kwxTextCompleterSimple_SetOnGetCompletions(o.Ptr(), C.kwxGoTextCompleterDispatchPointer())
+}
+
+//export kwxGoDispatchTextCompleter
+func kwxGoDispatchTextCompleter(state unsafe.Pointer, prefix unsafe.Pointer, result unsafe.Pointer) {
+	if state == nil || prefix == nil || result == nil {
+		return
+	}
+	registration, ok := cgo.Handle(uintptr(state)).Value().(*textCompleterState)
+	if !ok {
+		return
+	}
+	registration.mu.Lock()
+	handler := registration.handler
+	registration.mu.Unlock()
+	if handler == nil {
+		return
+	}
+	handler(WxStringToGo(prefix), ArrayStringFromPtr(result))
 }
 

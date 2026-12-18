@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type StyledTextCtrl struct{ BaseObject }
+type StyledTextCtrl struct{ Control }
 
 // StyledTextCtrlFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -89,12 +89,24 @@ func (o *StyledTextCtrl) SetWrapVisualFlags(wrapVisualFlags int) {
 	cgo_wxStyledTextCtrl_SetWrapVisualFlags(o.Ptr(), wrapVisualFlags)
 }
 
-func (o *StyledTextCtrl) StyleGetBackground(style int) unsafe.Pointer {
-	return cgo_wxStyledTextCtrl_StyleGetBackground(o.Ptr(), style)
+func (o *StyledTextCtrl) StyleGetBackground(style int) *Colour {
+	ptr := cgo_wxStyledTextCtrl_StyleGetBackground(o.Ptr(), style)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *StyledTextCtrl) StyleGetForeground(style int) unsafe.Pointer {
-	return cgo_wxStyledTextCtrl_StyleGetForeground(o.Ptr(), style)
+func (o *StyledTextCtrl) StyleGetForeground(style int) *Colour {
+	ptr := cgo_wxStyledTextCtrl_StyleGetForeground(o.Ptr(), style)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *StyledTextCtrl) StyleGetSizeFractional(style int) int {
@@ -1487,5 +1499,1937 @@ func StyledTextCtrl_WordPartRightExtend(pObject unsafe.Pointer) {
 
 func StyledTextCtrl_WordStartPosition(pObject unsafe.Pointer, pos int, onlyWordCharacters bool) int {
 	return cgo_wxStyledTextCtrl_WordStartPosition(pObject, pos, onlyWordCharacters)
+}
+
+func (o *StyledTextCtrl) AddSelection(caret int, anchor int) {
+	cgo_wxStyledTextCtrl_AddSelection(o.Ptr(), caret, anchor)
+}
+
+func (o *StyledTextCtrl) AddTabStop(line int, x int) {
+	cgo_wxStyledTextCtrl_AddTabStop(o.Ptr(), line, x)
+}
+
+func (o *StyledTextCtrl) AddTextRaw(text string, length int) {
+	cgo_wxStyledTextCtrl_AddTextRaw(o.Ptr(), text, length)
+}
+
+func (o *StyledTextCtrl) AddUndoAction(token int, flags int) {
+	cgo_wxStyledTextCtrl_AddUndoAction(o.Ptr(), token, flags)
+}
+
+func (o *StyledTextCtrl) Allocate(bytes int) {
+	cgo_wxStyledTextCtrl_Allocate(o.Ptr(), bytes)
+}
+
+func (o *StyledTextCtrl) AllocateExtendedStyles(numberStyles int) int {
+	return cgo_wxStyledTextCtrl_AllocateExtendedStyles(o.Ptr(), numberStyles)
+}
+
+func (o *StyledTextCtrl) AllocateSubStyles(styleBase int, numberStyles int) int {
+	return cgo_wxStyledTextCtrl_AllocateSubStyles(o.Ptr(), styleBase, numberStyles)
+}
+
+func (o *StyledTextCtrl) AnnotationClearLine(line int) {
+	cgo_wxStyledTextCtrl_AnnotationClearLine(o.Ptr(), line)
+}
+
+func (o *StyledTextCtrl) AnnotationGetLines(line int) int {
+	return cgo_wxStyledTextCtrl_AnnotationGetLines(o.Ptr(), line)
+}
+
+func (o *StyledTextCtrl) AnnotationGetStyle(line int) int {
+	return cgo_wxStyledTextCtrl_AnnotationGetStyle(o.Ptr(), line)
+}
+
+func (o *StyledTextCtrl) AnnotationGetStyleOffset() int {
+	return cgo_wxStyledTextCtrl_AnnotationGetStyleOffset(o.Ptr())
+}
+
+func (o *StyledTextCtrl) AnnotationGetStyles(line int) string {
+	retPtr := cgo_wxStyledTextCtrl_AnnotationGetStyles(o.Ptr(), line)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) AnnotationGetVisible() int {
+	return cgo_wxStyledTextCtrl_AnnotationGetVisible(o.Ptr())
+}
+
+func (o *StyledTextCtrl) AnnotationSetStyleOffset(style int) {
+	cgo_wxStyledTextCtrl_AnnotationSetStyleOffset(o.Ptr(), style)
+}
+
+func (o *StyledTextCtrl) AnnotationSetStyles(line int, styles string) {
+	wxStyles := NewWxString(styles)
+	defer wxStyles.Free()
+	cgo_wxStyledTextCtrl_AnnotationSetStyles(o.Ptr(), line, wxStyles.Ptr())
+}
+
+func (o *StyledTextCtrl) AppendTextRaw(text string, length int) {
+	cgo_wxStyledTextCtrl_AppendTextRaw(o.Ptr(), text, length)
+}
+
+func (o *StyledTextCtrl) AutoCompGetCaseInsensitiveBehaviour() int {
+	return cgo_wxStyledTextCtrl_AutoCompGetCaseInsensitiveBehaviour(o.Ptr())
+}
+
+func (o *StyledTextCtrl) AutoCompGetCurrent() int {
+	return cgo_wxStyledTextCtrl_AutoCompGetCurrent(o.Ptr())
+}
+
+func (o *StyledTextCtrl) AutoCompGetCurrentText() string {
+	retPtr := cgo_wxStyledTextCtrl_AutoCompGetCurrentText(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) AutoCompGetMaxHeight() int {
+	return cgo_wxStyledTextCtrl_AutoCompGetMaxHeight(o.Ptr())
+}
+
+func (o *StyledTextCtrl) AutoCompGetMaxWidth() int {
+	return cgo_wxStyledTextCtrl_AutoCompGetMaxWidth(o.Ptr())
+}
+
+func (o *StyledTextCtrl) AutoCompGetMulti() int {
+	return cgo_wxStyledTextCtrl_AutoCompGetMulti(o.Ptr())
+}
+
+func (o *StyledTextCtrl) AutoCompGetOrder() int {
+	return cgo_wxStyledTextCtrl_AutoCompGetOrder(o.Ptr())
+}
+
+func (o *StyledTextCtrl) AutoCompSetCaseInsensitiveBehaviour(behaviour int) {
+	cgo_wxStyledTextCtrl_AutoCompSetCaseInsensitiveBehaviour(o.Ptr(), behaviour)
+}
+
+func (o *StyledTextCtrl) AutoCompSetMaxHeight(rowCount int) {
+	cgo_wxStyledTextCtrl_AutoCompSetMaxHeight(o.Ptr(), rowCount)
+}
+
+func (o *StyledTextCtrl) AutoCompSetMaxWidth(characterCount int) {
+	cgo_wxStyledTextCtrl_AutoCompSetMaxWidth(o.Ptr(), characterCount)
+}
+
+func (o *StyledTextCtrl) AutoCompSetMulti(multi int) {
+	cgo_wxStyledTextCtrl_AutoCompSetMulti(o.Ptr(), multi)
+}
+
+func (o *StyledTextCtrl) AutoCompSetOrder(order int) {
+	cgo_wxStyledTextCtrl_AutoCompSetOrder(o.Ptr(), order)
+}
+
+func (o *StyledTextCtrl) BackTab() {
+	cgo_wxStyledTextCtrl_BackTab(o.Ptr())
+}
+
+func (o *StyledTextCtrl) BraceBadLightIndicator(useSetting bool, indicator int) {
+	cgo_wxStyledTextCtrl_BraceBadLightIndicator(o.Ptr(), useSetting, indicator)
+}
+
+func (o *StyledTextCtrl) BraceHighlightIndicator(useSetting bool, indicator int) {
+	cgo_wxStyledTextCtrl_BraceHighlightIndicator(o.Ptr(), useSetting, indicator)
+}
+
+func (o *StyledTextCtrl) BraceMatchNext(pos int, startPos int) int {
+	return cgo_wxStyledTextCtrl_BraceMatchNext(o.Ptr(), pos, startPos)
+}
+
+func (o *StyledTextCtrl) CallTipSetPosAtStart(posStart int) {
+	cgo_wxStyledTextCtrl_CallTipSetPosAtStart(o.Ptr(), posStart)
+}
+
+func (o *StyledTextCtrl) CallTipSetPosition(above bool) {
+	cgo_wxStyledTextCtrl_CallTipSetPosition(o.Ptr(), above)
+}
+
+func (o *StyledTextCtrl) CallTipUseStyle(tabSize int) {
+	cgo_wxStyledTextCtrl_CallTipUseStyle(o.Ptr(), tabSize)
+}
+
+func (o *StyledTextCtrl) Cancel() {
+	cgo_wxStyledTextCtrl_Cancel(o.Ptr())
+}
+
+func (o *StyledTextCtrl) ChangeInsertion(length int, text string) {
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	cgo_wxStyledTextCtrl_ChangeInsertion(o.Ptr(), length, wxText.Ptr())
+}
+
+func (o *StyledTextCtrl) ChangeLexerState(start int, end int) int {
+	return cgo_wxStyledTextCtrl_ChangeLexerState(o.Ptr(), start, end)
+}
+
+func (o *StyledTextCtrl) CharLeft() {
+	cgo_wxStyledTextCtrl_CharLeft(o.Ptr())
+}
+
+func (o *StyledTextCtrl) CharLeftExtend() {
+	cgo_wxStyledTextCtrl_CharLeftExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) CharLeftRectExtend() {
+	cgo_wxStyledTextCtrl_CharLeftRectExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) CharPositionFromPoint(x int, y int) int {
+	return cgo_wxStyledTextCtrl_CharPositionFromPoint(o.Ptr(), x, y)
+}
+
+func (o *StyledTextCtrl) CharPositionFromPointClose(x int, y int) int {
+	return cgo_wxStyledTextCtrl_CharPositionFromPointClose(o.Ptr(), x, y)
+}
+
+func (o *StyledTextCtrl) CharRight() {
+	cgo_wxStyledTextCtrl_CharRight(o.Ptr())
+}
+
+func (o *StyledTextCtrl) CharRightExtend() {
+	cgo_wxStyledTextCtrl_CharRightExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) CharRightRectExtend() {
+	cgo_wxStyledTextCtrl_CharRightRectExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) ClearRepresentation(encodedCharacter string) {
+	wxEncodedCharacter := NewWxString(encodedCharacter)
+	defer wxEncodedCharacter.Free()
+	cgo_wxStyledTextCtrl_ClearRepresentation(o.Ptr(), wxEncodedCharacter.Ptr())
+}
+
+func (o *StyledTextCtrl) ClearSelections() {
+	cgo_wxStyledTextCtrl_ClearSelections(o.Ptr())
+}
+
+func (o *StyledTextCtrl) ClearTabStops(line int) {
+	cgo_wxStyledTextCtrl_ClearTabStops(o.Ptr(), line)
+}
+
+func (o *StyledTextCtrl) ContractedFoldNext(lineStart int) int {
+	return cgo_wxStyledTextCtrl_ContractedFoldNext(o.Ptr(), lineStart)
+}
+
+func (o *StyledTextCtrl) CopyAllowLine() {
+	cgo_wxStyledTextCtrl_CopyAllowLine(o.Ptr())
+}
+
+func (o *StyledTextCtrl) CountCharacters(start int, end int) int {
+	return cgo_wxStyledTextCtrl_CountCharacters(o.Ptr(), start, end)
+}
+
+func (o *StyledTextCtrl) CountCodeUnits(start int, end int) int {
+	return cgo_wxStyledTextCtrl_CountCodeUnits(o.Ptr(), start, end)
+}
+
+func (o *StyledTextCtrl) DelWordLeft() {
+	cgo_wxStyledTextCtrl_DelWordLeft(o.Ptr())
+}
+
+func (o *StyledTextCtrl) DelWordRight() {
+	cgo_wxStyledTextCtrl_DelWordRight(o.Ptr())
+}
+
+func (o *StyledTextCtrl) DelWordRightEnd() {
+	cgo_wxStyledTextCtrl_DelWordRightEnd(o.Ptr())
+}
+
+func (o *StyledTextCtrl) DeleteBack() {
+	cgo_wxStyledTextCtrl_DeleteBack(o.Ptr())
+}
+
+func (o *StyledTextCtrl) DeleteBackNotLine() {
+	cgo_wxStyledTextCtrl_DeleteBackNotLine(o.Ptr())
+}
+
+func (o *StyledTextCtrl) DeleteRange(start int, lengthDelete int) {
+	cgo_wxStyledTextCtrl_DeleteRange(o.Ptr(), start, lengthDelete)
+}
+
+func (o *StyledTextCtrl) DescribeKeyWordSets() string {
+	retPtr := cgo_wxStyledTextCtrl_DescribeKeyWordSets(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) DescribeProperty(name string) string {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	retPtr := cgo_wxStyledTextCtrl_DescribeProperty(o.Ptr(), wxName.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) DescriptionOfStyle(style int) string {
+	retPtr := cgo_wxStyledTextCtrl_DescriptionOfStyle(o.Ptr(), style)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) DistanceToSecondaryStyles() int {
+	return cgo_wxStyledTextCtrl_DistanceToSecondaryStyles(o.Ptr())
+}
+
+func (o *StyledTextCtrl) DoDragLeave() {
+	cgo_wxStyledTextCtrl_DoDragLeave(o.Ptr())
+}
+
+func (o *StyledTextCtrl) DoDropText(x int, y int, data string) bool {
+	wxData := NewWxString(data)
+	defer wxData.Free()
+	return cgo_wxStyledTextCtrl_DoDropText(o.Ptr(), x, y, wxData.Ptr())
+}
+
+func (o *StyledTextCtrl) DocumentEnd() {
+	cgo_wxStyledTextCtrl_DocumentEnd(o.Ptr())
+}
+
+func (o *StyledTextCtrl) DocumentEndExtend() {
+	cgo_wxStyledTextCtrl_DocumentEndExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) DocumentStart() {
+	cgo_wxStyledTextCtrl_DocumentStart(o.Ptr())
+}
+
+func (o *StyledTextCtrl) DocumentStartExtend() {
+	cgo_wxStyledTextCtrl_DocumentStartExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) DropSelectionN(selection int) {
+	cgo_wxStyledTextCtrl_DropSelectionN(o.Ptr(), selection)
+}
+
+func (o *StyledTextCtrl) EOLAnnotationClearAll() {
+	cgo_wxStyledTextCtrl_EOLAnnotationClearAll(o.Ptr())
+}
+
+func (o *StyledTextCtrl) EOLAnnotationGetStyle(line int) int {
+	return cgo_wxStyledTextCtrl_EOLAnnotationGetStyle(o.Ptr(), line)
+}
+
+func (o *StyledTextCtrl) EOLAnnotationGetStyleOffset() int {
+	return cgo_wxStyledTextCtrl_EOLAnnotationGetStyleOffset(o.Ptr())
+}
+
+func (o *StyledTextCtrl) EOLAnnotationGetText(line int) string {
+	retPtr := cgo_wxStyledTextCtrl_EOLAnnotationGetText(o.Ptr(), line)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) EOLAnnotationGetVisible() int {
+	return cgo_wxStyledTextCtrl_EOLAnnotationGetVisible(o.Ptr())
+}
+
+func (o *StyledTextCtrl) EOLAnnotationSetStyle(line int, style int) {
+	cgo_wxStyledTextCtrl_EOLAnnotationSetStyle(o.Ptr(), line, style)
+}
+
+func (o *StyledTextCtrl) EOLAnnotationSetStyleOffset(style int) {
+	cgo_wxStyledTextCtrl_EOLAnnotationSetStyleOffset(o.Ptr(), style)
+}
+
+func (o *StyledTextCtrl) EOLAnnotationSetText(line int, text string) {
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	cgo_wxStyledTextCtrl_EOLAnnotationSetText(o.Ptr(), line, wxText.Ptr())
+}
+
+func (o *StyledTextCtrl) EOLAnnotationSetVisible(visible int) {
+	cgo_wxStyledTextCtrl_EOLAnnotationSetVisible(o.Ptr(), visible)
+}
+
+func (o *StyledTextCtrl) EditToggleOvertype() {
+	cgo_wxStyledTextCtrl_EditToggleOvertype(o.Ptr())
+}
+
+func (o *StyledTextCtrl) ExpandChildren(line int, level int) {
+	cgo_wxStyledTextCtrl_ExpandChildren(o.Ptr(), line, level)
+}
+
+func (o *StyledTextCtrl) FindColumn(line int, column int) int {
+	return cgo_wxStyledTextCtrl_FindColumn(o.Ptr(), line, column)
+}
+
+func (o *StyledTextCtrl) FoldAll(action int) {
+	cgo_wxStyledTextCtrl_FoldAll(o.Ptr(), action)
+}
+
+func (o *StyledTextCtrl) FoldChildren(line int, action int) {
+	cgo_wxStyledTextCtrl_FoldChildren(o.Ptr(), line, action)
+}
+
+func (o *StyledTextCtrl) FoldDisplayTextGetStyle() int {
+	return cgo_wxStyledTextCtrl_FoldDisplayTextGetStyle(o.Ptr())
+}
+
+func (o *StyledTextCtrl) FoldDisplayTextSetStyle(style int) {
+	cgo_wxStyledTextCtrl_FoldDisplayTextSetStyle(o.Ptr(), style)
+}
+
+func (o *StyledTextCtrl) FoldLine(line int, action int) {
+	cgo_wxStyledTextCtrl_FoldLine(o.Ptr(), line, action)
+}
+
+func (o *StyledTextCtrl) FormFeed() {
+	cgo_wxStyledTextCtrl_FormFeed(o.Ptr())
+}
+
+func (o *StyledTextCtrl) FreeSubStyles() {
+	cgo_wxStyledTextCtrl_FreeSubStyles(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetAccessibility() int {
+	return cgo_wxStyledTextCtrl_GetAccessibility(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetAdditionalCaretForeground() *Colour {
+	ptr := cgo_wxStyledTextCtrl_GetAdditionalCaretForeground(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *StyledTextCtrl) GetAdditionalCaretsBlink() bool {
+	return cgo_wxStyledTextCtrl_GetAdditionalCaretsBlink(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetAdditionalCaretsVisible() bool {
+	return cgo_wxStyledTextCtrl_GetAdditionalCaretsVisible(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetAdditionalSelAlpha() int {
+	return cgo_wxStyledTextCtrl_GetAdditionalSelAlpha(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetAllLinesVisible() bool {
+	return cgo_wxStyledTextCtrl_GetAllLinesVisible(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetAutomaticFold() int {
+	return cgo_wxStyledTextCtrl_GetAutomaticFold(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetCaretLineBackAlpha() int {
+	return cgo_wxStyledTextCtrl_GetCaretLineBackAlpha(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetCaretLineFrame() int {
+	return cgo_wxStyledTextCtrl_GetCaretLineFrame(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetCaretLineVisibleAlways() bool {
+	return cgo_wxStyledTextCtrl_GetCaretLineVisibleAlways(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetCaretSticky() int {
+	return cgo_wxStyledTextCtrl_GetCaretSticky(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetCaretStyle() int {
+	return cgo_wxStyledTextCtrl_GetCaretStyle(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetCharacterCategoryOptimization() int {
+	return cgo_wxStyledTextCtrl_GetCharacterCategoryOptimization(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetCharacterPointer() string {
+	retPtr := cgo_wxStyledTextCtrl_GetCharacterPointer(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) GetCommandEvents() bool {
+	return cgo_wxStyledTextCtrl_GetCommandEvents(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetCurLine(OUTPUT unsafe.Pointer) string {
+	retPtr := cgo_wxStyledTextCtrl_GetCurLine(o.Ptr(), OUTPUT)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) GetDefaultFoldDisplayText() string {
+	retPtr := cgo_wxStyledTextCtrl_GetDefaultFoldDisplayText(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) GetDisplayLineCount() int {
+	return cgo_wxStyledTextCtrl_GetDisplayLineCount(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetDocumentOptions() int {
+	return cgo_wxStyledTextCtrl_GetDocumentOptions(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetExtraAscent() int {
+	return cgo_wxStyledTextCtrl_GetExtraAscent(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetExtraDescent() int {
+	return cgo_wxStyledTextCtrl_GetExtraDescent(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetFontQuality() int {
+	return cgo_wxStyledTextCtrl_GetFontQuality(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetGapPosition() int {
+	return cgo_wxStyledTextCtrl_GetGapPosition(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetHotspotActiveBackground() *Colour {
+	ptr := cgo_wxStyledTextCtrl_GetHotspotActiveBackground(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *StyledTextCtrl) GetHotspotActiveForeground() *Colour {
+	ptr := cgo_wxStyledTextCtrl_GetHotspotActiveForeground(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *StyledTextCtrl) GetHotspotActiveUnderline() bool {
+	return cgo_wxStyledTextCtrl_GetHotspotActiveUnderline(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetHotspotSingleLine() bool {
+	return cgo_wxStyledTextCtrl_GetHotspotSingleLine(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetIMEInteraction() int {
+	return cgo_wxStyledTextCtrl_GetIMEInteraction(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetIdentifier() int {
+	return cgo_wxStyledTextCtrl_GetIdentifier(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetIdleStyling() int {
+	return cgo_wxStyledTextCtrl_GetIdleStyling(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetIndicatorValue() int {
+	return cgo_wxStyledTextCtrl_GetIndicatorValue(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetLexerLanguage() string {
+	retPtr := cgo_wxStyledTextCtrl_GetLexerLanguage(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) GetLineEndTypesActive() int {
+	return cgo_wxStyledTextCtrl_GetLineEndTypesActive(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetLineEndTypesAllowed() int {
+	return cgo_wxStyledTextCtrl_GetLineEndTypesAllowed(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetLineEndTypesSupported() int {
+	return cgo_wxStyledTextCtrl_GetLineEndTypesSupported(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetLineSelEndPosition(line int) int {
+	return cgo_wxStyledTextCtrl_GetLineSelEndPosition(o.Ptr(), line)
+}
+
+func (o *StyledTextCtrl) GetLineSelStartPosition(line int) int {
+	return cgo_wxStyledTextCtrl_GetLineSelStartPosition(o.Ptr(), line)
+}
+
+func (o *StyledTextCtrl) GetMainSelection() int {
+	return cgo_wxStyledTextCtrl_GetMainSelection(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetMarginBackground(margin int) *Colour {
+	ptr := cgo_wxStyledTextCtrl_GetMarginBackground(o.Ptr(), margin)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *StyledTextCtrl) GetMarginCount() int {
+	return cgo_wxStyledTextCtrl_GetMarginCount(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetMarginCursor(margin int) int {
+	return cgo_wxStyledTextCtrl_GetMarginCursor(o.Ptr(), margin)
+}
+
+func (o *StyledTextCtrl) GetMarginOptions() int {
+	return cgo_wxStyledTextCtrl_GetMarginOptions(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetMarkerSymbolDefined(markerNumber int) int {
+	return cgo_wxStyledTextCtrl_GetMarkerSymbolDefined(o.Ptr(), markerNumber)
+}
+
+func (o *StyledTextCtrl) GetMouseSelectionRectangularSwitch() bool {
+	return cgo_wxStyledTextCtrl_GetMouseSelectionRectangularSwitch(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetMouseWheelCaptures() bool {
+	return cgo_wxStyledTextCtrl_GetMouseWheelCaptures(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetMoveExtendsSelection() bool {
+	return cgo_wxStyledTextCtrl_GetMoveExtendsSelection(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetMultiEdgeColumn(which int) int {
+	return cgo_wxStyledTextCtrl_GetMultiEdgeColumn(o.Ptr(), which)
+}
+
+func (o *StyledTextCtrl) GetNamedStyles() int {
+	return cgo_wxStyledTextCtrl_GetNamedStyles(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetNextTabStop(line int, x int) int {
+	return cgo_wxStyledTextCtrl_GetNextTabStop(o.Ptr(), line, x)
+}
+
+func (o *StyledTextCtrl) GetPasteConvertEndings() bool {
+	return cgo_wxStyledTextCtrl_GetPasteConvertEndings(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetPhasesDraw() int {
+	return cgo_wxStyledTextCtrl_GetPhasesDraw(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetPositionCacheSize() int {
+	return cgo_wxStyledTextCtrl_GetPositionCacheSize(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetPrimaryStyleFromStyle(style int) int {
+	return cgo_wxStyledTextCtrl_GetPrimaryStyleFromStyle(o.Ptr(), style)
+}
+
+func (o *StyledTextCtrl) GetProperty(key string) string {
+	wxKey := NewWxString(key)
+	defer wxKey.Free()
+	retPtr := cgo_wxStyledTextCtrl_GetProperty(o.Ptr(), wxKey.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) GetPropertyExpanded(key string) string {
+	wxKey := NewWxString(key)
+	defer wxKey.Free()
+	retPtr := cgo_wxStyledTextCtrl_GetPropertyExpanded(o.Ptr(), wxKey.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) GetPropertyInt(key string, defaultValue int) int {
+	wxKey := NewWxString(key)
+	defer wxKey.Free()
+	return cgo_wxStyledTextCtrl_GetPropertyInt(o.Ptr(), wxKey.Ptr(), defaultValue)
+}
+
+func (o *StyledTextCtrl) GetPunctuationChars() string {
+	retPtr := cgo_wxStyledTextCtrl_GetPunctuationChars(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) GetRangePointer(position int, rangeLength int) string {
+	retPtr := cgo_wxStyledTextCtrl_GetRangePointer(o.Ptr(), position, rangeLength)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) GetRectangularSelectionAnchor() int {
+	return cgo_wxStyledTextCtrl_GetRectangularSelectionAnchor(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetRectangularSelectionAnchorVirtualSpace() int {
+	return cgo_wxStyledTextCtrl_GetRectangularSelectionAnchorVirtualSpace(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetRectangularSelectionCaret() int {
+	return cgo_wxStyledTextCtrl_GetRectangularSelectionCaret(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetRectangularSelectionCaretVirtualSpace() int {
+	return cgo_wxStyledTextCtrl_GetRectangularSelectionCaretVirtualSpace(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetRectangularSelectionModifier() int {
+	return cgo_wxStyledTextCtrl_GetRectangularSelectionModifier(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetRepresentation(encodedCharacter string) string {
+	wxEncodedCharacter := NewWxString(encodedCharacter)
+	defer wxEncodedCharacter.Free()
+	retPtr := cgo_wxStyledTextCtrl_GetRepresentation(o.Ptr(), wxEncodedCharacter.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) GetScrollWidthTracking() bool {
+	return cgo_wxStyledTextCtrl_GetScrollWidthTracking(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetSelAlpha() int {
+	return cgo_wxStyledTextCtrl_GetSelAlpha(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetSelEOLFilled() bool {
+	return cgo_wxStyledTextCtrl_GetSelEOLFilled(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetSelectionEmpty() bool {
+	return cgo_wxStyledTextCtrl_GetSelectionEmpty(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetSelectionMode() int {
+	return cgo_wxStyledTextCtrl_GetSelectionMode(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetSelectionNAnchor(selection int) int {
+	return cgo_wxStyledTextCtrl_GetSelectionNAnchor(o.Ptr(), selection)
+}
+
+func (o *StyledTextCtrl) GetSelectionNAnchorVirtualSpace(selection int) int {
+	return cgo_wxStyledTextCtrl_GetSelectionNAnchorVirtualSpace(o.Ptr(), selection)
+}
+
+func (o *StyledTextCtrl) GetSelectionNCaret(selection int) int {
+	return cgo_wxStyledTextCtrl_GetSelectionNCaret(o.Ptr(), selection)
+}
+
+func (o *StyledTextCtrl) GetSelectionNCaretVirtualSpace(selection int) int {
+	return cgo_wxStyledTextCtrl_GetSelectionNCaretVirtualSpace(o.Ptr(), selection)
+}
+
+func (o *StyledTextCtrl) GetSelectionNEnd(selection int) int {
+	return cgo_wxStyledTextCtrl_GetSelectionNEnd(o.Ptr(), selection)
+}
+
+func (o *StyledTextCtrl) GetSelectionNEndVirtualSpace(selection int) int {
+	return cgo_wxStyledTextCtrl_GetSelectionNEndVirtualSpace(o.Ptr(), selection)
+}
+
+func (o *StyledTextCtrl) GetSelectionNStart(selection int) int {
+	return cgo_wxStyledTextCtrl_GetSelectionNStart(o.Ptr(), selection)
+}
+
+func (o *StyledTextCtrl) GetSelectionNStartVirtualSpace(selection int) int {
+	return cgo_wxStyledTextCtrl_GetSelectionNStartVirtualSpace(o.Ptr(), selection)
+}
+
+func (o *StyledTextCtrl) GetSelections() int {
+	return cgo_wxStyledTextCtrl_GetSelections(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetStyleFromSubStyle(subStyle int) int {
+	return cgo_wxStyledTextCtrl_GetStyleFromSubStyle(o.Ptr(), subStyle)
+}
+
+func (o *StyledTextCtrl) GetStyledText(startPos int, endPos int) *MemoryBuffer {
+	ptr := cgo_wxStyledTextCtrl_GetStyledText(o.Ptr(), startPos, endPos)
+	if ptr == nil {
+		return nil
+	}
+	obj := &MemoryBuffer{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *StyledTextCtrl) GetSubStyleBases() string {
+	retPtr := cgo_wxStyledTextCtrl_GetSubStyleBases(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) GetSubStylesLength(styleBase int) int {
+	return cgo_wxStyledTextCtrl_GetSubStylesLength(o.Ptr(), styleBase)
+}
+
+func (o *StyledTextCtrl) GetSubStylesStart(styleBase int) int {
+	return cgo_wxStyledTextCtrl_GetSubStylesStart(o.Ptr(), styleBase)
+}
+
+func (o *StyledTextCtrl) GetTabDrawMode() int {
+	return cgo_wxStyledTextCtrl_GetTabDrawMode(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetTabMinimumWidth() int {
+	return cgo_wxStyledTextCtrl_GetTabMinimumWidth(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetTag(tagNumber int) string {
+	retPtr := cgo_wxStyledTextCtrl_GetTag(o.Ptr(), tagNumber)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) GetTargetEndVirtualSpace() int {
+	return cgo_wxStyledTextCtrl_GetTargetEndVirtualSpace(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetTargetStartVirtualSpace() int {
+	return cgo_wxStyledTextCtrl_GetTargetStartVirtualSpace(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetTargetText() string {
+	retPtr := cgo_wxStyledTextCtrl_GetTargetText(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) GetTechnology() int {
+	return cgo_wxStyledTextCtrl_GetTechnology(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetUseAntiAliasing() bool {
+	return cgo_wxStyledTextCtrl_GetUseAntiAliasing(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetVirtualSpaceOptions() int {
+	return cgo_wxStyledTextCtrl_GetVirtualSpaceOptions(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetWhitespaceChars() string {
+	retPtr := cgo_wxStyledTextCtrl_GetWhitespaceChars(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) GetWhitespaceSize() int {
+	return cgo_wxStyledTextCtrl_GetWhitespaceSize(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetWordChars() string {
+	retPtr := cgo_wxStyledTextCtrl_GetWordChars(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) GetWrapIndentMode() int {
+	return cgo_wxStyledTextCtrl_GetWrapIndentMode(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetWrapStartIndent() int {
+	return cgo_wxStyledTextCtrl_GetWrapStartIndent(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetWrapVisualFlags() int {
+	return cgo_wxStyledTextCtrl_GetWrapVisualFlags(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetWrapVisualFlagsLocation() int {
+	return cgo_wxStyledTextCtrl_GetWrapVisualFlagsLocation(o.Ptr())
+}
+
+func (o *StyledTextCtrl) Home() {
+	cgo_wxStyledTextCtrl_Home(o.Ptr())
+}
+
+func (o *StyledTextCtrl) HomeExtend() {
+	cgo_wxStyledTextCtrl_HomeExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) HomeRectExtend() {
+	cgo_wxStyledTextCtrl_HomeRectExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) HomeWrap() {
+	cgo_wxStyledTextCtrl_HomeWrap(o.Ptr())
+}
+
+func (o *StyledTextCtrl) HomeWrapExtend() {
+	cgo_wxStyledTextCtrl_HomeWrapExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) IndicatorAllOnFor(pos int) int {
+	return cgo_wxStyledTextCtrl_IndicatorAllOnFor(o.Ptr(), pos)
+}
+
+func (o *StyledTextCtrl) IndicatorEnd(indicator int, pos int) int {
+	return cgo_wxStyledTextCtrl_IndicatorEnd(o.Ptr(), indicator, pos)
+}
+
+func (o *StyledTextCtrl) IndicatorGetAlpha(indicator int) int {
+	return cgo_wxStyledTextCtrl_IndicatorGetAlpha(o.Ptr(), indicator)
+}
+
+func (o *StyledTextCtrl) IndicatorGetFlags(indicator int) int {
+	return cgo_wxStyledTextCtrl_IndicatorGetFlags(o.Ptr(), indicator)
+}
+
+func (o *StyledTextCtrl) IndicatorGetHoverForeground(indicator int) *Colour {
+	ptr := cgo_wxStyledTextCtrl_IndicatorGetHoverForeground(o.Ptr(), indicator)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *StyledTextCtrl) IndicatorGetHoverStyle(indicator int) int {
+	return cgo_wxStyledTextCtrl_IndicatorGetHoverStyle(o.Ptr(), indicator)
+}
+
+func (o *StyledTextCtrl) IndicatorGetOutlineAlpha(indicator int) int {
+	return cgo_wxStyledTextCtrl_IndicatorGetOutlineAlpha(o.Ptr(), indicator)
+}
+
+func (o *StyledTextCtrl) IndicatorGetUnder(indicator int) bool {
+	return cgo_wxStyledTextCtrl_IndicatorGetUnder(o.Ptr(), indicator)
+}
+
+func (o *StyledTextCtrl) IndicatorSetAlpha(indicator int, alpha int) {
+	cgo_wxStyledTextCtrl_IndicatorSetAlpha(o.Ptr(), indicator, alpha)
+}
+
+func (o *StyledTextCtrl) IndicatorSetFlags(indicator int, flags int) {
+	cgo_wxStyledTextCtrl_IndicatorSetFlags(o.Ptr(), indicator, flags)
+}
+
+func (o *StyledTextCtrl) IndicatorSetHoverStyle(indicator int, indicatorStyle int) {
+	cgo_wxStyledTextCtrl_IndicatorSetHoverStyle(o.Ptr(), indicator, indicatorStyle)
+}
+
+func (o *StyledTextCtrl) IndicatorSetOutlineAlpha(indicator int, alpha int) {
+	cgo_wxStyledTextCtrl_IndicatorSetOutlineAlpha(o.Ptr(), indicator, alpha)
+}
+
+func (o *StyledTextCtrl) IndicatorSetUnder(indicator int, under bool) {
+	cgo_wxStyledTextCtrl_IndicatorSetUnder(o.Ptr(), indicator, under)
+}
+
+func (o *StyledTextCtrl) IndicatorStart(indicator int, pos int) int {
+	return cgo_wxStyledTextCtrl_IndicatorStart(o.Ptr(), indicator, pos)
+}
+
+func (o *StyledTextCtrl) IndicatorValueAt(indicator int, pos int) int {
+	return cgo_wxStyledTextCtrl_IndicatorValueAt(o.Ptr(), indicator, pos)
+}
+
+func (o *StyledTextCtrl) InsertTextRaw(pos int, text string) {
+	cgo_wxStyledTextCtrl_InsertTextRaw(o.Ptr(), pos, text)
+}
+
+func (o *StyledTextCtrl) IsRangeWord(start int, end int) bool {
+	return cgo_wxStyledTextCtrl_IsRangeWord(o.Ptr(), start, end)
+}
+
+func (o *StyledTextCtrl) LineCut() {
+	cgo_wxStyledTextCtrl_LineCut(o.Ptr())
+}
+
+func (o *StyledTextCtrl) LineDelete() {
+	cgo_wxStyledTextCtrl_LineDelete(o.Ptr())
+}
+
+func (o *StyledTextCtrl) LineDownExtend() {
+	cgo_wxStyledTextCtrl_LineDownExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) LineDownRectExtend() {
+	cgo_wxStyledTextCtrl_LineDownRectExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) LineEnd() {
+	cgo_wxStyledTextCtrl_LineEnd(o.Ptr())
+}
+
+func (o *StyledTextCtrl) LineEndExtend() {
+	cgo_wxStyledTextCtrl_LineEndExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) LineEndRectExtend() {
+	cgo_wxStyledTextCtrl_LineEndRectExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) LineEndWrap() {
+	cgo_wxStyledTextCtrl_LineEndWrap(o.Ptr())
+}
+
+func (o *StyledTextCtrl) LineEndWrapExtend() {
+	cgo_wxStyledTextCtrl_LineEndWrapExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) LineReverse() {
+	cgo_wxStyledTextCtrl_LineReverse(o.Ptr())
+}
+
+func (o *StyledTextCtrl) LineScrollDown() {
+	cgo_wxStyledTextCtrl_LineScrollDown(o.Ptr())
+}
+
+func (o *StyledTextCtrl) LineScrollUp() {
+	cgo_wxStyledTextCtrl_LineScrollUp(o.Ptr())
+}
+
+func (o *StyledTextCtrl) LineTranspose() {
+	cgo_wxStyledTextCtrl_LineTranspose(o.Ptr())
+}
+
+func (o *StyledTextCtrl) LineUpExtend() {
+	cgo_wxStyledTextCtrl_LineUpExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) LineUpRectExtend() {
+	cgo_wxStyledTextCtrl_LineUpRectExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) LoadFileWithType(filename string, fileType int) bool {
+	wxFilename := NewWxString(filename)
+	defer wxFilename.Free()
+	return cgo_wxStyledTextCtrl_LoadFileWithType(o.Ptr(), wxFilename.Ptr(), fileType)
+}
+
+func (o *StyledTextCtrl) LoadLexerLibrary(path string) {
+	wxPath := NewWxString(path)
+	defer wxPath.Free()
+	cgo_wxStyledTextCtrl_LoadLexerLibrary(o.Ptr(), wxPath.Ptr())
+}
+
+func (o *StyledTextCtrl) LowerCase() {
+	cgo_wxStyledTextCtrl_LowerCase(o.Ptr())
+}
+
+func (o *StyledTextCtrl) MarginGetStyle(line int) int {
+	return cgo_wxStyledTextCtrl_MarginGetStyle(o.Ptr(), line)
+}
+
+func (o *StyledTextCtrl) MarginGetStyleOffset() int {
+	return cgo_wxStyledTextCtrl_MarginGetStyleOffset(o.Ptr())
+}
+
+func (o *StyledTextCtrl) MarginGetStyles(line int) string {
+	retPtr := cgo_wxStyledTextCtrl_MarginGetStyles(o.Ptr(), line)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) MarginGetText(line int) string {
+	retPtr := cgo_wxStyledTextCtrl_MarginGetText(o.Ptr(), line)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) MarginSetStyle(line int, style int) {
+	cgo_wxStyledTextCtrl_MarginSetStyle(o.Ptr(), line, style)
+}
+
+func (o *StyledTextCtrl) MarginSetStyleOffset(style int) {
+	cgo_wxStyledTextCtrl_MarginSetStyleOffset(o.Ptr(), style)
+}
+
+func (o *StyledTextCtrl) MarginSetStyles(line int, styles string) {
+	wxStyles := NewWxString(styles)
+	defer wxStyles.Free()
+	cgo_wxStyledTextCtrl_MarginSetStyles(o.Ptr(), line, wxStyles.Ptr())
+}
+
+func (o *StyledTextCtrl) MarginSetText(line int, text string) {
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	cgo_wxStyledTextCtrl_MarginSetText(o.Ptr(), line, wxText.Ptr())
+}
+
+func (o *StyledTextCtrl) MarginTextClearAll() {
+	cgo_wxStyledTextCtrl_MarginTextClearAll(o.Ptr())
+}
+
+func (o *StyledTextCtrl) MarkerAddSet(line int, markerSet int) {
+	cgo_wxStyledTextCtrl_MarkerAddSet(o.Ptr(), line, markerSet)
+}
+
+func (o *StyledTextCtrl) MarkerDefineRGBAImage(markerNumber int, pixels unsafe.Pointer) {
+	cgo_wxStyledTextCtrl_MarkerDefineRGBAImage(o.Ptr(), markerNumber, pixels)
+}
+
+func (o *StyledTextCtrl) MarkerEnableHighlight(enabled bool) {
+	cgo_wxStyledTextCtrl_MarkerEnableHighlight(o.Ptr(), enabled)
+}
+
+func (o *StyledTextCtrl) MarkerHandleFromLine(line int, which int) int {
+	return cgo_wxStyledTextCtrl_MarkerHandleFromLine(o.Ptr(), line, which)
+}
+
+func (o *StyledTextCtrl) MarkerNumberFromLine(line int, which int) int {
+	return cgo_wxStyledTextCtrl_MarkerNumberFromLine(o.Ptr(), line, which)
+}
+
+func (o *StyledTextCtrl) MarkerSetAlpha(markerNumber int, alpha int) {
+	cgo_wxStyledTextCtrl_MarkerSetAlpha(o.Ptr(), markerNumber, alpha)
+}
+
+func (o *StyledTextCtrl) MoveSelectedLinesDown() {
+	cgo_wxStyledTextCtrl_MoveSelectedLinesDown(o.Ptr())
+}
+
+func (o *StyledTextCtrl) MoveSelectedLinesUp() {
+	cgo_wxStyledTextCtrl_MoveSelectedLinesUp(o.Ptr())
+}
+
+func (o *StyledTextCtrl) MultiEdgeClearAll() {
+	cgo_wxStyledTextCtrl_MultiEdgeClearAll(o.Ptr())
+}
+
+func (o *StyledTextCtrl) MultipleSelectAddEach() {
+	cgo_wxStyledTextCtrl_MultipleSelectAddEach(o.Ptr())
+}
+
+func (o *StyledTextCtrl) MultipleSelectAddNext() {
+	cgo_wxStyledTextCtrl_MultipleSelectAddNext(o.Ptr())
+}
+
+func (o *StyledTextCtrl) NameOfStyle(style int) string {
+	retPtr := cgo_wxStyledTextCtrl_NameOfStyle(o.Ptr(), style)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) NewLine() {
+	cgo_wxStyledTextCtrl_NewLine(o.Ptr())
+}
+
+func (o *StyledTextCtrl) PageDownExtend() {
+	cgo_wxStyledTextCtrl_PageDownExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) PageDownRectExtend() {
+	cgo_wxStyledTextCtrl_PageDownRectExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) PageUpExtend() {
+	cgo_wxStyledTextCtrl_PageUpExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) PageUpRectExtend() {
+	cgo_wxStyledTextCtrl_PageUpRectExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) ParaDown() {
+	cgo_wxStyledTextCtrl_ParaDown(o.Ptr())
+}
+
+func (o *StyledTextCtrl) ParaDownExtend() {
+	cgo_wxStyledTextCtrl_ParaDownExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) ParaUp() {
+	cgo_wxStyledTextCtrl_ParaUp(o.Ptr())
+}
+
+func (o *StyledTextCtrl) ParaUpExtend() {
+	cgo_wxStyledTextCtrl_ParaUpExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) PositionRelative(pos int, relative int) int {
+	return cgo_wxStyledTextCtrl_PositionRelative(o.Ptr(), pos, relative)
+}
+
+func (o *StyledTextCtrl) PositionRelativeCodeUnits(pos int, relative int) int {
+	return cgo_wxStyledTextCtrl_PositionRelativeCodeUnits(o.Ptr(), pos, relative)
+}
+
+func (o *StyledTextCtrl) PositionToCoords(pos int) Point {
+	retPtr := cgo_wxStyledTextCtrl_PositionToCoords(o.Ptr(), pos)
+	return pointFromPtr(retPtr)
+}
+
+func (o *StyledTextCtrl) PropertyNames() string {
+	retPtr := cgo_wxStyledTextCtrl_PropertyNames(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) PropertyType(name string) int {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	return cgo_wxStyledTextCtrl_PropertyType(o.Ptr(), wxName.Ptr())
+}
+
+func (o *StyledTextCtrl) RGBAImageSetHeight(height int) {
+	cgo_wxStyledTextCtrl_RGBAImageSetHeight(o.Ptr(), height)
+}
+
+func (o *StyledTextCtrl) RGBAImageSetScale(scalePercent int) {
+	cgo_wxStyledTextCtrl_RGBAImageSetScale(o.Ptr(), scalePercent)
+}
+
+func (o *StyledTextCtrl) RGBAImageSetWidth(width int) {
+	cgo_wxStyledTextCtrl_RGBAImageSetWidth(o.Ptr(), width)
+}
+
+func (o *StyledTextCtrl) RegisterRGBAImage(typ int, pixels unsafe.Pointer) {
+	cgo_wxStyledTextCtrl_RegisterRGBAImage(o.Ptr(), typ, pixels)
+}
+
+func (o *StyledTextCtrl) ReleaseAllExtendedStyles() {
+	cgo_wxStyledTextCtrl_ReleaseAllExtendedStyles(o.Ptr())
+}
+
+func (o *StyledTextCtrl) ReplaceSelectionRaw(text string) {
+	cgo_wxStyledTextCtrl_ReplaceSelectionRaw(o.Ptr(), text)
+}
+
+func (o *StyledTextCtrl) ReplaceTargetRERaw(text string, length int) int {
+	return cgo_wxStyledTextCtrl_ReplaceTargetRERaw(o.Ptr(), text, length)
+}
+
+func (o *StyledTextCtrl) ReplaceTargetRaw(text string, length int) int {
+	return cgo_wxStyledTextCtrl_ReplaceTargetRaw(o.Ptr(), text, length)
+}
+
+func (o *StyledTextCtrl) RotateSelection() {
+	cgo_wxStyledTextCtrl_RotateSelection(o.Ptr())
+}
+
+func (o *StyledTextCtrl) SaveFileWithType(filename string, fileType int) bool {
+	wxFilename := NewWxString(filename)
+	defer wxFilename.Free()
+	return cgo_wxStyledTextCtrl_SaveFileWithType(o.Ptr(), wxFilename.Ptr(), fileType)
+}
+
+func (o *StyledTextCtrl) ScrollRange(secondary int, primary int) {
+	cgo_wxStyledTextCtrl_ScrollRange(o.Ptr(), secondary, primary)
+}
+
+func (o *StyledTextCtrl) ScrollToEnd() {
+	cgo_wxStyledTextCtrl_ScrollToEnd(o.Ptr())
+}
+
+func (o *StyledTextCtrl) ScrollToStart() {
+	cgo_wxStyledTextCtrl_ScrollToStart(o.Ptr())
+}
+
+func (o *StyledTextCtrl) SelectionDuplicate() {
+	cgo_wxStyledTextCtrl_SelectionDuplicate(o.Ptr())
+}
+
+func (o *StyledTextCtrl) SetAccessibility(accessibility int) {
+	cgo_wxStyledTextCtrl_SetAccessibility(o.Ptr(), accessibility)
+}
+
+func (o *StyledTextCtrl) SetAdditionalCaretsBlink(additionalCaretsBlink bool) {
+	cgo_wxStyledTextCtrl_SetAdditionalCaretsBlink(o.Ptr(), additionalCaretsBlink)
+}
+
+func (o *StyledTextCtrl) SetAdditionalCaretsVisible(additionalCaretsVisible bool) {
+	cgo_wxStyledTextCtrl_SetAdditionalCaretsVisible(o.Ptr(), additionalCaretsVisible)
+}
+
+func (o *StyledTextCtrl) SetAdditionalSelAlpha(alpha int) {
+	cgo_wxStyledTextCtrl_SetAdditionalSelAlpha(o.Ptr(), alpha)
+}
+
+func (o *StyledTextCtrl) SetAutomaticFold(automaticFold int) {
+	cgo_wxStyledTextCtrl_SetAutomaticFold(o.Ptr(), automaticFold)
+}
+
+func (o *StyledTextCtrl) SetCaretLineBackAlpha(alpha int) {
+	cgo_wxStyledTextCtrl_SetCaretLineBackAlpha(o.Ptr(), alpha)
+}
+
+func (o *StyledTextCtrl) SetCaretLineFrame(width int) {
+	cgo_wxStyledTextCtrl_SetCaretLineFrame(o.Ptr(), width)
+}
+
+func (o *StyledTextCtrl) SetCaretLineVisibleAlways(alwaysVisible bool) {
+	cgo_wxStyledTextCtrl_SetCaretLineVisibleAlways(o.Ptr(), alwaysVisible)
+}
+
+func (o *StyledTextCtrl) SetCaretSticky(useCaretStickyBehaviour int) {
+	cgo_wxStyledTextCtrl_SetCaretSticky(o.Ptr(), useCaretStickyBehaviour)
+}
+
+func (o *StyledTextCtrl) SetCaretStyle(caretStyle int) {
+	cgo_wxStyledTextCtrl_SetCaretStyle(o.Ptr(), caretStyle)
+}
+
+func (o *StyledTextCtrl) SetCharacterCategoryOptimization(countCharacters int) {
+	cgo_wxStyledTextCtrl_SetCharacterCategoryOptimization(o.Ptr(), countCharacters)
+}
+
+func (o *StyledTextCtrl) SetCharsDefault() {
+	cgo_wxStyledTextCtrl_SetCharsDefault(o.Ptr())
+}
+
+func (o *StyledTextCtrl) SetCommandEvents(commandEvents bool) {
+	cgo_wxStyledTextCtrl_SetCommandEvents(o.Ptr(), commandEvents)
+}
+
+func (o *StyledTextCtrl) SetCustomDrawn(customDrawn bool) {
+	cgo_wxStyledTextCtrl_SetCustomDrawn(o.Ptr(), customDrawn)
+}
+
+func (o *StyledTextCtrl) SetDefaultFoldDisplayText(text string) {
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	cgo_wxStyledTextCtrl_SetDefaultFoldDisplayText(o.Ptr(), wxText.Ptr())
+}
+
+func (o *StyledTextCtrl) SetEmptySelection(caret int) {
+	cgo_wxStyledTextCtrl_SetEmptySelection(o.Ptr(), caret)
+}
+
+func (o *StyledTextCtrl) SetExtraAscent(extraAscent int) {
+	cgo_wxStyledTextCtrl_SetExtraAscent(o.Ptr(), extraAscent)
+}
+
+func (o *StyledTextCtrl) SetExtraDescent(extraDescent int) {
+	cgo_wxStyledTextCtrl_SetExtraDescent(o.Ptr(), extraDescent)
+}
+
+func (o *StyledTextCtrl) SetFirstVisibleLine(displayLine int) {
+	cgo_wxStyledTextCtrl_SetFirstVisibleLine(o.Ptr(), displayLine)
+}
+
+func (o *StyledTextCtrl) SetFontQuality(fontQuality int) {
+	cgo_wxStyledTextCtrl_SetFontQuality(o.Ptr(), fontQuality)
+}
+
+func (o *StyledTextCtrl) SetHotspotSingleLine(singleLine bool) {
+	cgo_wxStyledTextCtrl_SetHotspotSingleLine(o.Ptr(), singleLine)
+}
+
+func (o *StyledTextCtrl) SetIMEInteraction(imeInteraction int) {
+	cgo_wxStyledTextCtrl_SetIMEInteraction(o.Ptr(), imeInteraction)
+}
+
+func (o *StyledTextCtrl) SetIdentifier(identifier int) {
+	cgo_wxStyledTextCtrl_SetIdentifier(o.Ptr(), identifier)
+}
+
+func (o *StyledTextCtrl) SetIdentifiers(style int, identifiers string) {
+	wxIdentifiers := NewWxString(identifiers)
+	defer wxIdentifiers.Free()
+	cgo_wxStyledTextCtrl_SetIdentifiers(o.Ptr(), style, wxIdentifiers.Ptr())
+}
+
+func (o *StyledTextCtrl) SetIdleStyling(idleStyling int) {
+	cgo_wxStyledTextCtrl_SetIdleStyling(o.Ptr(), idleStyling)
+}
+
+func (o *StyledTextCtrl) SetIndicatorCurrent(indicator int) {
+	cgo_wxStyledTextCtrl_SetIndicatorCurrent(o.Ptr(), indicator)
+}
+
+func (o *StyledTextCtrl) SetIndicatorValue(value int) {
+	cgo_wxStyledTextCtrl_SetIndicatorValue(o.Ptr(), value)
+}
+
+func (o *StyledTextCtrl) SetLineEndTypesAllowed(lineEndBitSet int) {
+	cgo_wxStyledTextCtrl_SetLineEndTypesAllowed(o.Ptr(), lineEndBitSet)
+}
+
+func (o *StyledTextCtrl) SetMainSelection(selection int) {
+	cgo_wxStyledTextCtrl_SetMainSelection(o.Ptr(), selection)
+}
+
+func (o *StyledTextCtrl) SetMarginCount(margins int) {
+	cgo_wxStyledTextCtrl_SetMarginCount(o.Ptr(), margins)
+}
+
+func (o *StyledTextCtrl) SetMarginCursor(margin int, cursor int) {
+	cgo_wxStyledTextCtrl_SetMarginCursor(o.Ptr(), margin, cursor)
+}
+
+func (o *StyledTextCtrl) SetMarginOptions(marginOptions int) {
+	cgo_wxStyledTextCtrl_SetMarginOptions(o.Ptr(), marginOptions)
+}
+
+func (o *StyledTextCtrl) SetModified(modified bool) {
+	cgo_wxStyledTextCtrl_SetModified(o.Ptr(), modified)
+}
+
+func (o *StyledTextCtrl) SetMouseSelectionRectangularSwitch(mouseSelectionRectangularSwitch bool) {
+	cgo_wxStyledTextCtrl_SetMouseSelectionRectangularSwitch(o.Ptr(), mouseSelectionRectangularSwitch)
+}
+
+func (o *StyledTextCtrl) SetMouseWheelCaptures(captures bool) {
+	cgo_wxStyledTextCtrl_SetMouseWheelCaptures(o.Ptr(), captures)
+}
+
+func (o *StyledTextCtrl) SetPasteConvertEndings(convert bool) {
+	cgo_wxStyledTextCtrl_SetPasteConvertEndings(o.Ptr(), convert)
+}
+
+func (o *StyledTextCtrl) SetPhasesDraw(phases int) {
+	cgo_wxStyledTextCtrl_SetPhasesDraw(o.Ptr(), phases)
+}
+
+func (o *StyledTextCtrl) SetPositionCacheSize(size int) {
+	cgo_wxStyledTextCtrl_SetPositionCacheSize(o.Ptr(), size)
+}
+
+func (o *StyledTextCtrl) SetPunctuationChars(characters string) {
+	wxCharacters := NewWxString(characters)
+	defer wxCharacters.Free()
+	cgo_wxStyledTextCtrl_SetPunctuationChars(o.Ptr(), wxCharacters.Ptr())
+}
+
+func (o *StyledTextCtrl) SetRectangularSelectionAnchor(anchor int) {
+	cgo_wxStyledTextCtrl_SetRectangularSelectionAnchor(o.Ptr(), anchor)
+}
+
+func (o *StyledTextCtrl) SetRectangularSelectionAnchorVirtualSpace(space int) {
+	cgo_wxStyledTextCtrl_SetRectangularSelectionAnchorVirtualSpace(o.Ptr(), space)
+}
+
+func (o *StyledTextCtrl) SetRectangularSelectionCaret(caret int) {
+	cgo_wxStyledTextCtrl_SetRectangularSelectionCaret(o.Ptr(), caret)
+}
+
+func (o *StyledTextCtrl) SetRectangularSelectionCaretVirtualSpace(space int) {
+	cgo_wxStyledTextCtrl_SetRectangularSelectionCaretVirtualSpace(o.Ptr(), space)
+}
+
+func (o *StyledTextCtrl) SetRectangularSelectionModifier(modifier int) {
+	cgo_wxStyledTextCtrl_SetRectangularSelectionModifier(o.Ptr(), modifier)
+}
+
+func (o *StyledTextCtrl) SetRepresentation(encodedCharacter string, representation string) {
+	wxEncodedCharacter := NewWxString(encodedCharacter)
+	defer wxEncodedCharacter.Free()
+	wxRepresentation := NewWxString(representation)
+	defer wxRepresentation.Free()
+	cgo_wxStyledTextCtrl_SetRepresentation(o.Ptr(), wxEncodedCharacter.Ptr(), wxRepresentation.Ptr())
+}
+
+func (o *StyledTextCtrl) SetScrollWidthTracking(tracking bool) {
+	cgo_wxStyledTextCtrl_SetScrollWidthTracking(o.Ptr(), tracking)
+}
+
+func (o *StyledTextCtrl) SetSelAlpha(alpha int) {
+	cgo_wxStyledTextCtrl_SetSelAlpha(o.Ptr(), alpha)
+}
+
+func (o *StyledTextCtrl) SetSelEOLFilled(filled bool) {
+	cgo_wxStyledTextCtrl_SetSelEOLFilled(o.Ptr(), filled)
+}
+
+func (o *StyledTextCtrl) SetSelectionMode(selectionMode int) {
+	cgo_wxStyledTextCtrl_SetSelectionMode(o.Ptr(), selectionMode)
+}
+
+func (o *StyledTextCtrl) SetSelectionNAnchor(selection int, anchor int) {
+	cgo_wxStyledTextCtrl_SetSelectionNAnchor(o.Ptr(), selection, anchor)
+}
+
+func (o *StyledTextCtrl) SetSelectionNAnchorVirtualSpace(selection int, space int) {
+	cgo_wxStyledTextCtrl_SetSelectionNAnchorVirtualSpace(o.Ptr(), selection, space)
+}
+
+func (o *StyledTextCtrl) SetSelectionNCaret(selection int, caret int) {
+	cgo_wxStyledTextCtrl_SetSelectionNCaret(o.Ptr(), selection, caret)
+}
+
+func (o *StyledTextCtrl) SetSelectionNCaretVirtualSpace(selection int, space int) {
+	cgo_wxStyledTextCtrl_SetSelectionNCaretVirtualSpace(o.Ptr(), selection, space)
+}
+
+func (o *StyledTextCtrl) SetSelectionNEnd(selection int, caret int) {
+	cgo_wxStyledTextCtrl_SetSelectionNEnd(o.Ptr(), selection, caret)
+}
+
+func (o *StyledTextCtrl) SetSelectionNStart(selection int, anchor int) {
+	cgo_wxStyledTextCtrl_SetSelectionNStart(o.Ptr(), selection, anchor)
+}
+
+func (o *StyledTextCtrl) SetTabDrawMode(tabDrawMode int) {
+	cgo_wxStyledTextCtrl_SetTabDrawMode(o.Ptr(), tabDrawMode)
+}
+
+func (o *StyledTextCtrl) SetTabMinimumWidth(pixels int) {
+	cgo_wxStyledTextCtrl_SetTabMinimumWidth(o.Ptr(), pixels)
+}
+
+func (o *StyledTextCtrl) SetTargetEndVirtualSpace(space int) {
+	cgo_wxStyledTextCtrl_SetTargetEndVirtualSpace(o.Ptr(), space)
+}
+
+func (o *StyledTextCtrl) SetTargetRange(start int, end int) {
+	cgo_wxStyledTextCtrl_SetTargetRange(o.Ptr(), start, end)
+}
+
+func (o *StyledTextCtrl) SetTargetStartVirtualSpace(space int) {
+	cgo_wxStyledTextCtrl_SetTargetStartVirtualSpace(o.Ptr(), space)
+}
+
+func (o *StyledTextCtrl) SetTextRaw(text string) {
+	cgo_wxStyledTextCtrl_SetTextRaw(o.Ptr(), text)
+}
+
+func (o *StyledTextCtrl) SetUseAntiAliasing(useAA bool) {
+	cgo_wxStyledTextCtrl_SetUseAntiAliasing(o.Ptr(), useAA)
+}
+
+func (o *StyledTextCtrl) SetVirtualSpaceOptions(virtualSpaceOptions int) {
+	cgo_wxStyledTextCtrl_SetVirtualSpaceOptions(o.Ptr(), virtualSpaceOptions)
+}
+
+func (o *StyledTextCtrl) SetWhitespaceChars(characters string) {
+	wxCharacters := NewWxString(characters)
+	defer wxCharacters.Free()
+	cgo_wxStyledTextCtrl_SetWhitespaceChars(o.Ptr(), wxCharacters.Ptr())
+}
+
+func (o *StyledTextCtrl) SetWhitespaceSize(size int) {
+	cgo_wxStyledTextCtrl_SetWhitespaceSize(o.Ptr(), size)
+}
+
+func (o *StyledTextCtrl) SetWrapIndentMode(wrapIndentMode int) {
+	cgo_wxStyledTextCtrl_SetWrapIndentMode(o.Ptr(), wrapIndentMode)
+}
+
+func (o *StyledTextCtrl) SetWrapStartIndent(indent int) {
+	cgo_wxStyledTextCtrl_SetWrapStartIndent(o.Ptr(), indent)
+}
+
+func (o *StyledTextCtrl) SetWrapVisualFlagsLocation(wrapVisualFlagsLocation int) {
+	cgo_wxStyledTextCtrl_SetWrapVisualFlagsLocation(o.Ptr(), wrapVisualFlagsLocation)
+}
+
+func (o *StyledTextCtrl) StutteredPageDown() {
+	cgo_wxStyledTextCtrl_StutteredPageDown(o.Ptr())
+}
+
+func (o *StyledTextCtrl) StutteredPageDownExtend() {
+	cgo_wxStyledTextCtrl_StutteredPageDownExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) StutteredPageUp() {
+	cgo_wxStyledTextCtrl_StutteredPageUp(o.Ptr())
+}
+
+func (o *StyledTextCtrl) StutteredPageUpExtend() {
+	cgo_wxStyledTextCtrl_StutteredPageUpExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) StyleGetBold(style int) bool {
+	return cgo_wxStyledTextCtrl_StyleGetBold(o.Ptr(), style)
+}
+
+func (o *StyledTextCtrl) StyleGetCase(style int) int {
+	return cgo_wxStyledTextCtrl_StyleGetCase(o.Ptr(), style)
+}
+
+func (o *StyledTextCtrl) StyleGetChangeable(style int) bool {
+	return cgo_wxStyledTextCtrl_StyleGetChangeable(o.Ptr(), style)
+}
+
+func (o *StyledTextCtrl) StyleGetCharacterSet(style int) int {
+	return cgo_wxStyledTextCtrl_StyleGetCharacterSet(o.Ptr(), style)
+}
+
+func (o *StyledTextCtrl) StyleGetEOLFilled(style int) bool {
+	return cgo_wxStyledTextCtrl_StyleGetEOLFilled(o.Ptr(), style)
+}
+
+func (o *StyledTextCtrl) StyleGetFaceName(style int) string {
+	retPtr := cgo_wxStyledTextCtrl_StyleGetFaceName(o.Ptr(), style)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) StyleGetFont(style int) *Font {
+	ptr := cgo_wxStyledTextCtrl_StyleGetFont(o.Ptr(), style)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Font{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *StyledTextCtrl) StyleGetHotSpot(style int) bool {
+	return cgo_wxStyledTextCtrl_StyleGetHotSpot(o.Ptr(), style)
+}
+
+func (o *StyledTextCtrl) StyleGetItalic(style int) bool {
+	return cgo_wxStyledTextCtrl_StyleGetItalic(o.Ptr(), style)
+}
+
+func (o *StyledTextCtrl) StyleGetSize(style int) int {
+	return cgo_wxStyledTextCtrl_StyleGetSize(o.Ptr(), style)
+}
+
+func (o *StyledTextCtrl) StyleGetUnderline(style int) bool {
+	return cgo_wxStyledTextCtrl_StyleGetUnderline(o.Ptr(), style)
+}
+
+func (o *StyledTextCtrl) StyleGetVisible(style int) bool {
+	return cgo_wxStyledTextCtrl_StyleGetVisible(o.Ptr(), style)
+}
+
+func (o *StyledTextCtrl) StyleGetWeight(style int) int {
+	return cgo_wxStyledTextCtrl_StyleGetWeight(o.Ptr(), style)
+}
+
+func (o *StyledTextCtrl) StyleSetWeight(style int, weight int) {
+	cgo_wxStyledTextCtrl_StyleSetWeight(o.Ptr(), style, weight)
+}
+
+func (o *StyledTextCtrl) SwapMainAnchorCaret() {
+	cgo_wxStyledTextCtrl_SwapMainAnchorCaret(o.Ptr())
+}
+
+func (o *StyledTextCtrl) Tab() {
+	cgo_wxStyledTextCtrl_Tab(o.Ptr())
+}
+
+func (o *StyledTextCtrl) TagsOfStyle(style int) string {
+	retPtr := cgo_wxStyledTextCtrl_TagsOfStyle(o.Ptr(), style)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) TargetWholeDocument() {
+	cgo_wxStyledTextCtrl_TargetWholeDocument(o.Ptr())
+}
+
+func (o *StyledTextCtrl) ToggleCaretSticky() {
+	cgo_wxStyledTextCtrl_ToggleCaretSticky(o.Ptr())
+}
+
+func (o *StyledTextCtrl) ToggleFoldShowText(line int, text string) {
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	cgo_wxStyledTextCtrl_ToggleFoldShowText(o.Ptr(), line, wxText.Ptr())
+}
+
+func (o *StyledTextCtrl) UpperCase() {
+	cgo_wxStyledTextCtrl_UpperCase(o.Ptr())
+}
+
+func (o *StyledTextCtrl) VCHome() {
+	cgo_wxStyledTextCtrl_VCHome(o.Ptr())
+}
+
+func (o *StyledTextCtrl) VCHomeDisplay() {
+	cgo_wxStyledTextCtrl_VCHomeDisplay(o.Ptr())
+}
+
+func (o *StyledTextCtrl) VCHomeDisplayExtend() {
+	cgo_wxStyledTextCtrl_VCHomeDisplayExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) VCHomeExtend() {
+	cgo_wxStyledTextCtrl_VCHomeExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) VCHomeRectExtend() {
+	cgo_wxStyledTextCtrl_VCHomeRectExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) VCHomeWrap() {
+	cgo_wxStyledTextCtrl_VCHomeWrap(o.Ptr())
+}
+
+func (o *StyledTextCtrl) VCHomeWrapExtend() {
+	cgo_wxStyledTextCtrl_VCHomeWrapExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) VerticalCentreCaret() {
+	cgo_wxStyledTextCtrl_VerticalCentreCaret(o.Ptr())
+}
+
+func (o *StyledTextCtrl) WordLeft() {
+	cgo_wxStyledTextCtrl_WordLeft(o.Ptr())
+}
+
+func (o *StyledTextCtrl) WordLeftEnd() {
+	cgo_wxStyledTextCtrl_WordLeftEnd(o.Ptr())
+}
+
+func (o *StyledTextCtrl) WordLeftEndExtend() {
+	cgo_wxStyledTextCtrl_WordLeftEndExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) WordLeftExtend() {
+	cgo_wxStyledTextCtrl_WordLeftExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) WordRight() {
+	cgo_wxStyledTextCtrl_WordRight(o.Ptr())
+}
+
+func (o *StyledTextCtrl) WordRightEnd() {
+	cgo_wxStyledTextCtrl_WordRightEnd(o.Ptr())
+}
+
+func (o *StyledTextCtrl) WordRightEndExtend() {
+	cgo_wxStyledTextCtrl_WordRightEndExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) WordRightExtend() {
+	cgo_wxStyledTextCtrl_WordRightExtend(o.Ptr())
+}
+
+func (o *StyledTextCtrl) WrapCount(docLine int) int {
+	return cgo_wxStyledTextCtrl_WrapCount(o.Ptr(), docLine)
+}
+
+func (o *StyledTextCtrl) ZoomIn() {
+	cgo_wxStyledTextCtrl_ZoomIn(o.Ptr())
+}
+
+func (o *StyledTextCtrl) ZoomOut() {
+	cgo_wxStyledTextCtrl_ZoomOut(o.Ptr())
+}
+
+func StyledTextCtrl_GetLexerVersionInfo() *VersionInfo {
+	ptr := cgo_wxStyledTextCtrl_GetLexerVersionInfo()
+	if ptr == nil {
+		return nil
+	}
+	obj := &VersionInfo{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func StyledTextCtrl_GetLibraryVersionInfo() *VersionInfo {
+	ptr := cgo_wxStyledTextCtrl_GetLibraryVersionInfo()
+	if ptr == nil {
+		return nil
+	}
+	obj := &VersionInfo{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *StyledTextCtrl) DiscardEdits() {
+	cgo_wxStyledTextCtrl_DiscardEdits(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetLineLength(lineNo int) int {
+	return cgo_wxStyledTextCtrl_GetLineLength(o.Ptr(), lineNo)
+}
+
+func (o *StyledTextCtrl) GetLineText(lineNo int) string {
+	retPtr := cgo_wxStyledTextCtrl_GetLineText(o.Ptr(), lineNo)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) GetNumberOfLines() int {
+	return cgo_wxStyledTextCtrl_GetNumberOfLines(o.Ptr())
+}
+
+func (o *StyledTextCtrl) IsModified() bool {
+	return cgo_wxStyledTextCtrl_IsModified(o.Ptr())
+}
+
+func (o *StyledTextCtrl) MarkDirty() {
+	cgo_wxStyledTextCtrl_MarkDirty(o.Ptr())
+}
+
+func (o *StyledTextCtrl) PositionToXY(pos int, x unsafe.Pointer, y unsafe.Pointer) bool {
+	return cgo_wxStyledTextCtrl_PositionToXY(o.Ptr(), pos, x, y)
+}
+
+func (o *StyledTextCtrl) ShowPosition(pos int) {
+	cgo_wxStyledTextCtrl_ShowPosition(o.Ptr(), pos)
+}
+
+func (o *StyledTextCtrl) XYToPosition(x int, y int) int {
+	return cgo_wxStyledTextCtrl_XYToPosition(o.Ptr(), x, y)
+}
+
+func (o *StyledTextCtrl) ConvertToUpperCase() {
+	cgo_wxTextEntry_ConvertToUpperCase(o.Ptr())
+}
+
+func (o *StyledTextCtrl) ForwardEnableTextChangedEvents(enable bool) {
+	cgo_wxTextEntry_ForwardEnableTextChangedEvents(o.Ptr(), enable)
+}
+
+func (o *StyledTextCtrl) SetValue(value string) {
+	wxValue := NewWxString(value)
+	defer wxValue.Free()
+	cgo_wxTextEntry_SetValue(o.Ptr(), wxValue.Ptr())
+}
+
+func (o *StyledTextCtrl) ChangeValue(value string) {
+	wxValue := NewWxString(value)
+	defer wxValue.Free()
+	cgo_wxTextEntry_ChangeValue(o.Ptr(), wxValue.Ptr())
+}
+
+func (o *StyledTextCtrl) GetValue() string {
+	retPtr := cgo_wxTextEntry_GetValue(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) GetRange(from int, to int) string {
+	retPtr := cgo_wxTextEntry_GetRange(o.Ptr(), from, to)
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) IsEmpty() bool {
+	return cgo_wxTextEntry_IsEmpty(o.Ptr())
+}
+
+func (o *StyledTextCtrl) WriteText(text string) {
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	cgo_wxTextEntry_WriteText(o.Ptr(), wxText.Ptr())
+}
+
+func (o *StyledTextCtrl) AppendText(text string) {
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	cgo_wxTextEntry_AppendText(o.Ptr(), wxText.Ptr())
+}
+
+func (o *StyledTextCtrl) Replace(from int, to int, value string) {
+	wxValue := NewWxString(value)
+	defer wxValue.Free()
+	cgo_wxTextEntry_Replace(o.Ptr(), from, to, wxValue.Ptr())
+}
+
+func (o *StyledTextCtrl) Remove(from int, to int) {
+	cgo_wxTextEntry_Remove(o.Ptr(), from, to)
+}
+
+func (o *StyledTextCtrl) Clear() {
+	cgo_wxTextEntry_Clear(o.Ptr())
+}
+
+func (o *StyledTextCtrl) RemoveSelection() {
+	cgo_wxTextEntry_RemoveSelection(o.Ptr())
+}
+
+func (o *StyledTextCtrl) Copy() {
+	cgo_wxTextEntry_Copy(o.Ptr())
+}
+
+func (o *StyledTextCtrl) Cut() {
+	cgo_wxTextEntry_Cut(o.Ptr())
+}
+
+func (o *StyledTextCtrl) Paste() {
+	cgo_wxTextEntry_Paste(o.Ptr())
+}
+
+func (o *StyledTextCtrl) CanCopy() bool {
+	return cgo_wxTextEntry_CanCopy(o.Ptr())
+}
+
+func (o *StyledTextCtrl) CanCut() bool {
+	return cgo_wxTextEntry_CanCut(o.Ptr())
+}
+
+func (o *StyledTextCtrl) CanPaste() bool {
+	return cgo_wxTextEntry_CanPaste(o.Ptr())
+}
+
+func (o *StyledTextCtrl) Undo() {
+	cgo_wxTextEntry_Undo(o.Ptr())
+}
+
+func (o *StyledTextCtrl) Redo() {
+	cgo_wxTextEntry_Redo(o.Ptr())
+}
+
+func (o *StyledTextCtrl) CanUndo() bool {
+	return cgo_wxTextEntry_CanUndo(o.Ptr())
+}
+
+func (o *StyledTextCtrl) CanRedo() bool {
+	return cgo_wxTextEntry_CanRedo(o.Ptr())
+}
+
+func (o *StyledTextCtrl) SetInsertionPoint(pos int) {
+	cgo_wxTextEntry_SetInsertionPoint(o.Ptr(), pos)
+}
+
+func (o *StyledTextCtrl) SetInsertionPointEnd() {
+	cgo_wxTextEntry_SetInsertionPointEnd(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetInsertionPoint() int {
+	return cgo_wxTextEntry_GetInsertionPoint(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetLastPosition() int {
+	return cgo_wxTextEntry_GetLastPosition(o.Ptr())
+}
+
+func (o *StyledTextCtrl) SetSelection(from int, to int) {
+	cgo_wxTextEntry_SetSelection(o.Ptr(), from, to)
+}
+
+func (o *StyledTextCtrl) SelectAll() {
+	cgo_wxTextEntry_SelectAll(o.Ptr())
+}
+
+func (o *StyledTextCtrl) SelectNone() {
+	cgo_wxTextEntry_SelectNone(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetSelection(from unsafe.Pointer, to unsafe.Pointer) {
+	cgo_wxTextEntry_GetSelection(o.Ptr(), from, to)
+}
+
+func (o *StyledTextCtrl) HasSelection() bool {
+	return cgo_wxTextEntry_HasSelection(o.Ptr())
+}
+
+func (o *StyledTextCtrl) GetStringSelection() string {
+	retPtr := cgo_wxTextEntry_GetStringSelection(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) IsEditable() bool {
+	return cgo_wxTextEntry_IsEditable(o.Ptr())
+}
+
+func (o *StyledTextCtrl) SetEditable(editable bool) {
+	cgo_wxTextEntry_SetEditable(o.Ptr(), editable)
+}
+
+func (o *StyledTextCtrl) SetMaxLength(len uint) {
+	cgo_wxTextEntry_SetMaxLength(o.Ptr(), len)
+}
+
+func (o *StyledTextCtrl) ForceUpper() {
+	cgo_wxTextEntry_ForceUpper(o.Ptr())
+}
+
+func (o *StyledTextCtrl) SetHint(hint string) bool {
+	wxHint := NewWxString(hint)
+	defer wxHint.Free()
+	return cgo_wxTextEntry_SetHint(o.Ptr(), wxHint.Ptr())
+}
+
+func (o *StyledTextCtrl) GetHint() string {
+	retPtr := cgo_wxTextEntry_GetHint(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *StyledTextCtrl) SetMargins(left int, top int) bool {
+	return cgo_wxTextEntry_SetMargins(o.Ptr(), left, top)
+}
+
+func (o *StyledTextCtrl) GetMargins(left unsafe.Pointer, top unsafe.Pointer) {
+	cgo_wxTextEntry_GetMargins(o.Ptr(), left, top)
+}
+
+func (o *StyledTextCtrl) AutoComplete(count int, items unsafe.Pointer) bool {
+	return cgo_wxTextEntry_AutoComplete(o.Ptr(), count, items)
+}
+
+func (o *StyledTextCtrl) AutoCompleteStrings(items unsafe.Pointer) bool {
+	return cgo_wxTextEntry_AutoCompleteStrings(o.Ptr(), items)
+}
+
+func (o *StyledTextCtrl) AutoCompleteFileNames() bool {
+	return cgo_wxTextEntry_AutoCompleteFileNames(o.Ptr())
+}
+
+func (o *StyledTextCtrl) AutoCompleteDirectories() bool {
+	return cgo_wxTextEntry_AutoCompleteDirectories(o.Ptr())
+}
+
+func (o *StyledTextCtrl) AutoCompleteCompleter(completer unsafe.Pointer) bool {
+	return cgo_wxTextEntry_AutoCompleteCompleter(o.Ptr(), completer)
+}
+
+func (o *StyledTextCtrl) SetCompleter(completer unsafe.Pointer) {
+	cgo_wxTextEntry_SetCompleter(o.Ptr(), completer)
 }
 

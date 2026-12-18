@@ -34,3 +34,7 @@ func (o *GenericStaticText) Wrap(width int) {
 	cgo_wxGenericStaticText_Wrap(o.Ptr(), width)
 }
 
+func (o *GenericStaticText) IsEllipsized() bool {
+	return cgo_wxGenericStaticText_IsEllipsized(o.Ptr())
+}
+

@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type Font struct{ BaseObject }
+type Font struct{ GDIObject }
 
 // FontFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -129,36 +129,84 @@ func (o *Font) Scale(factor float32) {
 	cgo_wxFont_Scale(o.Ptr(), factor)
 }
 
-func (o *Font) Bold() unsafe.Pointer {
-	return cgo_wxFont_Bold(o.Ptr())
+func (o *Font) Bold() *Font {
+	ptr := cgo_wxFont_Bold(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Font{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *Font) Italic() unsafe.Pointer {
-	return cgo_wxFont_Italic(o.Ptr())
+func (o *Font) Italic() *Font {
+	ptr := cgo_wxFont_Italic(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Font{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *Font) Underlined() unsafe.Pointer {
-	return cgo_wxFont_Underlined(o.Ptr())
+func (o *Font) Underlined() *Font {
+	ptr := cgo_wxFont_Underlined(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Font{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *Font) Strikethrough() unsafe.Pointer {
-	return cgo_wxFont_Strikethrough(o.Ptr())
+func (o *Font) Strikethrough() *Font {
+	ptr := cgo_wxFont_Strikethrough(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Font{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *Font) Larger() unsafe.Pointer {
-	return cgo_wxFont_Larger(o.Ptr())
+func (o *Font) Larger() *Font {
+	ptr := cgo_wxFont_Larger(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Font{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *Font) Smaller() unsafe.Pointer {
-	return cgo_wxFont_Smaller(o.Ptr())
+func (o *Font) Smaller() *Font {
+	ptr := cgo_wxFont_Smaller(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Font{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *Font) Scaled(factor float32) unsafe.Pointer {
-	return cgo_wxFont_Scaled(o.Ptr(), factor)
+func (o *Font) Scaled(factor float32) *Font {
+	ptr := cgo_wxFont_Scaled(o.Ptr(), factor)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Font{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *Font) GetBaseFont() unsafe.Pointer {
-	return cgo_wxFont_GetBaseFont(o.Ptr())
+func (o *Font) GetBaseFont() *Font {
+	ptr := cgo_wxFont_GetBaseFont(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Font{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func Font_AddPrivateFont(filename string) bool {
@@ -294,10 +342,10 @@ func (o *Font) SetEncoding(encoding int) {
 	cgo_wxFont_SetEncoding(o.Ptr(), encoding)
 }
 
-func (o *Font) SetFaceName(faceName string) {
+func (o *Font) SetFaceName(faceName string) bool {
 	wxFaceName := NewWxString(faceName)
 	defer wxFaceName.Free()
-	cgo_wxFont_SetFaceName(o.Ptr(), wxFaceName.Ptr())
+	return cgo_wxFont_SetFaceName(o.Ptr(), wxFaceName.Ptr())
 }
 
 func (o *Font) SetFamily(family int) {

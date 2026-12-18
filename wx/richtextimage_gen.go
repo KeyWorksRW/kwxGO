@@ -83,3 +83,7 @@ func (o *RichTextImage) SetImageState(state int) {
 	cgo_wxRichTextImage_SetImageState(o.Ptr(), state)
 }
 
+func (o *RichTextImage) ResetImageCache() {
+	cgo_wxRichTextImage_ResetImageCache(o.Ptr())
+}
+

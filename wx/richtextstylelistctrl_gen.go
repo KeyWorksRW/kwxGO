@@ -32,6 +32,7 @@ func (o *RichTextStyleListCtrl) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxRichTextStyleListCtrl_Delete(o.Ptr())
 }
 
@@ -69,5 +70,9 @@ func (o *RichTextStyleListCtrl) GetStyleListBox() unsafe.Pointer {
 
 func (o *RichTextStyleListCtrl) GetStyleChoice() unsafe.Pointer {
 	return cgo_wxRichTextStyleListCtrl_GetStyleChoice(o.Ptr())
+}
+
+func (o *RichTextStyleListCtrl) StyleIndexToType(index int) int {
+	return cgo_wxRichTextStyleListCtrl_StyleIndexToType(o.Ptr(), index)
 }
 

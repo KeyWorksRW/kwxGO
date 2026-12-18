@@ -18,6 +18,86 @@ func RibbonPanelFromPtr(ptr unsafe.Pointer) *RibbonPanel {
 	return obj
 }
 
+func (o *RibbonPanel) GetExpandedDummy() unsafe.Pointer {
+	return cgo_wxRibbonPanel_GetExpandedDummy(o.Ptr())
+}
+
+func (o *RibbonPanel) GetExpandedPanel() unsafe.Pointer {
+	return cgo_wxRibbonPanel_GetExpandedPanel(o.Ptr())
+}
+
+func (o *RibbonPanel) GetFlags() int {
+	return cgo_wxRibbonPanel_GetFlags(o.Ptr())
+}
+
+func (o *RibbonPanel) HideIfExpanded() {
+	cgo_wxRibbonPanel_HideIfExpanded(o.Ptr())
+}
+
+func (o *RibbonPanel) HasExtButton() bool {
+	return cgo_wxRibbonPanel_HasExtButton(o.Ptr())
+}
+
+func (o *RibbonPanel) SetKeyTip(keytip string) {
+	wxKeytip := NewWxString(keytip)
+	defer wxKeytip.Free()
+	cgo_wxRibbonPanel_SetKeyTip(o.Ptr(), wxKeytip.Ptr())
+}
+
+func (o *RibbonPanel) GetKeyTip() string {
+	retPtr := cgo_wxRibbonPanel_GetKeyTip(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *RibbonPanel) GetExtButtonKeyTip() string {
+	retPtr := cgo_wxRibbonPanel_GetExtButtonKeyTip(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *RibbonPanel) GetExtButtonRect(x unsafe.Pointer, y unsafe.Pointer, width unsafe.Pointer, height unsafe.Pointer) {
+	cgo_wxRibbonPanel_GetExtButtonRect(o.Ptr(), x, y, width, height)
+}
+
+func (o *RibbonPanel) GetMinimisedIcon() *Bitmap {
+	ptr := cgo_wxRibbonPanel_GetMinimisedIcon(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *RibbonPanel) GetMinimisedIconBundle() *BitmapBundle {
+	ptr := cgo_wxRibbonPanel_GetMinimisedIconBundle(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &BitmapBundle{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *RibbonPanel) HasFocusableItems() bool {
+	return cgo_wxRibbonPanel_HasFocusableItems(o.Ptr())
+}
+
+func (o *RibbonPanel) FocusFirstItem() bool {
+	return cgo_wxRibbonPanel_FocusFirstItem(o.Ptr())
+}
+
+func (o *RibbonPanel) FocusLastItem() bool {
+	return cgo_wxRibbonPanel_FocusLastItem(o.Ptr())
+}
+
+func (o *RibbonPanel) ClearFocusedItem() {
+	cgo_wxRibbonPanel_ClearFocusedItem(o.Ptr())
+}
+
+func (o *RibbonPanel) ActivateFocusedItem(dropdown bool) {
+	cgo_wxRibbonPanel_ActivateFocusedItem(o.Ptr(), dropdown)
+}
+
 func NewRibbonPanel(parent unsafe.Pointer, id int, label string, icon unsafe.Pointer, x int, y int, width int, height int, style int) *RibbonPanel {
 	wxLabel := NewWxString(label)
 	defer wxLabel.Free()

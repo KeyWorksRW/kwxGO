@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type GridCellEditor struct{ BaseObject }
+type GridCellEditor struct{ GridCellWorker }
 
 // GridCellEditorFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -16,6 +16,27 @@ func GridCellEditorFromPtr(ptr unsafe.Pointer) *GridCellEditor {
 	obj.SetPtr(ptr)
 	obj.SetBorrowed(true)
 	return obj
+}
+
+func (o *GridCellEditor) GetWindow() unsafe.Pointer {
+	return cgo_wxGridCellEditor_GetWindow(o.Ptr())
+}
+
+func (o *GridCellEditor) GetCellAttr() unsafe.Pointer {
+	return cgo_wxGridCellEditor_GetCellAttr(o.Ptr())
+}
+
+func (o *GridCellEditor) AcceptsTextInput() bool {
+	return cgo_wxGridCellEditor_AcceptsTextInput(o.Ptr())
+}
+
+func (o *GridCellEditor) GetValue() string {
+	retPtr := cgo_wxGridCellEditor_GetValue(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *GridCellEditor) Clone() unsafe.Pointer {
+	return cgo_wxGridCellEditor_Clone(o.Ptr())
 }
 
 func (o *GridCellEditor) BeginEdit(row int, col int, grid unsafe.Pointer) {

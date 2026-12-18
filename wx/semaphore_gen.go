@@ -47,3 +47,11 @@ func (o *Semaphore) Post() int {
 	return cgo_wxSemaphore_Post(o.Ptr())
 }
 
+func (o *Semaphore) IsOk() bool {
+	return cgo_wxSemaphore_IsOk(o.Ptr())
+}
+
+func (o *Semaphore) TryWait() int {
+	return cgo_wxSemaphore_TryWait(o.Ptr())
+}
+

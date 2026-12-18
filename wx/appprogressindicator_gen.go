@@ -51,3 +51,7 @@ func (o *AppProgressIndicator) Delete() {
 	cgo_wxAppProgressIndicator_Delete(o.Ptr())
 }
 
+func (o *AppProgressIndicator) Reset() {
+	cgo_wxAppProgressIndicator_Reset(o.Ptr())
+}
+

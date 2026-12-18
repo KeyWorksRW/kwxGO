@@ -18,6 +18,23 @@ func HtmlTagFromPtr(ptr unsafe.Pointer) *HtmlTag {
 	return obj
 }
 
+func (o *HtmlTag) GetName() string {
+	retPtr := cgo_wxHtmlTag_GetName(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *HtmlTag) GetParamAsInt(par string, value unsafe.Pointer) bool {
+	wxPar := NewWxString(par)
+	defer wxPar.Free()
+	return cgo_wxHtmlTag_GetParamAsInt(o.Ptr(), wxPar.Ptr(), value)
+}
+
+func (o *HtmlTag) ScanParam(parameter string, format string, param unsafe.Pointer) int {
+	wxParameter := NewWxString(parameter)
+	defer wxParameter.Free()
+	return cgo_wxHtmlTag_ScanParam(o.Ptr(), wxParameter.Ptr(), format, param)
+}
+
 func (o *HtmlTag) GetParam(par string, with_quotes bool) string {
 	wxPar := NewWxString(par)
 	defer wxPar.Free()

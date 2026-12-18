@@ -26,3 +26,22 @@ func (o *FileSystemHandler) SetOnOpenFile(pFunction unsafe.Pointer) {
 	cgo_wxFileSystemHandler_SetOnOpenFile(o.Ptr(), pFunction)
 }
 
+func FileSystemHandler_GetMimeTypeFromExt(location string) string {
+	wxLocation := NewWxString(location)
+	defer wxLocation.Free()
+	retPtr := cgo_wxFileSystemHandler_GetMimeTypeFromExt(wxLocation.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *FileSystemHandler) FindFirst(spec string, flags int) string {
+	wxSpec := NewWxString(spec)
+	defer wxSpec.Free()
+	retPtr := cgo_wxFileSystemHandler_FindFirst(o.Ptr(), wxSpec.Ptr(), flags)
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *FileSystemHandler) FindNext() string {
+	retPtr := cgo_wxFileSystemHandler_FindNext(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+

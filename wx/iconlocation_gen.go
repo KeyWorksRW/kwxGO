@@ -52,3 +52,11 @@ func (o *IconLocation) SetFileName(file_name string) {
 	cgo_wxIconLocation_SetFileName(o.Ptr(), wxFile_name.Ptr())
 }
 
+func (o *IconLocation) GetIndex() int {
+	return cgo_wxIconLocation_GetIndex(o.Ptr())
+}
+
+func (o *IconLocation) SetIndex(index int) {
+	cgo_wxIconLocation_SetIndex(o.Ptr(), index)
+}
+

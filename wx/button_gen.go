@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type Button struct{ Control }
+type Button struct{ AnyButton }
 
 // ButtonFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.

@@ -38,8 +38,14 @@ func NewOverlayDCWithRect(overlay unsafe.Pointer, win unsafe.Pointer, x int, y i
 	return obj
 }
 
-func (o *OverlayDC) CreateGCDC() unsafe.Pointer {
-	return cgo_wxOverlayDC_CreateGCDC(o.Ptr())
+func (o *OverlayDC) CreateGCDC() *GCDC {
+	ptr := cgo_wxOverlayDC_CreateGCDC(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &GCDC{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *OverlayDC) Delete() {

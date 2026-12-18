@@ -18,28 +18,74 @@ func GraphicsRendererFromPtr(ptr unsafe.Pointer) *GraphicsRenderer {
 	return obj
 }
 
-func (o *GraphicsRenderer) CreateContext(dc unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxGraphicsRenderer_CreateContext(o.Ptr(), dc)
+func (o *GraphicsRenderer) CreateContext(dc unsafe.Pointer) *GraphicsContext {
+	ptr := cgo_wxGraphicsRenderer_CreateContext(o.Ptr(), dc)
+	if ptr == nil {
+		return nil
+	}
+	obj := &GraphicsContext{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *GraphicsRenderer) CreateContextFromWindow(window unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxGraphicsRenderer_CreateContextFromWindow(o.Ptr(), window)
+func (o *GraphicsRenderer) CreateContextFromWindow(window unsafe.Pointer) *GraphicsContext {
+	ptr := cgo_wxGraphicsRenderer_CreateContextFromWindow(o.Ptr(), window)
+	if ptr == nil {
+		return nil
+	}
+	obj := &GraphicsContext{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *GraphicsRenderer) CreateContextFromMemory(dc unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxGraphicsRenderer_CreateContextFromMemory(o.Ptr(), dc)
+func (o *GraphicsRenderer) CreateContextFromMemory(dc unsafe.Pointer) *GraphicsContext {
+	ptr := cgo_wxGraphicsRenderer_CreateContextFromMemory(o.Ptr(), dc)
+	if ptr == nil {
+		return nil
+	}
+	obj := &GraphicsContext{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *GraphicsRenderer) CreateContextFromNativeContext(context unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxGraphicsRenderer_CreateContextFromNativeContext(o.Ptr(), context)
+func (o *GraphicsRenderer) CreateContextFromUnknownDC(dc unsafe.Pointer) *GraphicsContext {
+	ptr := cgo_wxGraphicsRenderer_CreateContextFromUnknownDC(o.Ptr(), dc)
+	if ptr == nil {
+		return nil
+	}
+	obj := &GraphicsContext{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *GraphicsRenderer) CreateContextFromNativeWindow(window unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxGraphicsRenderer_CreateContextFromNativeWindow(o.Ptr(), window)
+func (o *GraphicsRenderer) CreateContextFromNativeContext(context unsafe.Pointer) *GraphicsContext {
+	ptr := cgo_wxGraphicsRenderer_CreateContextFromNativeContext(o.Ptr(), context)
+	if ptr == nil {
+		return nil
+	}
+	obj := &GraphicsContext{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *GraphicsRenderer) CreatePath() unsafe.Pointer {
-	return cgo_wxGraphicsRenderer_CreatePath(o.Ptr())
+func (o *GraphicsRenderer) CreateContextFromNativeWindow(window unsafe.Pointer) *GraphicsContext {
+	ptr := cgo_wxGraphicsRenderer_CreateContextFromNativeWindow(o.Ptr(), window)
+	if ptr == nil {
+		return nil
+	}
+	obj := &GraphicsContext{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *GraphicsRenderer) CreatePath() *GraphicsPath {
+	ptr := cgo_wxGraphicsRenderer_CreatePath(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &GraphicsPath{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *GraphicsRenderer) Delete() {
@@ -72,5 +118,21 @@ func (o *GraphicsRenderer) GetName() string {
 
 func (o *GraphicsRenderer) GetVersion(major unsafe.Pointer, minor unsafe.Pointer, micro unsafe.Pointer) {
 	cgo_wxGraphicsRenderer_GetVersion(o.Ptr(), major, minor, micro)
+}
+
+func GraphicsRenderer_GetDefault() unsafe.Pointer {
+	return cgo_wxGraphicsRenderer_GetDefault()
+}
+
+func GraphicsRenderer_GetCairo() unsafe.Pointer {
+	return cgo_wxGraphicsRenderer_GetCairo()
+}
+
+func GraphicsRenderer_GetGDIPlus() unsafe.Pointer {
+	return cgo_wxGraphicsRenderer_GetGDIPlus()
+}
+
+func GraphicsRenderer_GetDirect2D() unsafe.Pointer {
+	return cgo_wxGraphicsRenderer_GetDirect2D()
 }
 

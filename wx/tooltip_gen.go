@@ -65,3 +65,11 @@ func (o *ToolTip) SetTip(tip string) {
 	cgo_wxToolTip_SetTip(o.Ptr(), wxTip.Ptr())
 }
 
+func ToolTip_SetDarkOrLightMode() {
+	cgo_wxToolTip_SetDarkOrLightMode()
+}
+
+func ToolTip_UpdateVisibility() {
+	cgo_wxToolTip_UpdateVisibility()
+}
+

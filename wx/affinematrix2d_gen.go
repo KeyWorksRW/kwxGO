@@ -83,3 +83,29 @@ func (o *AffineMatrix2D) TransformDistance(x unsafe.Pointer, y unsafe.Pointer) {
 	cgo_wxAffineMatrix2D_TransformDistance(o.Ptr(), x, y)
 }
 
+func NewAffineMatrix2DCopy(other unsafe.Pointer) *AffineMatrix2D {
+	ptr := cgo_wxAffineMatrix2D_CreateCopy(other)
+	if ptr == nil {
+		return nil
+	}
+	obj := &AffineMatrix2D{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *AffineMatrix2D) GetMatrix(matrix unsafe.Pointer, translation unsafe.Pointer) {
+	cgo_wxAffineMatrix2D_GetMatrix(o.Ptr(), matrix, translation)
+}
+
+func (o *AffineMatrix2D) SetMatrix(matrix unsafe.Pointer, translation unsafe.Pointer) {
+	cgo_wxAffineMatrix2D_SetMatrix(o.Ptr(), matrix, translation)
+}
+
+func (o *AffineMatrix2D) TransformPointTo(src unsafe.Pointer, dst unsafe.Pointer) {
+	cgo_wxAffineMatrix2D_TransformPointTo(o.Ptr(), src, dst)
+}
+
+func (o *AffineMatrix2D) TransformDistanceTo(src unsafe.Pointer, dst unsafe.Pointer) {
+	cgo_wxAffineMatrix2D_TransformDistanceTo(o.Ptr(), src, dst)
+}
+

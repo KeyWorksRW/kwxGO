@@ -32,6 +32,7 @@ func (o *NumericPropertyValidator) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxNumericPropertyValidator_Delete(o.Ptr())
 }
 

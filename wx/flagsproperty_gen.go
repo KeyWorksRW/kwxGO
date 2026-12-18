@@ -55,3 +55,12 @@ func NewFlagsPropertyWithChoices(label string, name string, choices unsafe.Point
 	return obj
 }
 
+func (o *FlagsProperty) GetItemCount() int {
+	return cgo_wxFlagsProperty_GetItemCount(o.Ptr())
+}
+
+func (o *FlagsProperty) GetLabel(index int) string {
+	retPtr := cgo_wxFlagsProperty_GetLabel(o.Ptr(), index)
+	return WxStringToGoAndFree(retPtr)
+}
+

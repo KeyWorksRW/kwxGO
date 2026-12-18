@@ -18,6 +18,35 @@ func RibbonGalleryFromPtr(ptr unsafe.Pointer) *RibbonGallery {
 	return obj
 }
 
+func (o *RibbonGallery) GetKeyTip() string {
+	retPtr := cgo_wxRibbonGallery_GetKeyTip(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *RibbonGallery) HasFocusableItems() bool {
+	return cgo_wxRibbonGallery_HasFocusableItems(o.Ptr())
+}
+
+func (o *RibbonGallery) FocusFirstItem() bool {
+	return cgo_wxRibbonGallery_FocusFirstItem(o.Ptr())
+}
+
+func (o *RibbonGallery) FocusLastItem() bool {
+	return cgo_wxRibbonGallery_FocusLastItem(o.Ptr())
+}
+
+func (o *RibbonGallery) FocusNextItem(forward bool) bool {
+	return cgo_wxRibbonGallery_FocusNextItem(o.Ptr(), forward)
+}
+
+func (o *RibbonGallery) ClearFocusedItem() {
+	cgo_wxRibbonGallery_ClearFocusedItem(o.Ptr())
+}
+
+func (o *RibbonGallery) ActivateFocusedItem(dropdown bool) {
+	cgo_wxRibbonGallery_ActivateFocusedItem(o.Ptr(), dropdown)
+}
+
 func NewRibbonGallery(parent unsafe.Pointer, id int, x int, y int, width int, height int, style int) *RibbonGallery {
 	ptr := cgo_wxRibbonGallery_Create(parent, id, x, y, width, height, style)
 	if ptr == nil {

@@ -18,6 +18,10 @@ func TreebookFromPtr(ptr unsafe.Pointer) *Treebook {
 	return obj
 }
 
+func (o *Treebook) SetFocusIgnoringChildren() {
+	cgo_wxTreebook_SetFocusIgnoringChildren(o.Ptr())
+}
+
 func (o *Treebook) AddPage(pPage unsafe.Pointer, strText string, bSelect bool, imageId int) bool {
 	wxStrText := NewWxString(strText)
 	defer wxStrText.Free()

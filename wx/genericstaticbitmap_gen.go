@@ -32,6 +32,7 @@ func (o *GenericStaticBitmap) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxGenericStaticBitmap_Delete(o.Ptr())
 }
 

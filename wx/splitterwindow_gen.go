@@ -18,6 +18,10 @@ func SplitterWindowFromPtr(ptr unsafe.Pointer) *SplitterWindow {
 	return obj
 }
 
+func (o *SplitterWindow) SetFocusIgnoringChildren() {
+	cgo_wxSplitterWindow_SetFocusIgnoringChildren(o.Ptr())
+}
+
 func NewSplitterWindow(parent unsafe.Pointer, id int, left int, top int, width int, height int, style int) *SplitterWindow {
 	ptr := cgo_wxSplitterWindow_Create(parent, id, left, top, width, height, style)
 	if ptr == nil {

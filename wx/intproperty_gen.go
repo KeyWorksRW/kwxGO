@@ -25,6 +25,30 @@ func (o *IntProperty) Delete() {
 	cgo_wxIntProperty_Delete(o.Ptr())
 }
 
+func (o *IntProperty) AddSpinStepValue(step_scale int) *Variant {
+	ptr := cgo_wxIntProperty_AddSpinStepValue(o.Ptr(), step_scale)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Variant{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func IntProperty_GetClassValidator() *Validator {
+	ptr := cgo_wxIntProperty_GetClassValidator()
+	if ptr == nil {
+		return nil
+	}
+	obj := &Validator{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *IntProperty) UseSpinMotion() bool {
+	return cgo_wxIntProperty_UseSpinMotion(o.Ptr())
+}
+
 func NewIntProperty(label string, name string, value int) *IntProperty {
 	wxLabel := NewWxString(label)
 	defer wxLabel.Free()

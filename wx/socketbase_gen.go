@@ -217,3 +217,33 @@ func SocketBase_IsInitialized() bool {
 	return cgo_wxSocketBase_IsInitialized()
 }
 
+func NewSocketBaseDefault() *SocketBase {
+	ptr := cgo_wxSocketBase_CreateDefault()
+	if ptr == nil {
+		return nil
+	}
+	obj := &SocketBase{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *SocketBase) GetType() int {
+	return cgo_wxSocketBase_GetType(o.Ptr())
+}
+
+func (o *SocketBase) Init() {
+	cgo_wxSocketBase_Init(o.Ptr())
+}
+
+func (o *SocketBase) IsNoWait() bool {
+	return cgo_wxSocketBase_IsNoWait(o.Ptr())
+}
+
+func (o *SocketBase) Ok() bool {
+	return cgo_wxSocketBase_Ok(o.Ptr())
+}
+
+func SocketBase_GetBlockingFlagIfNeeded() int {
+	return cgo_wxSocketBase_GetBlockingFlagIfNeeded()
+}
+

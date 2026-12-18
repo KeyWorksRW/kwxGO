@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type TopLevelWindow struct{ Window }
+type TopLevelWindow struct{ NonOwnedWindow }
 
 // TopLevelWindowFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -37,6 +37,18 @@ func (o *TopLevelWindow) GetContentProtection() int {
 func TopLevelWindow_GetDefaultSize() Size {
 	retPtr := cgo_wxTopLevelWindow_GetDefaultSize()
 	return sizeFromPtr(retPtr)
+}
+
+func (o *TopLevelWindow) GetTmpDefaultItem() unsafe.Pointer {
+	return cgo_wxTopLevelWindow_GetTmpDefaultItem(o.Ptr())
+}
+
+func (o *TopLevelWindow) IsVisible() bool {
+	return cgo_wxTopLevelWindow_IsVisible(o.Ptr())
+}
+
+func (o *TopLevelWindow) GetRectForTopLevelChildren(rect unsafe.Pointer) {
+	cgo_wxTopLevelWindow_GetRectForTopLevelChildren(o.Ptr(), rect)
 }
 
 func (o *TopLevelWindow) EnableCloseButton(enable bool) bool {

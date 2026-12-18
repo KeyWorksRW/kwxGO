@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type AuiPaneInfo struct{ BaseObject }
+type AuiPaneInfo struct{ AuiDockCoords }
 
 // AuiPaneInfoFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -419,5 +419,33 @@ func (o *AuiPaneInfo) MinSizeXY(x int, y int) unsafe.Pointer {
 
 func (o *AuiPaneInfo) IconBundle(bitmap unsafe.Pointer) unsafe.Pointer {
 	return cgo_wxAuiPaneInfo_IconBundle(o.Ptr(), bitmap)
+}
+
+func (o *AuiPaneInfo) IsDestroyOnClose() bool {
+	return cgo_wxAuiPaneInfo_IsDestroyOnClose(o.Ptr())
+}
+
+func (o *AuiPaneInfo) IsHorizontal() bool {
+	return cgo_wxAuiPaneInfo_IsHorizontal(o.Ptr())
+}
+
+func (o *AuiPaneInfo) IsValid() bool {
+	return cgo_wxAuiPaneInfo_IsValid(o.Ptr())
+}
+
+func (o *AuiPaneInfo) IsVertical() bool {
+	return cgo_wxAuiPaneInfo_IsVertical(o.Ptr())
+}
+
+func (o *AuiPaneInfo) IsVerticalOrCenter() bool {
+	return cgo_wxAuiPaneInfo_IsVerticalOrCenter(o.Ptr())
+}
+
+func (o *AuiPaneInfo) Maximize() {
+	cgo_wxAuiPaneInfo_Maximize(o.Ptr())
+}
+
+func (o *AuiPaneInfo) Restore() {
+	cgo_wxAuiPaneInfo_Restore(o.Ptr())
 }
 

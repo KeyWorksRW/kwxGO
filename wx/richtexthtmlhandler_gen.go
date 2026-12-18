@@ -78,3 +78,11 @@ func (o *RichTextHTMLHandler) GetFontSizeMapping() *ArrayInt {
 	return obj
 }
 
+func (o *RichTextHTMLHandler) GetTemporaryImageLocations(locations unsafe.Pointer) {
+	cgo_wxRichTextHTMLHandler_GetTemporaryImageLocations(o.Ptr(), locations)
+}
+
+func RichTextHTMLHandler_SetFileCounter(counter int) {
+	cgo_wxRichTextHTMLHandler_SetFileCounter(counter)
+}
+

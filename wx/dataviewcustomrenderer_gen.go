@@ -92,8 +92,14 @@ func (o *DataViewCustomRenderer) GetRenderState() int {
 	return cgo_wxDataViewCustomRenderer_GetRenderState(o.Ptr())
 }
 
-func (o *DataViewCustomRenderer) GetCurrentValue() unsafe.Pointer {
-	return cgo_wxDataViewCustomRenderer_GetCurrentValue(o.Ptr())
+func (o *DataViewCustomRenderer) GetCurrentValue() *Variant {
+	ptr := cgo_wxDataViewCustomRenderer_GetCurrentValue(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Variant{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *DataViewCustomRenderer) GetEditorRect() Rect {
@@ -189,5 +195,10 @@ func (o *DataViewCustomRenderer) SetAccessibleDescription(description string) {
 	wxDescription := NewWxString(description)
 	defer wxDescription.Free()
 	cgo_wxDataViewCustomRenderer_SetAccessibleDescription(o.Ptr(), wxDescription.Ptr())
+}
+
+func DataViewCustomRenderer_GetDefaultType() string {
+	retPtr := cgo_wxDataViewCustomRenderer_GetDefaultType()
+	return CStringToGoAndFree(retPtr)
 }
 

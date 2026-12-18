@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type MultiChoiceProperty struct{ PGProperty }
+type MultiChoiceProperty struct{ EditorDialogProperty }
 
 // MultiChoicePropertyFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -65,6 +65,16 @@ func NewMultiChoicePropertyWithChoices(label string, name string, choices unsafe
 		return nil
 	}
 	obj := &MultiChoiceProperty{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *MultiChoiceProperty) GetValueAsArrayInt() *ArrayInt {
+	ptr := cgo_wxMultiChoiceProperty_GetValueAsArrayInt(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayInt{}
 	obj.SetPtr(ptr)
 	return obj
 }

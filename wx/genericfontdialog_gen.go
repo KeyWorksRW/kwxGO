@@ -36,6 +36,11 @@ func (o *GenericFontDialog) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxGenericFontDialog_Delete(o.Ptr())
+}
+
+func (o *GenericFontDialog) InitializeFont() {
+	cgo_wxGenericFontDialog_InitializeFont(o.Ptr())
 }
 

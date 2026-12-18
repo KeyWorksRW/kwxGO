@@ -43,3 +43,7 @@ func (o *Overlay) SetOpacity(alpha int) {
 	cgo_wxOverlay_SetOpacity(o.Ptr(), alpha)
 }
 
+func (o *Overlay) IsNative() bool {
+	return cgo_wxOverlay_IsNative(o.Ptr())
+}
+

@@ -231,3 +231,14 @@ func (o *Accessible) SetGetFocusResult(childId int, child unsafe.Pointer) {
 	cgo_wxAccessible_SetGetFocusResult(o.Ptr(), childId, child)
 }
 
+func (o *Accessible) GetNameOverride() string {
+	retPtr := cgo_wxAccessible_GetNameOverride(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *Accessible) SetNameOverride(name string) {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	cgo_wxAccessible_SetNameOverride(o.Ptr(), wxName.Ptr())
+}
+

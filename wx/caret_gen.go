@@ -81,3 +81,21 @@ func (o *Caret) Show() {
 	cgo_wxCaret_Show(o.Ptr())
 }
 
+func (o *Caret) GetPositionPoint() Point {
+	retPtr := cgo_wxCaret_GetPositionPoint(o.Ptr())
+	return pointFromPtr(retPtr)
+}
+
+func (o *Caret) GetSizeValue() Size {
+	retPtr := cgo_wxCaret_GetSizeValue(o.Ptr())
+	return sizeFromPtr(retPtr)
+}
+
+func (o *Caret) OnKillFocus() {
+	cgo_wxCaret_OnKillFocus(o.Ptr())
+}
+
+func (o *Caret) OnSetFocus() {
+	cgo_wxCaret_OnSetFocus(o.Ptr())
+}
+

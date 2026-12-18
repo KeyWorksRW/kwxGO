@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type FontProperty struct{ PGProperty }
+type FontProperty struct{ EditorDialogProperty }
 
 // FontPropertyFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -37,5 +37,15 @@ func (o *FontProperty) Delete() {
 		return
 	}
 	cgo_wxFontProperty_Delete(o.Ptr())
+}
+
+func (o *FontProperty) ChildChanged(thisValue unsafe.Pointer, childIndex int, childValue unsafe.Pointer) *Variant {
+	ptr := cgo_wxFontProperty_ChildChanged(o.Ptr(), thisValue, childIndex, childValue)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Variant{}
+	obj.SetPtr(ptr)
+	return obj
 }
 

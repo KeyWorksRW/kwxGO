@@ -77,3 +77,13 @@ func (o *GridSizer) SetVGap(gap int) {
 	cgo_wxGridSizer_SetVGap(o.Ptr(), gap)
 }
 
+func NewGridSizer2(rows int, cols int, vgap int, hgap int) *GridSizer {
+	ptr := cgo_wxGridSizer_Create2(rows, cols, vgap, hgap)
+	if ptr == nil {
+		return nil
+	}
+	obj := &GridSizer{}
+	obj.SetPtr(ptr)
+	return obj
+}
+

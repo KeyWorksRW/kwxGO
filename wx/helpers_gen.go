@@ -26,6 +26,16 @@ func (o *BaseObject) Borrowed() bool { return o.borrowed }
 // SetBorrowed marks the wrapper as non-owning, so Delete() does not free it.
 func (o *BaseObject) SetBorrowed(b bool) { o.borrowed = b }
 
+// clientDataPtr returns the native pointer of a client-data wrapper, or nil for a nil
+// wrapper. A nil client data object is a legal argument: SetClientObject(index, nil)
+// detaches and deletes the object attached to that item.
+func clientDataPtr(obj *ClientData) unsafe.Pointer {
+	if obj == nil {
+		return nil
+	}
+	return obj.Ptr()
+}
+
 // BaseWindow is the root type for all window-derived wxWidgets objects.
 // All generated window class structs embed this type directly or indirectly.
 type BaseWindow struct{ BaseObject }
@@ -51,8 +61,17 @@ func (w *WxString) Free() {
 	}
 }
 
+// WithWxString borrows a wxString for the duration of fn and frees it on every
+// return path, including a panic. Do not store the pointer after fn returns.
+func WithWxString[T any](s string, fn func(ws *WxString) T) T {
+	ws := NewWxString(s)
+	defer ws.Free()
+	return fn(ws)
+}
+
 // WxStringToGoAndFree converts a wxString pointer returned by a C wrapper into a Go
 // string, then frees the wxString. The pointer must not be used after this call.
+// A NULL pointer is a wrapper's absent result and yields the empty string.
 func WxStringToGoAndFree(ptr unsafe.Pointer) string {
 	return cgo_WxStringToGoAndFree(ptr)
 }

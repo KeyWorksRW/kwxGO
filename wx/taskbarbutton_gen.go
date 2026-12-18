@@ -18,8 +18,14 @@ func TaskBarButtonFromPtr(ptr unsafe.Pointer) *TaskBarButton {
 	return obj
 }
 
-func TaskBarButton_New(parent unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxTaskBarButton_New(parent)
+func NewTaskBarButton(parent unsafe.Pointer) *TaskBarButton {
+	ptr := cgo_wxTaskBarButton_New(parent)
+	if ptr == nil {
+		return nil
+	}
+	obj := &TaskBarButton{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *TaskBarButton) AppendThumbBarButton(button unsafe.Pointer) bool {

@@ -125,6 +125,10 @@ func (o *StandardPaths) UseAppInfo(info int) {
 	cgo_wxStandardPaths_UseAppInfo(o.Ptr(), info)
 }
 
+func (o *StandardPaths) UsesAppInfo(info int) bool {
+	return cgo_wxStandardPaths_UsesAppInfo(o.Ptr(), info)
+}
+
 func (o *StandardPaths) GetInstallPrefix() string {
 	retPtr := cgo_wxStandardPaths_GetInstallPrefix(o.Ptr())
 	return WxStringToGoAndFree(retPtr)

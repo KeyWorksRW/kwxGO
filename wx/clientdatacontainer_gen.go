@@ -35,12 +35,12 @@ func (o *ClientDataContainer) Delete() {
 	cgo_wxClientDataContainer_Delete(o.Ptr())
 }
 
-func (o *ClientDataContainer) SetClientObject(data unsafe.Pointer) {
-	cgo_wxClientDataContainer_SetClientObject(o.Ptr(), data)
+func (o *ClientDataContainer) SetClientObject(data *ClientData) {
+	cgo_wxClientDataContainer_SetClientObject(o.Ptr(), clientDataPtr(data))
 }
 
-func (o *ClientDataContainer) GetClientObject() unsafe.Pointer {
-	return cgo_wxClientDataContainer_GetClientObject(o.Ptr())
+func (o *ClientDataContainer) GetClientObject() *ClientData {
+	return ClientDataFromPtr(cgo_wxClientDataContainer_GetClientObject(o.Ptr()))
 }
 
 func (o *ClientDataContainer) SetClientData(data unsafe.Pointer) {

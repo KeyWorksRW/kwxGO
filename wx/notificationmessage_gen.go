@@ -46,6 +46,7 @@ func (o *NotificationMessage) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxNotificationMessage_Delete(o.Ptr())
 }
 

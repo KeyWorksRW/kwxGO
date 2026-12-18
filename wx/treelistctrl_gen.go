@@ -24,12 +24,16 @@ func (o *TreeListCtrl) SetItemTextSimple(item unsafe.Pointer, text string) {
 	cgo_wxTreeListCtrl_SetItemTextSimple(o.Ptr(), item, wxText.Ptr())
 }
 
-func (o *TreeListCtrl) GetItemData(item unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxTreeListCtrl_GetItemData(o.Ptr(), item)
+func (o *TreeListCtrl) GetItemData(item unsafe.Pointer) *ClientData {
+	return ClientDataFromPtr(cgo_wxTreeListCtrl_GetItemData(o.Ptr(), item))
 }
 
-func (o *TreeListCtrl) SetItemData(item unsafe.Pointer, data unsafe.Pointer) {
-	cgo_wxTreeListCtrl_SetItemData(o.Ptr(), item, data)
+func (o *TreeListCtrl) SetItemData(item unsafe.Pointer, data *ClientData) {
+	cgo_wxTreeListCtrl_SetItemData(o.Ptr(), item, clientDataPtr(data))
+}
+
+func (o *TreeListCtrl) SetItemComparator(comparator unsafe.Pointer) {
+	cgo_wxTreeListCtrl_SetItemComparator(o.Ptr(), comparator)
 }
 
 func NewTreeListCtrl(parent unsafe.Pointer, id int, x int, y int, width int, height int, style int) *TreeListCtrl {
@@ -217,5 +221,21 @@ func (o *TreeListCtrl) GetView() unsafe.Pointer {
 
 func (o *TreeListCtrl) GetDataView() unsafe.Pointer {
 	return cgo_wxTreeListCtrl_GetDataView(o.Ptr())
+}
+
+func (o *TreeListCtrl) GetImageCount() int {
+	return cgo_wxTreeListCtrl_GetImageCount(o.Ptr())
+}
+
+func (o *TreeListCtrl) GetImageList() unsafe.Pointer {
+	return cgo_wxTreeListCtrl_GetImageList(o.Ptr())
+}
+
+func (o *TreeListCtrl) HasImages() bool {
+	return cgo_wxTreeListCtrl_HasImages(o.Ptr())
+}
+
+func (o *TreeListCtrl) TakeOwnership() {
+	cgo_wxTreeListCtrl_TakeOwnership(o.Ptr())
 }
 

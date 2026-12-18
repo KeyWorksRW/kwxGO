@@ -224,11 +224,14 @@ func GetEnv(v string, value string) bool {
 	return cgo_wxGetEnv(wxV.Ptr(), wxValue.Ptr())
 }
 
-func GetEnvValue(v string) string {
+func GetEnvValue(v string) (string, bool) {
 	wxV := NewWxString(v)
 	defer wxV.Free()
 	retPtr := cgo_wxGetEnvValue(wxV.Ptr())
-	return WxStringToGoAndFree(retPtr)
+	if retPtr == nil {
+		return "", false
+	}
+	return WxStringToGoAndFree(retPtr), true
 }
 
 func SetEnv(v string, value string) bool {
@@ -494,8 +497,14 @@ func GetStockLabel(id int, flags int) string {
 	return WxStringToGoAndFree(retPtr)
 }
 
-func GetStockAccelerator(id int) unsafe.Pointer {
-	return cgo_wxGetStockAccelerator(id)
+func GetStockAccelerator(id int) *AcceleratorEntry {
+	ptr := cgo_wxGetStockAccelerator(id)
+	if ptr == nil {
+		return nil
+	}
+	obj := &AcceleratorEntry{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func GetStockHelpString(id int, client int) string {
@@ -599,6 +608,10 @@ func CheckCast(objValue unsafe.Pointer, class_info unsafe.Pointer) unsafe.Pointe
 	return cgo_wxCheckCast(objValue, class_info)
 }
 
+func DynamicCast(objValue unsafe.Pointer, class_name string) unsafe.Pointer {
+	return cgo_wxDynamicCast(objValue, class_name)
+}
+
 func GetApp() unsafe.Pointer {
 	return cgo_wxGetApp()
 }
@@ -607,14 +620,14 @@ func UnusedVar(value unsafe.Pointer) {
 	cgo_wxUnusedVar(value)
 }
 
-func GetSingleChoiceIndex(message string, caption string, choices string, count int, parent unsafe.Pointer) int {
+func GetSingleChoiceIndex(message string, caption string, choices []string, parent unsafe.Pointer) int {
 	wxMessage := NewWxString(message)
 	defer wxMessage.Free()
 	wxCaption := NewWxString(caption)
 	defer wxCaption.Free()
-	wxChoices := NewWxString(choices)
-	defer wxChoices.Free()
-	return cgo_wxGetSingleChoiceIndex(wxMessage.Ptr(), wxCaption.Ptr(), wxChoices.Ptr(), count, parent)
+	choicesPtr, releaseChoices := wxStringTable(choices)
+	defer releaseChoices()
+	return cgo_wxGetSingleChoiceIndex(wxMessage.Ptr(), wxCaption.Ptr(), len(choices), choicesPtr, parent)
 }
 
 func GetSingleChoiceIndexArray(message string, caption string, choices unsafe.Pointer, parent unsafe.Pointer) int {
@@ -709,10 +722,16 @@ func SetCursor(cursors unsafe.Pointer) {
 	cgo_wxSetCursor(cursors)
 }
 
-func Split(str string, separator int) unsafe.Pointer {
+func Split(str string, separator int) *ArrayString {
 	wxStr := NewWxString(str)
 	defer wxStr.Free()
-	return cgo_wxSplit(wxStr.Ptr(), separator)
+	ptr := cgo_wxSplit(wxStr.Ptr(), separator)
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayString{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func Strcmp(first string, second string) int {
@@ -827,6 +846,35 @@ func GetTranslation(str string) string {
 	return WxStringToGoAndFree(retPtr)
 }
 
+func GetTranslationInContext(str string, domain string, context string) string {
+	wxStr := NewWxString(str)
+	defer wxStr.Free()
+	wxDomain := NewWxString(domain)
+	defer wxDomain.Free()
+	wxContext := NewWxString(context)
+	defer wxContext.Free()
+	retPtr := cgo_wxGetTranslationInContext(wxStr.Ptr(), wxDomain.Ptr(), wxContext.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func GetTranslationPlural(str1 string, str2 string, n int, domain string, context string) string {
+	wxStr1 := NewWxString(str1)
+	defer wxStr1.Free()
+	wxStr2 := NewWxString(str2)
+	defer wxStr2.Free()
+	wxDomain := NewWxString(domain)
+	defer wxDomain.Free()
+	wxContext := NewWxString(context)
+	defer wxContext.Free()
+	retPtr := cgo_wxGetTranslationPlural(wxStr1.Ptr(), wxStr2.Ptr(), n, wxDomain.Ptr(), wxContext.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func GetCLocaleName() string {
+	retPtr := cgo_kwxGetCLocaleName()
+	return CStringToGoAndFree(retPtr)
+}
+
 func GetZlibVersionInfo() string {
 	retPtr := cgo_wxGetZlibVersionInfo()
 	return WxStringToGoAndFree(retPtr)
@@ -856,12 +904,24 @@ func Islower(character int) bool {
 	return cgo_wxIslower(character)
 }
 
-func MakeFloatingPointValidator(value unsafe.Pointer, style int) unsafe.Pointer {
-	return cgo_wxMakeFloatingPointValidator(value, style)
+func MakeFloatingPointValidator(value unsafe.Pointer, style int) *Validator {
+	ptr := cgo_wxMakeFloatingPointValidator(value, style)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Validator{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func MakeFloatingPointValidatorWithPrecision(precision int, value unsafe.Pointer, style int) unsafe.Pointer {
-	return cgo_wxMakeFloatingPointValidatorWithPrecision(precision, value, style)
+func MakeFloatingPointValidatorWithPrecision(precision int, value unsafe.Pointer, style int) *Validator {
+	ptr := cgo_wxMakeFloatingPointValidatorWithPrecision(precision, value, style)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Validator{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func FloatingPointValidator_SetPrecision(validator unsafe.Pointer, precision int) {
@@ -894,6 +954,24 @@ func FloatingPointValidator_GetMax(validator unsafe.Pointer) float64 {
 
 func FloatingPointValidator_SetRange(validator unsafe.Pointer, min float64, max float64) {
 	cgo_wxFloatingPointValidator_SetRange(validator, min, max)
+}
+
+func FloatingPointValidatorFloat_Create(value unsafe.Pointer, style int) *Validator {
+	ptr := cgo_wxFloatingPointValidatorFloat_Create(value, style)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Validator{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func FloatingPointValidatorFloat_SetPrecision(validator unsafe.Pointer, precision int) {
+	cgo_wxFloatingPointValidatorFloat_SetPrecision(validator, precision)
+}
+
+func FloatingPointValidatorFloat_SetFactor(validator unsafe.Pointer, factor float64) {
+	cgo_wxFloatingPointValidatorFloat_SetFactor(validator, factor)
 }
 
 func MutexGuiEnter() {
@@ -1030,40 +1108,82 @@ func SvgStringFromBase64(base64 unsafe.Pointer, len int) string {
 	return CStringToGoAndFree(retPtr)
 }
 
-func SystemSettingsGetColour(systemColour int) unsafe.Pointer {
-	return cgo_kwxSystemSettingsGetColour(systemColour)
+func SystemSettingsGetColour(systemColour int) *Colour {
+	ptr := cgo_kwxSystemSettingsGetColour(systemColour)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func AboutBox(info unsafe.Pointer, parent unsafe.Pointer) {
 	cgo_wxAboutBox(info, parent)
 }
 
-func DragIcon(icon unsafe.Pointer, x int, y int) unsafe.Pointer {
-	return cgo_wxDragIcon(icon, x, y)
+func DragIcon(icon unsafe.Pointer, x int, y int) *DragImage {
+	ptr := cgo_wxDragIcon(icon, x, y)
+	if ptr == nil {
+		return nil
+	}
+	obj := &DragImage{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func DragIconWithCursor(icon unsafe.Pointer, cursor unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxDragIconWithCursor(icon, cursor)
+func DragIconWithCursor(icon unsafe.Pointer, cursor unsafe.Pointer) *DragImage {
+	ptr := cgo_wxDragIconWithCursor(icon, cursor)
+	if ptr == nil {
+		return nil
+	}
+	obj := &DragImage{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func DragListItem(listCtrl unsafe.Pointer, id int) unsafe.Pointer {
-	return cgo_wxDragListItem(listCtrl, id)
+func DragListItem(listCtrl unsafe.Pointer, id int) *DragImage {
+	ptr := cgo_wxDragListItem(listCtrl, id)
+	if ptr == nil {
+		return nil
+	}
+	obj := &DragImage{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func DragString(text string, x int, y int) unsafe.Pointer {
+func DragString(text string, x int, y int) *DragImage {
 	wxText := NewWxString(text)
 	defer wxText.Free()
-	return cgo_wxDragString(wxText.Ptr(), x, y)
+	ptr := cgo_wxDragString(wxText.Ptr(), x, y)
+	if ptr == nil {
+		return nil
+	}
+	obj := &DragImage{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func DragStringWithCursor(text string, cursor unsafe.Pointer) unsafe.Pointer {
+func DragStringWithCursor(text string, cursor unsafe.Pointer) *DragImage {
 	wxText := NewWxString(text)
 	defer wxText.Free()
-	return cgo_wxDragStringWithCursor(wxText.Ptr(), cursor)
+	ptr := cgo_wxDragStringWithCursor(wxText.Ptr(), cursor)
+	if ptr == nil {
+		return nil
+	}
+	obj := &DragImage{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func DragTreeItem(treeCtrl unsafe.Pointer, id unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxDragTreeItem(treeCtrl, id)
+func DragTreeItem(treeCtrl unsafe.Pointer, id unsafe.Pointer) *DragImage {
+	ptr := cgo_wxDragTreeItem(treeCtrl, id)
+	if ptr == nil {
+		return nil
+	}
+	obj := &DragImage{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func GenericDragIcon(icon unsafe.Pointer) unsafe.Pointer {
@@ -1221,6 +1341,22 @@ func ConsoleCheckBuildOptions(componentName string) bool {
 	return cgo_kwxConsoleCheckBuildOptions(componentName)
 }
 
+func PanelScrollWindowBase(pObject unsafe.Pointer) {
+	cgo_kwxPanelScrollWindowBase(pObject)
+}
+
+func ScrolledWindowScrollWindowBase(pObject unsafe.Pointer) {
+	cgo_kwxScrolledWindowScrollWindowBase(pObject)
+}
+
+func DialogOnTransferDataFromWindowBase(pObject unsafe.Pointer) bool {
+	return cgo_kwxDialogOnTransferDataFromWindowBase(pObject)
+}
+
+func DialogOnTransferDataToWindowBase(pObject unsafe.Pointer) bool {
+	return cgo_kwxDialogOnTransferDataToWindowBase(pObject)
+}
+
 func Printf(text string) int {
 	wxText := NewWxString(text)
 	defer wxText.Free()
@@ -1245,6 +1381,39 @@ func MessageOutputReset() {
 
 func LogUseStderr() {
 	cgo_kwxLogUseStderr()
+}
+
+func ExpSetAssertMode(mode int) {
+	cgo_expSetAssertMode(mode)
+}
+
+func ExpTakeAssertReport() string {
+	retPtr := cgo_expTakeAssertReport()
+	return CStringToGoAndFree(retPtr)
+}
+
+func ExpTriggerAssertForTest() {
+	cgo_expTriggerAssertForTest()
+}
+
+func LogRedirectToTextCtrl(text unsafe.Pointer) unsafe.Pointer {
+	return cgo_kwxLogRedirectToTextCtrl(text)
+}
+
+func LogRestoreActiveTarget(previous unsafe.Pointer) {
+	cgo_kwxLogRestoreActiveTarget(previous)
+}
+
+func LogSysErrorCode(error_code uint, msg string) {
+	wxMsg := NewWxString(msg)
+	defer wxMsg.Free()
+	cgo_wxLogSysErrorCode(error_code, wxMsg.Ptr())
+}
+
+func LogStatusFrame(frame unsafe.Pointer, msg string) {
+	wxMsg := NewWxString(msg)
+	defer wxMsg.Free()
+	cgo_wxLogStatusFrame(frame, wxMsg.Ptr())
 }
 
 func Base64EncodeBuffer(source unsafe.Pointer, src_length int) string {

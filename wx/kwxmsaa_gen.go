@@ -78,6 +78,10 @@ func KwxMSAA_GetChild(accessible unsafe.Pointer, childId int) unsafe.Pointer {
 	return cgo_kwxMSAA_GetChild(accessible, childId)
 }
 
+func KwxMSAA_GetChildWithStatus(accessible unsafe.Pointer, childId int, result unsafe.Pointer) unsafe.Pointer {
+	return cgo_kwxMSAA_GetChildWithStatus(accessible, childId, result)
+}
+
 func KwxMSAA_GetAccessibleChildCount(accessible unsafe.Pointer) int {
 	return cgo_kwxMSAA_GetAccessibleChildCount(accessible)
 }

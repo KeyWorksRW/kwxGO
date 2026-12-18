@@ -18,6 +18,38 @@ func PrintDataFromPtr(ptr unsafe.Pointer) *PrintData {
 	return obj
 }
 
+func (o *PrintData) GetBin() int {
+	return cgo_wxPrintData_GetBin(o.Ptr())
+}
+
+func (o *PrintData) GetMedia() int {
+	return cgo_wxPrintData_GetMedia(o.Ptr())
+}
+
+func (o *PrintData) GetPrivDataLen() int {
+	return cgo_wxPrintData_GetPrivDataLen(o.Ptr())
+}
+
+func (o *PrintData) IsOk() bool {
+	return cgo_wxPrintData_IsOk(o.Ptr())
+}
+
+func (o *PrintData) IsOrientationReversed() bool {
+	return cgo_wxPrintData_IsOrientationReversed(o.Ptr())
+}
+
+func (o *PrintData) Ok() bool {
+	return cgo_wxPrintData_Ok(o.Ptr())
+}
+
+func (o *PrintData) SetMedia(media int) {
+	cgo_wxPrintData_SetMedia(o.Ptr(), media)
+}
+
+func (o *PrintData) SetOrientationReversed(reversed bool) {
+	cgo_wxPrintData_SetOrientationReversed(o.Ptr(), reversed)
+}
+
 func (o *PrintData) Assign(data unsafe.Pointer) {
 	cgo_wxPrintData_Assign(o.Ptr(), data)
 }

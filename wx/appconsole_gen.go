@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type AppConsole struct{ BaseObject }
+type AppConsole struct{ AppConsoleBase }
 
 // AppConsoleFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.
@@ -18,8 +18,40 @@ func AppConsoleFromPtr(ptr unsafe.Pointer) *AppConsole {
 	return obj
 }
 
+func (o *AppConsole) SetOnOnInit(pFunction unsafe.Pointer) {
+	cgo_wxAppConsole_SetOnOnInit(o.Ptr(), pFunction)
+}
+
 func (o *AppConsole) SetOnOnCmdLineParsed(pFunction unsafe.Pointer) {
 	cgo_wxAppConsole_SetOnOnCmdLineParsed(o.Ptr(), pFunction)
+}
+
+func (o *AppConsole) OnInit() int {
+	return cgo_wxAppConsole_OnInit(o.Ptr())
+}
+
+func (o *AppConsole) OnExit() int {
+	return cgo_wxAppConsole_OnExit(o.Ptr())
+}
+
+func (o *AppConsole) OnRun() int {
+	return cgo_wxAppConsole_OnRun(o.Ptr())
+}
+
+func (o *AppConsole) OnCmdLineParsed(parser unsafe.Pointer) int {
+	return cgo_wxAppConsole_OnCmdLineParsed(o.Ptr(), parser)
+}
+
+func (o *AppConsole) OnInitCmdLine(parser unsafe.Pointer) {
+	cgo_wxAppConsole_OnInitCmdLine(o.Ptr(), parser)
+}
+
+func (o *AppConsole) FilterEvent(event unsafe.Pointer) int {
+	return cgo_wxAppConsole_FilterEvent(o.Ptr(), event)
+}
+
+func (o *AppConsole) OnAssertFailure(file string, line int, fn string, cond string, msg string) {
+	cgo_wxAppConsole_OnAssertFailure(o.Ptr(), file, line, fn, cond, msg)
 }
 
 func (o *AppConsole) SetOnOnInitCmdLine(pFunction unsafe.Pointer) {

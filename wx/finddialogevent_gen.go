@@ -36,3 +36,19 @@ func (o *FindDialogEvent) GetReplaceString() string {
 	return WxStringToGoAndFree(retPtr)
 }
 
+func (o *FindDialogEvent) SetFindString(str string) {
+	wxStr := NewWxString(str)
+	defer wxStr.Free()
+	cgo_wxFindDialogEvent_SetFindString(o.Ptr(), wxStr.Ptr())
+}
+
+func (o *FindDialogEvent) SetFlags(flags int) {
+	cgo_wxFindDialogEvent_SetFlags(o.Ptr(), flags)
+}
+
+func (o *FindDialogEvent) SetReplaceString(str string) {
+	wxStr := NewWxString(str)
+	defer wxStr.Free()
+	cgo_wxFindDialogEvent_SetReplaceString(o.Ptr(), wxStr.Ptr())
+}
+

@@ -62,3 +62,23 @@ func (o *KwxOwnerDrawnComboBox) SetOnMeasureItemWidth(pFunction unsafe.Pointer) 
 	cgo_kwxOwnerDrawnComboBox_SetOnMeasureItemWidth(o.Ptr(), pFunction)
 }
 
+func (o *KwxOwnerDrawnComboBox) SetOnDrawItemWithData(pFunction unsafe.Pointer, data unsafe.Pointer) {
+	cgo_kwxOwnerDrawnComboBox_SetOnDrawItemWithData(o.Ptr(), pFunction, data)
+}
+
+func (o *KwxOwnerDrawnComboBox) SetOnDrawBackgroundWithData(pFunction unsafe.Pointer, data unsafe.Pointer) {
+	cgo_kwxOwnerDrawnComboBox_SetOnDrawBackgroundWithData(o.Ptr(), pFunction, data)
+}
+
+func (o *KwxOwnerDrawnComboBox) GetPendingItem() int {
+	return cgo_kwxOwnerDrawnComboBox_GetPendingItem(o.Ptr())
+}
+
+func (o *KwxOwnerDrawnComboBox) GetPendingFlags() int {
+	return cgo_kwxOwnerDrawnComboBox_GetPendingFlags(o.Ptr())
+}
+
+func (o *KwxOwnerDrawnComboBox) CallBaseOnDrawBackground(dc unsafe.Pointer, x int, y int, width int, height int) {
+	cgo_kwxOwnerDrawnComboBox_CallBaseOnDrawBackground(o.Ptr(), dc, x, y, width, height)
+}
+

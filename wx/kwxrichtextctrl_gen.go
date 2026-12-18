@@ -32,6 +32,7 @@ func (o *KwxRichTextCtrl) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_kwxRichTextCtrl_Delete(o.Ptr())
 }
 

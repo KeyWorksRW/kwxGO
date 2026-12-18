@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type StatusBar struct{ Window }
+type StatusBar struct{ Control }
 
 // StatusBarFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.

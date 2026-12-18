@@ -25,6 +25,20 @@ func (o *PropertyCategory) Delete() {
 	cgo_wxPropertyCategory_Delete(o.Ptr())
 }
 
+func NewPropertyCategoryWithName(label string, name string) *PropertyCategory {
+	wxLabel := NewWxString(label)
+	defer wxLabel.Free()
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	ptr := cgo_wxPropertyCategory_CreateWithName(wxLabel.Ptr(), wxName.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &PropertyCategory{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
 func NewPropertyCategory(label string) *PropertyCategory {
 	wxLabel := NewWxString(label)
 	defer wxLabel.Free()

@@ -28,7 +28,7 @@ func NewVariantVector() *VariantVector {
 	return obj
 }
 
-func (o *VariantVector) Delete(vec unsafe.Pointer) {
+func (o *VariantVector) DeleteItem(vec unsafe.Pointer) {
 	cgo_wxVariantVector_Delete(vec)
 }
 

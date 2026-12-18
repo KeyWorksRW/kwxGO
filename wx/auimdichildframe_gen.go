@@ -73,19 +73,39 @@ func (o *AuiMDIChildFrame) SetIcons(icons unsafe.Pointer) {
 	cgo_wxAuiMDIChildFrame_SetIcons(o.Ptr(), icons)
 }
 
-func (o *AuiMDIChildFrame) GetIcons() unsafe.Pointer {
-	return cgo_wxAuiMDIChildFrame_GetIcons(o.Ptr())
+func (o *AuiMDIChildFrame) GetIcons() *IconBundle {
+	ptr := cgo_wxAuiMDIChildFrame_GetIcons(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &IconBundle{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *AuiMDIChildFrame) SetIcon(icon unsafe.Pointer) {
 	cgo_wxAuiMDIChildFrame_SetIcon(o.Ptr(), icon)
 }
 
-func (o *AuiMDIChildFrame) GetIcon() unsafe.Pointer {
-	return cgo_wxAuiMDIChildFrame_GetIcon(o.Ptr())
+func (o *AuiMDIChildFrame) GetIcon() *Icon {
+	ptr := cgo_wxAuiMDIChildFrame_GetIcon(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Icon{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *AuiMDIChildFrame) GetMDIParent() unsafe.Pointer {
 	return cgo_wxAuiMDIChildFrame_GetMDIParent(o.Ptr())
+}
+
+func (o *AuiMDIChildFrame) GetMDIParentFrame() unsafe.Pointer {
+	return cgo_wxAuiMDIChildFrame_GetMDIParentFrame(o.Ptr())
+}
+
+func (o *AuiMDIChildFrame) GetMDIParentFrameBase() unsafe.Pointer {
+	return cgo_wxAuiMDIChildFrame_GetMDIParentFrameBase(o.Ptr())
 }
 

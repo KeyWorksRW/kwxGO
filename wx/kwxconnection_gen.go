@@ -4,7 +4,7 @@ package wx
 
 import "unsafe"
 
-type KwxConnection struct{ BaseObject }
+type KwxConnection struct{ Connection }
 
 // KwxConnectionFromPtr wraps ptr without taking ownership of the native object:
 // Delete() is a no-op for the returned wrapper.

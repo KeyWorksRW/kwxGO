@@ -34,6 +34,7 @@ func (o *RichTextStyleOrganiserDialog) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxRichTextStyleOrganiserDialog_Delete(o.Ptr())
 }
 
@@ -88,5 +89,13 @@ func (o *RichTextStyleOrganiserDialog) GetSelectedStyleDefinition() unsafe.Point
 
 func (o *RichTextStyleOrganiserDialog) ApplyStyle(ctrl unsafe.Pointer) bool {
 	return cgo_wxRichTextStyleOrganiserDialog_ApplyStyle(o.Ptr(), ctrl)
+}
+
+func RichTextStyleOrganiserDialog_SetShowToolTips(show bool) {
+	cgo_wxRichTextStyleOrganiserDialog_SetShowToolTips(show)
+}
+
+func RichTextStyleOrganiserDialog_ShowToolTips() bool {
+	return cgo_wxRichTextStyleOrganiserDialog_ShowToolTips()
 }
 

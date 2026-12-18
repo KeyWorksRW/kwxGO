@@ -64,6 +64,39 @@ func (o *TextCtrl) ShouldInheritColours() bool {
 	return cgo_wxTextCtrl_ShouldInheritColours(o.Ptr())
 }
 
+func (o *TextCtrl) IsRich() bool {
+	return cgo_wxTextCtrl_IsRich(o.Ptr())
+}
+
+func (o *TextCtrl) GetRichVersion() int {
+	return cgo_wxTextCtrl_GetRichVersion(o.Ptr())
+}
+
+func (o *TextCtrl) IsInkEdit() bool {
+	return cgo_wxTextCtrl_IsInkEdit(o.Ptr())
+}
+
+func (o *TextCtrl) ShowNativeCaret() bool {
+	return cgo_wxTextCtrl_ShowNativeCaret(o.Ptr())
+}
+
+func (o *TextCtrl) HideNativeCaret() bool {
+	return cgo_wxTextCtrl_HideNativeCaret(o.Ptr())
+}
+
+func (o *TextCtrl) GetProofCheckOptions() int {
+	return cgo_wxTextCtrl_GetProofCheckOptions(o.Ptr())
+}
+
+func (o *TextCtrl) GetProofCheckLanguage() string {
+	retPtr := cgo_wxTextCtrl_GetProofCheckLanguage(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *TextCtrl) EnableProofCheck() bool {
+	return cgo_wxTextCtrl_EnableProofCheck(o.Ptr())
+}
+
 func (o *TextCtrl) AppendText(text string) {
 	wxText := NewWxString(text)
 	defer wxText.Free()
@@ -274,5 +307,80 @@ func (o *TextCtrl) WriteText(text string) {
 
 func (o *TextCtrl) XYToPosition(x int, y int) int {
 	return cgo_wxTextCtrl_XYToPosition(o.Ptr(), x, y)
+}
+
+func (o *TextCtrl) ConvertToUpperCase() {
+	cgo_wxTextEntry_ConvertToUpperCase(o.Ptr())
+}
+
+func (o *TextCtrl) ForwardEnableTextChangedEvents(enable bool) {
+	cgo_wxTextEntry_ForwardEnableTextChangedEvents(o.Ptr(), enable)
+}
+
+func (o *TextCtrl) IsEmpty() bool {
+	return cgo_wxTextEntry_IsEmpty(o.Ptr())
+}
+
+func (o *TextCtrl) RemoveSelection() {
+	cgo_wxTextEntry_RemoveSelection(o.Ptr())
+}
+
+func (o *TextCtrl) SelectAll() {
+	cgo_wxTextEntry_SelectAll(o.Ptr())
+}
+
+func (o *TextCtrl) SelectNone() {
+	cgo_wxTextEntry_SelectNone(o.Ptr())
+}
+
+func (o *TextCtrl) HasSelection() bool {
+	return cgo_wxTextEntry_HasSelection(o.Ptr())
+}
+
+func (o *TextCtrl) ForceUpper() {
+	cgo_wxTextEntry_ForceUpper(o.Ptr())
+}
+
+func (o *TextCtrl) SetHint(hint string) bool {
+	wxHint := NewWxString(hint)
+	defer wxHint.Free()
+	return cgo_wxTextEntry_SetHint(o.Ptr(), wxHint.Ptr())
+}
+
+func (o *TextCtrl) GetHint() string {
+	retPtr := cgo_wxTextEntry_GetHint(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *TextCtrl) SetMargins(left int, top int) bool {
+	return cgo_wxTextEntry_SetMargins(o.Ptr(), left, top)
+}
+
+func (o *TextCtrl) GetMargins(left unsafe.Pointer, top unsafe.Pointer) {
+	cgo_wxTextEntry_GetMargins(o.Ptr(), left, top)
+}
+
+func (o *TextCtrl) AutoComplete(count int, items unsafe.Pointer) bool {
+	return cgo_wxTextEntry_AutoComplete(o.Ptr(), count, items)
+}
+
+func (o *TextCtrl) AutoCompleteStrings(items unsafe.Pointer) bool {
+	return cgo_wxTextEntry_AutoCompleteStrings(o.Ptr(), items)
+}
+
+func (o *TextCtrl) AutoCompleteFileNames() bool {
+	return cgo_wxTextEntry_AutoCompleteFileNames(o.Ptr())
+}
+
+func (o *TextCtrl) AutoCompleteDirectories() bool {
+	return cgo_wxTextEntry_AutoCompleteDirectories(o.Ptr())
+}
+
+func (o *TextCtrl) AutoCompleteCompleter(completer unsafe.Pointer) bool {
+	return cgo_wxTextEntry_AutoCompleteCompleter(o.Ptr(), completer)
+}
+
+func (o *TextCtrl) SetCompleter(completer unsafe.Pointer) {
+	cgo_wxTextEntry_SetCompleter(o.Ptr(), completer)
 }
 

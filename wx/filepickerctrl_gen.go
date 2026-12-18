@@ -18,6 +18,23 @@ func FilePickerCtrlFromPtr(ptr unsafe.Pointer) *FilePickerCtrl {
 	return obj
 }
 
+func (o *FilePickerCtrl) SetFocusIgnoringChildren() {
+	cgo_wxFilePickerCtrl_SetFocusIgnoringChildren(o.Ptr())
+}
+
+func (o *FilePickerCtrl) GetEventType() int {
+	return cgo_wxFilePickerCtrl_GetEventType(o.Ptr())
+}
+
+func (o *FilePickerCtrl) GetTextCtrlValue() string {
+	retPtr := cgo_wxFilePickerCtrl_GetTextCtrlValue(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *FilePickerCtrl) IsCwdToUpdate() bool {
+	return cgo_wxFilePickerCtrl_IsCwdToUpdate(o.Ptr())
+}
+
 func NewFilePickerCtrl(parent unsafe.Pointer, id int, x int, y int, width int, height int, path string, message string, wildcard string, style int) *FilePickerCtrl {
 	wxPath := NewWxString(path)
 	defer wxPath.Free()

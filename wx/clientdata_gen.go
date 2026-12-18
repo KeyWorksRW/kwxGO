@@ -18,6 +18,10 @@ func ClientDataFromPtr(ptr unsafe.Pointer) *ClientData {
 	return obj
 }
 
+func (o *ClientData) SetOnDelete(pFunction unsafe.Pointer) {
+	cgo_wxClientData_SetOnDelete(o.Ptr(), pFunction)
+}
+
 func NewClientData() *ClientData {
 	ptr := cgo_wxClientData_Create()
 	if ptr == nil {

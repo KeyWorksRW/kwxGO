@@ -56,8 +56,14 @@ func (o *BitmapComboBox) InsertWithClientData(item string, bitmap unsafe.Pointer
 	cgo_wxBitmapComboBox_InsertWithClientData(o.Ptr(), wxItem.Ptr(), bitmap, pos, data)
 }
 
-func (o *BitmapComboBox) GetItemBitmap(index int) unsafe.Pointer {
-	return cgo_wxBitmapComboBox_GetItemBitmap(o.Ptr(), index)
+func (o *BitmapComboBox) GetItemBitmap(index int) *Bitmap {
+	ptr := cgo_wxBitmapComboBox_GetItemBitmap(o.Ptr(), index)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Bitmap{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *BitmapComboBox) SetItemBitmap(index int, bitmap unsafe.Pointer) {
@@ -67,5 +73,332 @@ func (o *BitmapComboBox) SetItemBitmap(index int, bitmap unsafe.Pointer) {
 func (o *BitmapComboBox) GetBitmapSize() Size {
 	retPtr := cgo_wxBitmapComboBox_GetBitmapSize(o.Ptr())
 	return sizeFromPtr(retPtr)
+}
+
+func (o *BitmapComboBox) ConvertToUpperCase() {
+	cgo_wxTextEntry_ConvertToUpperCase(o.Ptr())
+}
+
+func (o *BitmapComboBox) ForwardEnableTextChangedEvents(enable bool) {
+	cgo_wxTextEntry_ForwardEnableTextChangedEvents(o.Ptr(), enable)
+}
+
+func (o *BitmapComboBox) SetValue(value string) {
+	wxValue := NewWxString(value)
+	defer wxValue.Free()
+	cgo_wxTextEntry_SetValue(o.Ptr(), wxValue.Ptr())
+}
+
+func (o *BitmapComboBox) ChangeValue(value string) {
+	wxValue := NewWxString(value)
+	defer wxValue.Free()
+	cgo_wxTextEntry_ChangeValue(o.Ptr(), wxValue.Ptr())
+}
+
+func (o *BitmapComboBox) GetValue() string {
+	retPtr := cgo_wxTextEntry_GetValue(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *BitmapComboBox) GetRange(from int, to int) string {
+	retPtr := cgo_wxTextEntry_GetRange(o.Ptr(), from, to)
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *BitmapComboBox) IsEmpty() bool {
+	return cgo_wxTextEntry_IsEmpty(o.Ptr())
+}
+
+func (o *BitmapComboBox) WriteText(text string) {
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	cgo_wxTextEntry_WriteText(o.Ptr(), wxText.Ptr())
+}
+
+func (o *BitmapComboBox) AppendText(text string) {
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	cgo_wxTextEntry_AppendText(o.Ptr(), wxText.Ptr())
+}
+
+func (o *BitmapComboBox) Replace(from int, to int, value string) {
+	wxValue := NewWxString(value)
+	defer wxValue.Free()
+	cgo_wxTextEntry_Replace(o.Ptr(), from, to, wxValue.Ptr())
+}
+
+func (o *BitmapComboBox) Remove(from int, to int) {
+	cgo_wxTextEntry_Remove(o.Ptr(), from, to)
+}
+
+func (o *BitmapComboBox) Clear() {
+	cgo_wxTextEntry_Clear(o.Ptr())
+}
+
+func (o *BitmapComboBox) RemoveSelection() {
+	cgo_wxTextEntry_RemoveSelection(o.Ptr())
+}
+
+func (o *BitmapComboBox) Copy() {
+	cgo_wxTextEntry_Copy(o.Ptr())
+}
+
+func (o *BitmapComboBox) Cut() {
+	cgo_wxTextEntry_Cut(o.Ptr())
+}
+
+func (o *BitmapComboBox) Paste() {
+	cgo_wxTextEntry_Paste(o.Ptr())
+}
+
+func (o *BitmapComboBox) CanCopy() bool {
+	return cgo_wxTextEntry_CanCopy(o.Ptr())
+}
+
+func (o *BitmapComboBox) CanCut() bool {
+	return cgo_wxTextEntry_CanCut(o.Ptr())
+}
+
+func (o *BitmapComboBox) CanPaste() bool {
+	return cgo_wxTextEntry_CanPaste(o.Ptr())
+}
+
+func (o *BitmapComboBox) Undo() {
+	cgo_wxTextEntry_Undo(o.Ptr())
+}
+
+func (o *BitmapComboBox) Redo() {
+	cgo_wxTextEntry_Redo(o.Ptr())
+}
+
+func (o *BitmapComboBox) CanUndo() bool {
+	return cgo_wxTextEntry_CanUndo(o.Ptr())
+}
+
+func (o *BitmapComboBox) CanRedo() bool {
+	return cgo_wxTextEntry_CanRedo(o.Ptr())
+}
+
+func (o *BitmapComboBox) SetInsertionPoint(pos int) {
+	cgo_wxTextEntry_SetInsertionPoint(o.Ptr(), pos)
+}
+
+func (o *BitmapComboBox) SetInsertionPointEnd() {
+	cgo_wxTextEntry_SetInsertionPointEnd(o.Ptr())
+}
+
+func (o *BitmapComboBox) GetInsertionPoint() int {
+	return cgo_wxTextEntry_GetInsertionPoint(o.Ptr())
+}
+
+func (o *BitmapComboBox) GetLastPosition() int {
+	return cgo_wxTextEntry_GetLastPosition(o.Ptr())
+}
+
+func (o *BitmapComboBox) SetSelection(from int, to int) {
+	cgo_wxTextEntry_SetSelection(o.Ptr(), from, to)
+}
+
+func (o *BitmapComboBox) SelectAll() {
+	cgo_wxTextEntry_SelectAll(o.Ptr())
+}
+
+func (o *BitmapComboBox) SelectNone() {
+	cgo_wxTextEntry_SelectNone(o.Ptr())
+}
+
+func (o *BitmapComboBox) GetSelection(from unsafe.Pointer, to unsafe.Pointer) {
+	cgo_wxTextEntry_GetSelection(o.Ptr(), from, to)
+}
+
+func (o *BitmapComboBox) HasSelection() bool {
+	return cgo_wxTextEntry_HasSelection(o.Ptr())
+}
+
+func (o *BitmapComboBox) GetStringSelection() string {
+	retPtr := cgo_wxTextEntry_GetStringSelection(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *BitmapComboBox) IsEditable() bool {
+	return cgo_wxTextEntry_IsEditable(o.Ptr())
+}
+
+func (o *BitmapComboBox) SetEditable(editable bool) {
+	cgo_wxTextEntry_SetEditable(o.Ptr(), editable)
+}
+
+func (o *BitmapComboBox) SetMaxLength(len uint) {
+	cgo_wxTextEntry_SetMaxLength(o.Ptr(), len)
+}
+
+func (o *BitmapComboBox) ForceUpper() {
+	cgo_wxTextEntry_ForceUpper(o.Ptr())
+}
+
+func (o *BitmapComboBox) SetHint(hint string) bool {
+	wxHint := NewWxString(hint)
+	defer wxHint.Free()
+	return cgo_wxTextEntry_SetHint(o.Ptr(), wxHint.Ptr())
+}
+
+func (o *BitmapComboBox) GetHint() string {
+	retPtr := cgo_wxTextEntry_GetHint(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *BitmapComboBox) SetMargins(left int, top int) bool {
+	return cgo_wxTextEntry_SetMargins(o.Ptr(), left, top)
+}
+
+func (o *BitmapComboBox) GetMargins(left unsafe.Pointer, top unsafe.Pointer) {
+	cgo_wxTextEntry_GetMargins(o.Ptr(), left, top)
+}
+
+func (o *BitmapComboBox) AutoComplete(count int, items unsafe.Pointer) bool {
+	return cgo_wxTextEntry_AutoComplete(o.Ptr(), count, items)
+}
+
+func (o *BitmapComboBox) AutoCompleteStrings(items unsafe.Pointer) bool {
+	return cgo_wxTextEntry_AutoCompleteStrings(o.Ptr(), items)
+}
+
+func (o *BitmapComboBox) AutoCompleteFileNames() bool {
+	return cgo_wxTextEntry_AutoCompleteFileNames(o.Ptr())
+}
+
+func (o *BitmapComboBox) AutoCompleteDirectories() bool {
+	return cgo_wxTextEntry_AutoCompleteDirectories(o.Ptr())
+}
+
+func (o *BitmapComboBox) AutoCompleteCompleter(completer unsafe.Pointer) bool {
+	return cgo_wxTextEntry_AutoCompleteCompleter(o.Ptr(), completer)
+}
+
+func (o *BitmapComboBox) SetCompleter(completer unsafe.Pointer) {
+	cgo_wxTextEntry_SetCompleter(o.Ptr(), completer)
+}
+
+func (o *BitmapComboBox) AppendString(item string) {
+	wxItem := NewWxString(item)
+	defer wxItem.Free()
+	cgo_wxItemContainer_AppendString(o.Ptr(), wxItem.Ptr())
+}
+
+func (o *BitmapComboBox) SetClientObject(n uint, clientData *ClientData) {
+	cgo_wxItemContainer_SetClientObject(o.Ptr(), n, clientDataPtr(clientData))
+}
+
+func (o *BitmapComboBox) GetClientObject(n uint) *ClientData {
+	return ClientDataFromPtr(cgo_wxItemContainer_GetClientObject(o.Ptr(), n))
+}
+
+func (o *BitmapComboBox) DetachClientObject(n uint) *ClientData {
+	return ClientDataFromPtr(cgo_wxItemContainer_DetachClientObject(o.Ptr(), n))
+}
+
+func (o *BitmapComboBox) GetClientDataType() int {
+	return cgo_wxItemContainer_GetClientDataType(o.Ptr())
+}
+
+func (o *BitmapComboBox) HasClientObjectData() bool {
+	return cgo_wxItemContainer_HasClientObjectData(o.Ptr())
+}
+
+func (o *BitmapComboBox) HasClientUntypedData() bool {
+	return cgo_wxItemContainer_HasClientUntypedData(o.Ptr())
+}
+
+func (o *BitmapComboBox) GetStrings() *ArrayString {
+	ptr := cgo_wxItemContainer_GetStrings(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayString{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *BitmapComboBox) GetCount() uint {
+	return cgo_wxItemContainer_GetCount(o.Ptr())
+}
+
+func (o *BitmapComboBox) GetString(n uint) string {
+	retPtr := cgo_wxItemContainer_GetString(o.Ptr(), n)
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *BitmapComboBox) SetString(n uint, s string) {
+	wxS := NewWxString(s)
+	defer wxS.Free()
+	cgo_wxItemContainer_SetString(o.Ptr(), n, wxS.Ptr())
+}
+
+func (o *BitmapComboBox) FindString(s string, caseSensitive bool) int {
+	wxS := NewWxString(s)
+	defer wxS.Free()
+	return cgo_wxItemContainer_FindString(o.Ptr(), wxS.Ptr(), caseSensitive)
+}
+
+func (o *BitmapComboBox) SetStringSelection(s string) bool {
+	wxS := NewWxString(s)
+	defer wxS.Free()
+	return cgo_wxItemContainer_SetStringSelection(o.Ptr(), wxS.Ptr())
+}
+
+func (o *BitmapComboBox) Select(n int) {
+	cgo_wxItemContainer_Select(o.Ptr(), n)
+}
+
+func (o *BitmapComboBox) AppendItems(count int, items unsafe.Pointer) int {
+	return cgo_wxItemContainer_AppendItems(o.Ptr(), count, items)
+}
+
+func (o *BitmapComboBox) AppendItemsWithData(count int, items unsafe.Pointer, data unsafe.Pointer) int {
+	return cgo_wxItemContainer_AppendItemsWithData(o.Ptr(), count, items, data)
+}
+
+func (o *BitmapComboBox) AppendItemsWithClientObject(count int, items unsafe.Pointer, clientObjects unsafe.Pointer) int {
+	return cgo_wxItemContainer_AppendItemsWithClientObject(o.Ptr(), count, items, clientObjects)
+}
+
+func (o *BitmapComboBox) InsertItems(count int, items unsafe.Pointer, pos uint) int {
+	return cgo_wxItemContainer_InsertItems(o.Ptr(), count, items, pos)
+}
+
+func (o *BitmapComboBox) InsertStrings(items []string, pos uint) {
+	itemsPtr, releaseItems := wxStringTable(items)
+	defer releaseItems()
+	cgo_wxItemContainer_InsertStrings(o.Ptr(), len(items), itemsPtr, pos)
+}
+
+func (o *BitmapComboBox) Set(count int, items unsafe.Pointer) {
+	cgo_wxItemContainer_Set(o.Ptr(), count, items)
+}
+
+func (o *BitmapComboBox) SetStrings(items []string) {
+	itemsPtr, releaseItems := wxStringTable(items)
+	defer releaseItems()
+	cgo_wxItemContainer_SetStrings(o.Ptr(), len(items), itemsPtr)
+}
+
+func (o *BitmapComboBox) Delete(pos uint) {
+	cgo_wxItemContainer_Delete(o.Ptr(), pos)
+}
+
+func (o *BitmapComboBox) IsSorted() bool {
+	return cgo_wxItemContainer_IsSorted(o.Ptr())
+}
+
+func (o *BitmapComboBox) SetClientData(n uint, clientData unsafe.Pointer) {
+	cgo_wxItemContainer_SetClientData(o.Ptr(), n, clientData)
+}
+
+func (o *BitmapComboBox) GetClientData(n uint) unsafe.Pointer {
+	return cgo_wxItemContainer_GetClientData(o.Ptr(), n)
+}
+
+func (o *BitmapComboBox) HasClientData() bool {
+	return cgo_wxItemContainer_HasClientData(o.Ptr())
 }
 

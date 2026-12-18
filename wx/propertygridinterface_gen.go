@@ -185,8 +185,14 @@ func (o *PropertyGridInterface) RefreshProperty(property unsafe.Pointer) {
 	cgo_wxPropertyGridInterface_RefreshProperty(o.Ptr(), property)
 }
 
-func (o *PropertyGridInterface) GetPropertyValue(id unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxPropertyGridInterface_GetPropertyValue(o.Ptr(), id)
+func (o *PropertyGridInterface) GetPropertyValue(id unsafe.Pointer) *Variant {
+	ptr := cgo_wxPropertyGridInterface_GetPropertyValue(o.Ptr(), id)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Variant{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *PropertyGridInterface) GetPropertyValueAsString(id unsafe.Pointer) string {
@@ -349,10 +355,16 @@ func (o *PropertyGridInterface) ChangePropertyValue(id unsafe.Pointer, value uns
 	return cgo_wxPropertyGridInterface_ChangePropertyValue(o.Ptr(), id, value)
 }
 
-func (o *PropertyGridInterface) GetPropertyAttribute(id unsafe.Pointer, attrName string) unsafe.Pointer {
+func (o *PropertyGridInterface) GetPropertyAttribute(id unsafe.Pointer, attrName string) *Variant {
 	wxAttrName := NewWxString(attrName)
 	defer wxAttrName.Free()
-	return cgo_wxPropertyGridInterface_GetPropertyAttribute(o.Ptr(), id, wxAttrName.Ptr())
+	ptr := cgo_wxPropertyGridInterface_GetPropertyAttribute(o.Ptr(), id, wxAttrName.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Variant{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *PropertyGridInterface) SetPropertyAttribute(id unsafe.Pointer, attrName string, value unsafe.Pointer, flags int) {
@@ -377,10 +389,16 @@ func (o *PropertyGridInterface) SetPropertyValidator(id unsafe.Pointer, validato
 	cgo_wxPropertyGridInterface_SetPropertyValidator(o.Ptr(), id, validator)
 }
 
-func (o *PropertyGridInterface) GetPropertyValues(listname string, baseparent unsafe.Pointer, flags int) unsafe.Pointer {
+func (o *PropertyGridInterface) GetPropertyValues(listname string, baseparent unsafe.Pointer, flags int) *Variant {
 	wxListname := NewWxString(listname)
 	defer wxListname.Free()
-	return cgo_wxPropertyGridInterface_GetPropertyValues(o.Ptr(), wxListname.Ptr(), baseparent, flags)
+	ptr := cgo_wxPropertyGridInterface_GetPropertyValues(o.Ptr(), wxListname.Ptr(), baseparent, flags)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Variant{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *PropertyGridInterface) SetPropertyValues(list unsafe.Pointer, baseparent unsafe.Pointer) {
@@ -399,12 +417,24 @@ func (o *PropertyGridInterface) SetPropertyColoursToDefault(id unsafe.Pointer, f
 	cgo_wxPropertyGridInterface_SetPropertyColoursToDefault(o.Ptr(), id, flags)
 }
 
-func (o *PropertyGridInterface) GetPropertyBackgroundColour(id unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxPropertyGridInterface_GetPropertyBackgroundColour(o.Ptr(), id)
+func (o *PropertyGridInterface) GetPropertyBackgroundColour(id unsafe.Pointer) *Colour {
+	ptr := cgo_wxPropertyGridInterface_GetPropertyBackgroundColour(o.Ptr(), id)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *PropertyGridInterface) GetPropertyTextColour(id unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxPropertyGridInterface_GetPropertyTextColour(o.Ptr(), id)
+func (o *PropertyGridInterface) GetPropertyTextColour(id unsafe.Pointer) *Colour {
+	ptr := cgo_wxPropertyGridInterface_GetPropertyTextColour(o.Ptr(), id)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *PropertyGridInterface) SetPropertyMaxLength(id unsafe.Pointer, maxLen int) bool {
@@ -423,16 +453,34 @@ func (o *PropertyGridInterface) GetPropertyValueAsLongLong(id unsafe.Pointer) in
 	return cgo_wxPropertyGridInterface_GetPropertyValueAsLongLong(o.Ptr(), id)
 }
 
-func (o *PropertyGridInterface) GetPropertyValueAsArrayString(id unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxPropertyGridInterface_GetPropertyValueAsArrayString(o.Ptr(), id)
+func (o *PropertyGridInterface) GetPropertyValueAsArrayString(id unsafe.Pointer) *ArrayString {
+	ptr := cgo_wxPropertyGridInterface_GetPropertyValueAsArrayString(o.Ptr(), id)
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayString{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *PropertyGridInterface) GetPropertyValueAsArrayInt(id unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxPropertyGridInterface_GetPropertyValueAsArrayInt(o.Ptr(), id)
+func (o *PropertyGridInterface) GetPropertyValueAsArrayInt(id unsafe.Pointer) *ArrayInt {
+	ptr := cgo_wxPropertyGridInterface_GetPropertyValueAsArrayInt(o.Ptr(), id)
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayInt{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *PropertyGridInterface) GetPropertyValueAsDateTime(id unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxPropertyGridInterface_GetPropertyValueAsDateTime(o.Ptr(), id)
+func (o *PropertyGridInterface) GetPropertyValueAsDateTime(id unsafe.Pointer) *DateTime {
+	ptr := cgo_wxPropertyGridInterface_GetPropertyValueAsDateTime(o.Ptr(), id)
+	if ptr == nil {
+		return nil
+	}
+	obj := &DateTime{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func PropertyGridInterface_GetEditorByName(name string) unsafe.Pointer {
@@ -451,5 +499,29 @@ func PropertyGridInterface_SetBoolChoices(trueChoice string, falseChoice string)
 	wxFalseChoice := NewWxString(falseChoice)
 	defer wxFalseChoice.Free()
 	cgo_wxPropertyGridInterface_SetBoolChoices(wxTrueChoice.Ptr(), wxFalseChoice.Ptr())
+}
+
+func (o *PropertyGridInterface) GetPropertyByNameSub(name string, subname string) unsafe.Pointer {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	wxSubname := NewWxString(subname)
+	defer wxSubname.Free()
+	return cgo_wxPropertyGridInterface_GetPropertyByNameSub(o.Ptr(), wxName.Ptr(), wxSubname.Ptr())
+}
+
+func (o *PropertyGridInterface) GetPropertyByNameA(name string) unsafe.Pointer {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	return cgo_wxPropertyGridInterface_GetPropertyByNameA(o.Ptr(), wxName.Ptr())
+}
+
+func (o *PropertyGridInterface) GetVIterator(flags int) *PGVIterator {
+	ptr := cgo_wxPropertyGridInterface_GetVIterator(o.Ptr(), flags)
+	if ptr == nil {
+		return nil
+	}
+	obj := &PGVIterator{}
+	obj.SetPtr(ptr)
+	return obj
 }
 

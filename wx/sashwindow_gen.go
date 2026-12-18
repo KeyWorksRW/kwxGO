@@ -96,3 +96,15 @@ func (o *SashWindow) SetSashVisible(edge int, sash bool) {
 	cgo_wxSashWindow_SetSashVisible(o.Ptr(), edge, sash)
 }
 
+func (o *SashWindow) SashHitTest(x int, y int, tolerance int) int {
+	return cgo_wxSashWindow_SashHitTest(o.Ptr(), x, y, tolerance)
+}
+
+func (o *SashWindow) SizeWindows() {
+	cgo_wxSashWindow_SizeWindows(o.Ptr())
+}
+
+func (o *SashWindow) InitColours() {
+	cgo_wxSashWindow_InitColours(o.Ptr())
+}
+

@@ -63,3 +63,18 @@ func (o *ColourData) SetCustomColour(index int, colour unsafe.Pointer) {
 	cgo_wxColourData_SetCustomColour(o.Ptr(), index, colour)
 }
 
+func (o *ColourData) FromString(str string) bool {
+	wxStr := NewWxString(str)
+	defer wxStr.Free()
+	return cgo_wxColourData_FromString(o.Ptr(), wxStr.Ptr())
+}
+
+func (o *ColourData) ToString() string {
+	retPtr := cgo_wxColourData_ToString(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *ColourData) GetChooseAlpha() bool {
+	return cgo_wxColourData_GetChooseAlpha(o.Ptr())
+}
+

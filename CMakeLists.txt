@@ -57,6 +57,16 @@ if ( NOT DEFINED ENV{CI} )
     set( CMAKE_EXPORT_COMPILE_COMMANDS ON )
 endif()
 
+# Use the published prebuilt kwxFFI + wxWidgets bundle instead of fetching and
+# compiling them from source. Set to OFF to build from source, or to the path
+# of an already-extracted bundle to skip the download. No bundle is published
+# for macOS or Linux, so the default is ON only on Windows.
+if( WIN32 )
+    option(KWXFFI_USE_PREBUILT "Use the prebuilt kwxFFI + wxWidgets bundle" ON)
+else()
+    option(KWXFFI_USE_PREBUILT "Use the prebuilt kwxFFI + wxWidgets bundle" OFF)
+endif()
+
 # ###################### ccache support #######################
 find_program( CCACHE_PROGRAM ccache )
 
@@ -90,16 +100,35 @@ include( FetchContent )
 # Suppress verbose FetchContent git output (CMake 3.30+)
 set(FETCHCONTENT_QUIET ON)
 
+#-----------------------------------------------------------------------------
+# Download the prebuilt bundle for this toolchain lane when KWXFFI_USE_PREBUILT
+# is the boolean ON (the default on Windows) rather than a path to an extracted
+# bundle. kwxGO rejects MSVC, so the Windows lane is win-clang; the clang-cl
+# simulation test is kept so the lane matches the publisher's test.
+#-----------------------------------------------------------------------------
+if(KWXFFI_USE_PREBUILT MATCHES "^([Oo][Nn]|[Tt][Rr][Uu][Ee]|[Yy][Ee][Ss]|1)$")
+    if(MSVC OR CMAKE_CXX_SIMULATE_ID STREQUAL "MSVC")
+        set(kwxffi_prebuilt_lane win-msvc)
+    else()
+        set(kwxffi_prebuilt_lane win-clang)
+    endif()
+    message(STATUS "Downloading prebuilt kwxFFI bundle (${kwxffi_prebuilt_lane}) ...")
+    FetchContent_Declare(kwxffi_prebuilt
+        URL https://github.com/KeyWorksRW/kwxFFI/releases/download/kwxffi-${kwxffi_prebuilt_lane}-latest/kwxffi-${kwxffi_prebuilt_lane}-Release.tar.xz
+        DOWNLOAD_NO_PROGRESS TRUE
+    )
+    FetchContent_MakeAvailable(kwxffi_prebuilt)
+    set(KWXFFI_USE_PREBUILT "${kwxffi_prebuilt_SOURCE_DIR}" CACHE PATH
+        "Extracted prebuilt kwxFFI + wxWidgets tree" FORCE)
+endif()
+
 # kwxFFI is built as a STATIC library and linked into kwxGO.a.
 
 message( STATUS "Fetching kwxFFI and wxWidgets (this may take awhile) ..." )
 
 FetchContent_Declare(
     kwxFFI
-    # TEMPORARY: use the local sibling checkout so source changes show up immediately.
-    # Restore the GIT_REPOSITORY line below to fetch from GitHub again.
-    # GIT_REPOSITORY https://github.com/KeyWorksRW/kwxFFI.git
-    SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../kwxFFI
+    GIT_REPOSITORY https://github.com/KeyWorksRW/kwxFFI.git
     GIT_TAG origin/main
     GIT_SHALLOW TRUE
     UPDATE_DISCONNECTED FALSE  # Explicitly enable updates
@@ -147,43 +176,46 @@ add_custom_command(
 add_custom_target( generate_go_bindings ALL DEPENDS ${KWXGEN_STAMP} )
 
 # Define wxWidgets paths (kwxFFI fetches wxWidgets as a subdependency)
-# These match the FetchContent directory structure
-set( WX_SRC_DIR ${CMAKE_BINARY_DIR}/_deps/wxwidgets-src )
-set( WX_BUILD_DIR ${CMAKE_BINARY_DIR}/_deps/wxwidgets-build )
+# These match the FetchContent directory structure, except in prebuilt mode
+# where the bundle shim publishes the extracted wxWidgets tree.
+if( KWXFFI_USE_PREBUILT )
+    set( WX_SRC_DIR ${wxWidgets_SOURCE_DIR} )
+    set( WX_BUILD_DIR ${wxWidgets_BUILD_DIR} )
+else()
+    set( WX_SRC_DIR ${CMAKE_BINARY_DIR}/_deps/wxwidgets-src )
+    set( WX_BUILD_DIR ${CMAKE_BINARY_DIR}/_deps/wxwidgets-build )
+    if( WIN32 )
+        set( WX_LIB_DIR "${WX_BUILD_DIR}/lib/vc_x64_lib" )
+    endif()
+endif()
 message( STATUS "wxWidgets sources: " ${WX_SRC_DIR} )
 message( STATUS "wxWidgets build: " ${WX_BUILD_DIR} )
 
 # ###################### kwxGO Library Target #######################
 
-# kwxGO.a = kwxApp.cpp + go_events.cpp compiled against kwxFFI and wxWidgets headers.
+# kwxGO.a = go_events.cpp compiled against kwxFFI and wxWidgets headers.
 # CGo links against kwxGO.a, kwxFFI.a, and wxWidgets .a libs at Go build time.
-# kwxApp.cpp is kwxGO's own copy (originally from kwxFFI/examples/CApp), so we
-# can modify it freely for Go-specific needs.
+# The kwxApp_* bridge lives in kwxFFI (include/kwxapp_host.h), so kwxGO carries
+# no application-lifecycle copy of its own.
 add_library( kwxGO STATIC
-    src/kwxApp.cpp
     src/go_events.cpp
 )
-
-# No dllexport decorations needed for a static library.
-target_compile_definitions( kwxGO PRIVATE KWXAPP_EXPORTS )
 
 # Declare link dependencies so CMake propagates them to dependents.
 target_link_libraries( kwxGO PRIVATE kwxFFI )
 
-# kwxApp.h is in src/ alongside kwxApp.cpp (uses #include "kwxApp.h")
 # kwx_wrapper.h is in the kwxFFI include directory (needed by go_events.cpp)
 target_include_directories( kwxGO PRIVATE
-    ${PROJECT_SOURCE_DIR}/src
     ${kwxFFI_SOURCE_DIR}/include
 )
 
-# Include wxWidgets headers for kwxApp.cpp
+# Include wxWidgets headers for go_events.cpp (it includes <wx/wx.h>)
 target_include_directories( kwxGO PRIVATE
     ${WX_SRC_DIR}/include
 )
 if( WIN32 )
     target_include_directories( kwxGO PRIVATE
-        ${WX_BUILD_DIR}/lib/vc_x64_lib/mswu
+        ${WX_LIB_DIR}/mswu
     )
 elseif( APPLE )
     target_include_directories( kwxGO PRIVATE
@@ -240,6 +272,50 @@ if(TARGET kwxGO AND TARGET kwxFFI)
     )
 endif()
 
+# ###################### Packaging: Consumer Bundle #######################
+#
+# `kwxbundle` stages the release bundle documented in docs/release-layout.md
+# (wx/, kwxFFI/include/, lib/Release/libkwxall.a, go.mod, kwxgo-bundle.json)
+# and writes bin/Release/kwxgo-<lane>.tar.gz plus a .sha256 sidecar. The kwxgo
+# CLI consumes that archive; the GitHub release workflow uploads it.
+#
+# Like kwxall, this is NOT part of ALL: packagers request it explicitly.
+#
+# Lane ids follow docs/release-layout.md. Windows rejects MSVC, so the only
+# Windows lanes are the MinGW-targeted clang and GCC toolchains.
+if(TARGET kwxGO AND TARGET kwxFFI)
+    if(WIN32)
+        if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+            set(_kwxbundle_lane windows-amd64-clang-mingw)
+        else()
+            set(_kwxbundle_lane windows-amd64-gcc-mingw)
+        endif()
+    elseif(APPLE)
+        set(_kwxbundle_lane darwin-arm64-clang)
+    else()
+        set(_kwxbundle_lane linux-amd64-gcc)
+    endif()
+
+    set(_kwxbundle_archive ${PROJECT_SOURCE_DIR}/bin/Release/kwxgo-${_kwxbundle_lane}.tar.gz)
+
+    add_custom_target(kwxbundle
+        COMMAND ${CMAKE_COMMAND}
+            "-DSTAGE_DIR=${CMAKE_BINARY_DIR}/bundle-stage"
+            "-DARCHIVE=${_kwxbundle_archive}"
+            "-DLANE=${_kwxbundle_lane}"
+            "-DVERSION=${PROJECT_VERSION}"
+            "-DWX_SOURCE_DIR=${PROJECT_SOURCE_DIR}/wx"
+            "-DKWXFFI_INCLUDE_DIR=${kwxFFI_SOURCE_DIR}/include"
+            "-DWXALL_ARCHIVE=${PROJECT_SOURCE_DIR}/lib/$<CONFIG>/libkwxall.a"
+            "-DGOMOD=${PROJECT_SOURCE_DIR}/go.mod"
+            -P ${PROJECT_SOURCE_DIR}/cmake/MakeBundle.cmake
+        DEPENDS kwxall generate_go_bindings
+        WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
+        COMMENT "Packaging consumer bundle (${_kwxbundle_lane})"
+        VERBATIM
+    )
+endif()
+
 go_example(minimal)
 go_example(demo)
 
@@ -256,7 +332,7 @@ go_program(samples/calendar calendar bin/Release/calendar)
 message( STATUS "" )
 message( STATUS "kwxGO CMake Configuration:" )
 message( STATUS "  Library output:        ${PROJECT_SOURCE_DIR}/lib/$<CONFIG>" )
-message( STATUS "    - kwxGO.a (static: kwxApp + transitive kwxFFI/wxWidgets)" )
+message( STATUS "    - kwxGO.a (static: go_events + transitive kwxFFI/wxWidgets)" )
 message( STATUS "    - kwxall.a (packaging only, target 'kwxall', not part of ALL)" )
 message( STATUS "  kwxFFI sources:        ${kwxFFI_SOURCE_DIR}" )
 message( STATUS "  wxWidgets sources:     ${WX_SRC_DIR}" )

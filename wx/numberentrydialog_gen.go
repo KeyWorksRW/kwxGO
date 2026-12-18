@@ -42,6 +42,7 @@ func (o *NumberEntryDialog) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_wxNumberEntryDialog_Delete(o.Ptr())
 }
 

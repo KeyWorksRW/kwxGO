@@ -59,3 +59,11 @@ func (o *GridTableMessage) SetCommandInt2(command_int2 int) {
 	cgo_wxGridTableMessage_SetCommandInt2(o.Ptr(), command_int2)
 }
 
+func (o *GridTableMessage) GetId() int {
+	return cgo_wxGridTableMessage_GetId(o.Ptr())
+}
+
+func (o *GridTableMessage) SetId(id int) {
+	cgo_wxGridTableMessage_SetId(o.Ptr(), id)
+}
+

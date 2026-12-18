@@ -28,8 +28,14 @@ func NewRearrangeCtrl(parent unsafe.Pointer, id int, x int, y int, width int, he
 	return obj
 }
 
-func (o *RearrangeCtrl) GetCurrentOrder() unsafe.Pointer {
-	return cgo_wxRearrangeCtrl_GetCurrentOrder(o.Ptr())
+func (o *RearrangeCtrl) GetCurrentOrder() *ArrayInt {
+	ptr := cgo_wxRearrangeCtrl_GetCurrentOrder(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayInt{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *RearrangeCtrl) GetList() unsafe.Pointer {

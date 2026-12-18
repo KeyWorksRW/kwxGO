@@ -55,3 +55,11 @@ func NewEnumPropertyWithChoices(label string, name string, choices unsafe.Pointe
 	return obj
 }
 
+func (o *EnumProperty) GetIndexForValue(value int) int {
+	return cgo_wxEnumProperty_GetIndexForValue(o.Ptr(), value)
+}
+
+func (o *EnumProperty) GetItemCount() int {
+	return cgo_wxEnumProperty_GetItemCount(o.Ptr())
+}
+

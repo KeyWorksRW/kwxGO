@@ -32,7 +32,16 @@ func (o *KwxApp) Delete() {
 	if o.Borrowed() {
 		return
 	}
+	releaseEventBindings(o.Ptr())
 	cgo_kwxApp_Delete(o.Ptr())
+}
+
+func (o *KwxApp) SetOnOnInit(pFunction unsafe.Pointer) {
+	cgo_kwxApp_SetOnOnInit(o.Ptr(), pFunction)
+}
+
+func (o *KwxApp) SetOnOnRun(pFunction unsafe.Pointer) {
+	cgo_kwxApp_SetOnOnRun(o.Ptr(), pFunction)
 }
 
 func (o *KwxApp) SetOnOnCmdLineParsed(pFunction unsafe.Pointer) {

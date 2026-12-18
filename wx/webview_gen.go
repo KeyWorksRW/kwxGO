@@ -22,12 +22,70 @@ func (o *WebView) RegisterHandler(handler unsafe.Pointer) {
 	cgo_wxWebView_RegisterHandler(o.Ptr(), handler)
 }
 
-func WebView_New(parent unsafe.Pointer, id int, url string, x int, y int, width int, height int, backend string, style int) unsafe.Pointer {
+func WebView_GetBackendVersionInfo(backend string, context int) *VersionInfo {
+	wxBackend := NewWxString(backend)
+	defer wxBackend.Free()
+	ptr := cgo_wxWebView_GetBackendVersionInfo(wxBackend.Ptr(), context)
+	if ptr == nil {
+		return nil
+	}
+	obj := &VersionInfo{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *WebView) GetBackwardHistory() *KwxWebViewHistory {
+	ptr := cgo_wxWebView_GetBackwardHistory(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &KwxWebViewHistory{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *WebView) GetForwardHistory() *KwxWebViewHistory {
+	ptr := cgo_wxWebView_GetForwardHistory(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &KwxWebViewHistory{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *WebView) LoadHistoryItem(item unsafe.Pointer) {
+	cgo_wxWebView_LoadHistoryItem(o.Ptr(), item)
+}
+
+func (o *WebView) EnableBrowserAcceleratorKeys(enable bool) {
+	cgo_wxWebView_EnableBrowserAcceleratorKeys(o.Ptr(), enable)
+}
+
+func (o *WebView) PrintToPDF(filePath string) bool {
+	wxFilePath := NewWxString(filePath)
+	defer wxFilePath.Free()
+	return cgo_wxWebView_PrintToPDF(o.Ptr(), wxFilePath.Ptr())
+}
+
+func (o *WebView) RunScriptAsync(javascript string) {
+	wxJavascript := NewWxString(javascript)
+	defer wxJavascript.Free()
+	cgo_wxWebView_RunScriptAsync(o.Ptr(), wxJavascript.Ptr())
+}
+
+func NewWebView(parent unsafe.Pointer, id int, url string, x int, y int, width int, height int, backend string, style int) *WebView {
 	wxUrl := NewWxString(url)
 	defer wxUrl.Free()
 	wxBackend := NewWxString(backend)
 	defer wxBackend.Free()
-	return cgo_wxWebView_New(parent, id, wxUrl.Ptr(), x, y, width, height, wxBackend.Ptr(), style)
+	ptr := cgo_wxWebView_New(parent, id, wxUrl.Ptr(), x, y, width, height, wxBackend.Ptr(), style)
+	if ptr == nil {
+		return nil
+	}
+	obj := &WebView{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *WebView) AddScriptMessageHandler(name string) bool {
@@ -79,10 +137,16 @@ func (o *WebView) GetUserAgent() string {
 	return WxStringToGoAndFree(retPtr)
 }
 
-func WebView_NewConfiguration(backend string) unsafe.Pointer {
+func WebView_NewConfiguration(backend string) *WebViewConfiguration {
 	wxBackend := NewWxString(backend)
 	defer wxBackend.Free()
-	return cgo_wxWebView_NewConfiguration(wxBackend.Ptr())
+	ptr := cgo_wxWebView_NewConfiguration(wxBackend.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &WebViewConfiguration{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *WebView) Redo() {
@@ -287,5 +351,15 @@ func (o *WebView) SetEditable(enable bool) {
 
 func (o *WebView) IsEditable() bool {
 	return cgo_wxWebView_IsEditable(o.Ptr())
+}
+
+func (o *WebView) RemoveAllUserScripts() {
+	cgo_wxWebView_RemoveAllUserScripts(o.Ptr())
+}
+
+func (o *WebView) RemoveScriptMessageHandler(name string) bool {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	return cgo_wxWebView_RemoveScriptMessageHandler(o.Ptr(), wxName.Ptr())
 }
 

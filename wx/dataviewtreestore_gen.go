@@ -35,40 +35,40 @@ func (o *DataViewTreeStore) Delete() {
 	cgo_wxDataViewTreeStore_Delete(o.Ptr())
 }
 
-func (o *DataViewTreeStore) AppendContainer(parent unsafe.Pointer, text string, icon unsafe.Pointer, expanded unsafe.Pointer, data unsafe.Pointer, result unsafe.Pointer) {
+func (o *DataViewTreeStore) AppendContainer(parent unsafe.Pointer, text string, icon unsafe.Pointer, expanded unsafe.Pointer, data *ClientData, result unsafe.Pointer) {
 	wxText := NewWxString(text)
 	defer wxText.Free()
-	cgo_wxDataViewTreeStore_AppendContainer(o.Ptr(), parent, wxText.Ptr(), icon, expanded, data, result)
+	cgo_wxDataViewTreeStore_AppendContainer(o.Ptr(), parent, wxText.Ptr(), icon, expanded, clientDataPtr(data), result)
 }
 
-func (o *DataViewTreeStore) AppendItem(parent unsafe.Pointer, text string, icon unsafe.Pointer, data unsafe.Pointer, result unsafe.Pointer) {
+func (o *DataViewTreeStore) AppendItem(parent unsafe.Pointer, text string, icon unsafe.Pointer, data *ClientData, result unsafe.Pointer) {
 	wxText := NewWxString(text)
 	defer wxText.Free()
-	cgo_wxDataViewTreeStore_AppendItem(o.Ptr(), parent, wxText.Ptr(), icon, data, result)
+	cgo_wxDataViewTreeStore_AppendItem(o.Ptr(), parent, wxText.Ptr(), icon, clientDataPtr(data), result)
 }
 
-func (o *DataViewTreeStore) PrependContainer(parent unsafe.Pointer, text string, icon unsafe.Pointer, expanded unsafe.Pointer, data unsafe.Pointer, result unsafe.Pointer) {
+func (o *DataViewTreeStore) PrependContainer(parent unsafe.Pointer, text string, icon unsafe.Pointer, expanded unsafe.Pointer, data *ClientData, result unsafe.Pointer) {
 	wxText := NewWxString(text)
 	defer wxText.Free()
-	cgo_wxDataViewTreeStore_PrependContainer(o.Ptr(), parent, wxText.Ptr(), icon, expanded, data, result)
+	cgo_wxDataViewTreeStore_PrependContainer(o.Ptr(), parent, wxText.Ptr(), icon, expanded, clientDataPtr(data), result)
 }
 
-func (o *DataViewTreeStore) PrependItem(parent unsafe.Pointer, text string, icon unsafe.Pointer, data unsafe.Pointer, result unsafe.Pointer) {
+func (o *DataViewTreeStore) PrependItem(parent unsafe.Pointer, text string, icon unsafe.Pointer, data *ClientData, result unsafe.Pointer) {
 	wxText := NewWxString(text)
 	defer wxText.Free()
-	cgo_wxDataViewTreeStore_PrependItem(o.Ptr(), parent, wxText.Ptr(), icon, data, result)
+	cgo_wxDataViewTreeStore_PrependItem(o.Ptr(), parent, wxText.Ptr(), icon, clientDataPtr(data), result)
 }
 
-func (o *DataViewTreeStore) InsertContainer(parent unsafe.Pointer, previous unsafe.Pointer, text string, icon unsafe.Pointer, expanded unsafe.Pointer, data unsafe.Pointer, result unsafe.Pointer) {
+func (o *DataViewTreeStore) InsertContainer(parent unsafe.Pointer, previous unsafe.Pointer, text string, icon unsafe.Pointer, expanded unsafe.Pointer, data *ClientData, result unsafe.Pointer) {
 	wxText := NewWxString(text)
 	defer wxText.Free()
-	cgo_wxDataViewTreeStore_InsertContainer(o.Ptr(), parent, previous, wxText.Ptr(), icon, expanded, data, result)
+	cgo_wxDataViewTreeStore_InsertContainer(o.Ptr(), parent, previous, wxText.Ptr(), icon, expanded, clientDataPtr(data), result)
 }
 
-func (o *DataViewTreeStore) InsertItem(parent unsafe.Pointer, previous unsafe.Pointer, text string, icon unsafe.Pointer, data unsafe.Pointer, result unsafe.Pointer) {
+func (o *DataViewTreeStore) InsertItem(parent unsafe.Pointer, previous unsafe.Pointer, text string, icon unsafe.Pointer, data *ClientData, result unsafe.Pointer) {
 	wxText := NewWxString(text)
 	defer wxText.Free()
-	cgo_wxDataViewTreeStore_InsertItem(o.Ptr(), parent, previous, wxText.Ptr(), icon, data, result)
+	cgo_wxDataViewTreeStore_InsertItem(o.Ptr(), parent, previous, wxText.Ptr(), icon, clientDataPtr(data), result)
 }
 
 func (o *DataViewTreeStore) GetNthChild(parent unsafe.Pointer, pos uint, result unsafe.Pointer) {
@@ -94,24 +94,36 @@ func (o *DataViewTreeStore) SetItemIcon(item unsafe.Pointer, icon unsafe.Pointer
 	cgo_wxDataViewTreeStore_SetItemIcon(o.Ptr(), item, icon)
 }
 
-func (o *DataViewTreeStore) GetItemIcon(item unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxDataViewTreeStore_GetItemIcon(o.Ptr(), item)
+func (o *DataViewTreeStore) GetItemIcon(item unsafe.Pointer) *Icon {
+	ptr := cgo_wxDataViewTreeStore_GetItemIcon(o.Ptr(), item)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Icon{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *DataViewTreeStore) SetItemExpandedIcon(item unsafe.Pointer, icon unsafe.Pointer) {
 	cgo_wxDataViewTreeStore_SetItemExpandedIcon(o.Ptr(), item, icon)
 }
 
-func (o *DataViewTreeStore) GetItemExpandedIcon(item unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxDataViewTreeStore_GetItemExpandedIcon(o.Ptr(), item)
+func (o *DataViewTreeStore) GetItemExpandedIcon(item unsafe.Pointer) *Icon {
+	ptr := cgo_wxDataViewTreeStore_GetItemExpandedIcon(o.Ptr(), item)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Icon{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *DataViewTreeStore) SetItemData(item unsafe.Pointer, data unsafe.Pointer) {
-	cgo_wxDataViewTreeStore_SetItemData(o.Ptr(), item, data)
+func (o *DataViewTreeStore) SetItemData(item unsafe.Pointer, data *ClientData) {
+	cgo_wxDataViewTreeStore_SetItemData(o.Ptr(), item, clientDataPtr(data))
 }
 
-func (o *DataViewTreeStore) GetItemData(item unsafe.Pointer) unsafe.Pointer {
-	return cgo_wxDataViewTreeStore_GetItemData(o.Ptr(), item)
+func (o *DataViewTreeStore) GetItemData(item unsafe.Pointer) *ClientData {
+	return ClientDataFromPtr(cgo_wxDataViewTreeStore_GetItemData(o.Ptr(), item))
 }
 
 func (o *DataViewTreeStore) DeleteItem(item unsafe.Pointer) {

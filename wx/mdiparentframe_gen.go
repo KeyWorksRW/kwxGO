@@ -70,3 +70,12 @@ func (o *MDIParentFrame) Tile(orient int) {
 	cgo_wxMDIParentFrame_Tile(o.Ptr(), orient)
 }
 
+func (o *MDIParentFrame) MSWGetCurrentWindowMenuLabel() string {
+	retPtr := cgo_wxMDIParentFrame_MSWGetCurrentWindowMenuLabel(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func MDIParentFrame_IsTDI() bool {
+	return cgo_wxMDIParentFrame_IsTDI()
+}
+

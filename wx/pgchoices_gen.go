@@ -98,3 +98,17 @@ func (o *PGChoices) Copy() unsafe.Pointer {
 	return cgo_wxPGChoices_Copy(o.Ptr())
 }
 
+func (o *PGChoices) GetId() unsafe.Pointer {
+	return cgo_wxPGChoices_GetId(o.Ptr())
+}
+
+func (o *PGChoices) GetLabels() *ArrayString {
+	ptr := cgo_wxPGChoices_GetLabels(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &ArrayString{}
+	obj.SetPtr(ptr)
+	return obj
+}
+

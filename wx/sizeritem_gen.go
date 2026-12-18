@@ -18,6 +18,37 @@ func SizerItemFromPtr(ptr unsafe.Pointer) *SizerItem {
 	return obj
 }
 
+func (o *SizerItem) DetachWindow() {
+	cgo_wxSizerItem_DetachWindow(o.Ptr())
+}
+
+func (o *SizerItem) GetId() int {
+	return cgo_wxSizerItem_GetId(o.Ptr())
+}
+
+func (o *SizerItem) SetId(id int) {
+	cgo_wxSizerItem_SetId(o.Ptr(), id)
+}
+
+func (o *SizerItem) GetMaxSize() Size {
+	retPtr := cgo_wxSizerItem_GetMaxSize(o.Ptr())
+	return sizeFromPtr(retPtr)
+}
+
+func (o *SizerItem) GetMaxSizeWithBorder() Size {
+	retPtr := cgo_wxSizerItem_GetMaxSizeWithBorder(o.Ptr())
+	return sizeFromPtr(retPtr)
+}
+
+func (o *SizerItem) GetMinSizeWithBorder() Size {
+	retPtr := cgo_wxSizerItem_GetMinSizeWithBorder(o.Ptr())
+	return sizeFromPtr(retPtr)
+}
+
+func (o *SizerItem) InformFirstDirection(direction int, size int, availableOtherDir int) bool {
+	return cgo_wxSizerItem_InformFirstDirection(o.Ptr(), direction, size, availableOtherDir)
+}
+
 func (o *SizerItem) CalcMin() Size {
 	retPtr := cgo_wxSizerItem_CalcMin(o.Ptr())
 	return sizeFromPtr(retPtr)

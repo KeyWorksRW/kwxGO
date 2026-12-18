@@ -42,3 +42,8 @@ func (o *DataViewTextRenderer) EnableMarkup(enable bool) {
 	cgo_wxDataViewTextRenderer_EnableMarkup(o.Ptr(), enable)
 }
 
+func DataViewTextRenderer_GetDefaultType() string {
+	retPtr := cgo_wxDataViewTextRenderer_GetDefaultType()
+	return CStringToGoAndFree(retPtr)
+}
+

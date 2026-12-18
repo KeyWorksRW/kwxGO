@@ -42,6 +42,30 @@ func NewStringTokenizerFor(str string, delimiters string, mode int) *StringToken
 	return obj
 }
 
+func NewStringTokenizerFromTokenizer(src unsafe.Pointer) *StringTokenizer {
+	ptr := cgo_wxStringTokenizer_CreateFromTokenizer(src)
+	if ptr == nil {
+		return nil
+	}
+	obj := &StringTokenizer{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func NewStringTokenizerRetDelims(to_tokenize string, delims string, ret_delim bool) *StringTokenizer {
+	wxTo_tokenize := NewWxString(to_tokenize)
+	defer wxTo_tokenize.Free()
+	wxDelims := NewWxString(delims)
+	defer wxDelims.Free()
+	ptr := cgo_wxStringTokenizer_CreateRetDelims(wxTo_tokenize.Ptr(), wxDelims.Ptr(), ret_delim)
+	if ptr == nil {
+		return nil
+	}
+	obj := &StringTokenizer{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
 func (o *StringTokenizer) Delete() {
 	if o.Borrowed() {
 		return
@@ -74,6 +98,15 @@ func (o *StringTokenizer) HasMoreTokens() bool {
 func (o *StringTokenizer) GetNextToken() string {
 	retPtr := cgo_wxStringTokenizer_GetNextToken(o.Ptr())
 	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *StringTokenizer) NextToken() string {
+	retPtr := cgo_wxStringTokenizer_NextToken(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *StringTokenizer) UnShare() {
+	cgo_wxStringTokenizer_UnShare(o.Ptr())
 }
 
 func (o *StringTokenizer) GetLastDelimiter() byte {

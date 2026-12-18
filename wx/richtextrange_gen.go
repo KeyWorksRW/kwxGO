@@ -18,6 +18,73 @@ func RichTextRangeFromPtr(ptr unsafe.Pointer) *RichTextRange {
 	return obj
 }
 
+func NewRichTextRange() *RichTextRange {
+	ptr := cgo_wxRichTextRange_Create()
+	if ptr == nil {
+		return nil
+	}
+	obj := &RichTextRange{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func NewRichTextRangeRange(start int, end int) *RichTextRange {
+	ptr := cgo_wxRichTextRange_CreateRange(start, end)
+	if ptr == nil {
+		return nil
+	}
+	obj := &RichTextRange{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *RichTextRange) Delete() {
+	if o.Borrowed() {
+		return
+	}
+	cgo_wxRichTextRange_Delete(o.Ptr())
+}
+
+func (o *RichTextRange) Contains(pos int) bool {
+	return cgo_wxRichTextRange_Contains(o.Ptr(), pos)
+}
+
+func (o *RichTextRange) FromInternal() *RichTextRange {
+	ptr := cgo_wxRichTextRange_FromInternal(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &RichTextRange{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *RichTextRange) SetEnd(end int) {
+	cgo_wxRichTextRange_SetEnd(o.Ptr(), end)
+}
+
+func (o *RichTextRange) SetRange(start int, end int) {
+	cgo_wxRichTextRange_SetRange(o.Ptr(), start, end)
+}
+
+func (o *RichTextRange) SetStart(start int) {
+	cgo_wxRichTextRange_SetStart(o.Ptr(), start)
+}
+
+func (o *RichTextRange) Swap() {
+	cgo_wxRichTextRange_Swap(o.Ptr())
+}
+
+func (o *RichTextRange) ToInternal() *RichTextRange {
+	ptr := cgo_wxRichTextRange_ToInternal(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &RichTextRange{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
 func (o *RichTextRange) GetStart() int {
 	return cgo_wxRichTextRange_GetStart(o.Ptr())
 }

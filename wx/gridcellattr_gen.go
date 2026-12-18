@@ -18,6 +18,68 @@ func GridCellAttrFromPtr(ptr unsafe.Pointer) *GridCellAttr {
 	return obj
 }
 
+func (o *GridCellAttr) CanOverflow() bool {
+	return cgo_wxGridCellAttr_CanOverflow(o.Ptr())
+}
+
+func (o *GridCellAttr) GetClientData() unsafe.Pointer {
+	return cgo_wxGridCellAttr_GetClientData(o.Ptr())
+}
+
+func (o *GridCellAttr) GetClientObject() *ClientData {
+	return ClientDataFromPtr(cgo_wxGridCellAttr_GetClientObject(o.Ptr()))
+}
+
+func (o *GridCellAttr) GetFitMode() *GridFitMode {
+	ptr := cgo_wxGridCellAttr_GetFitMode(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &GridFitMode{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *GridCellAttr) GetKind() int {
+	return cgo_wxGridCellAttr_GetKind(o.Ptr())
+}
+
+func (o *GridCellAttr) GetNonDefaultAlignment(hAlign unsafe.Pointer, vAlign unsafe.Pointer) {
+	cgo_wxGridCellAttr_GetNonDefaultAlignment(o.Ptr(), hAlign, vAlign)
+}
+
+func (o *GridCellAttr) GetOverflow() bool {
+	return cgo_wxGridCellAttr_GetOverflow(o.Ptr())
+}
+
+func (o *GridCellAttr) GetRefCount() int {
+	return cgo_wxGridCellAttr_GetRefCount(o.Ptr())
+}
+
+func (o *GridCellAttr) GetSize(numRows unsafe.Pointer, numCols unsafe.Pointer) {
+	cgo_wxGridCellAttr_GetSize(o.Ptr(), numRows, numCols)
+}
+
+func (o *GridCellAttr) HasOverflowMode() bool {
+	return cgo_wxGridCellAttr_HasOverflowMode(o.Ptr())
+}
+
+func (o *GridCellAttr) HasReadWriteMode() bool {
+	return cgo_wxGridCellAttr_HasReadWriteMode(o.Ptr())
+}
+
+func (o *GridCellAttr) HasSize() bool {
+	return cgo_wxGridCellAttr_HasSize(o.Ptr())
+}
+
+func (o *GridCellAttr) SetOverflow(allow bool) {
+	cgo_wxGridCellAttr_SetOverflow(o.Ptr(), allow)
+}
+
+func (o *GridCellAttr) SetSize(numRows int, numCols int) {
+	cgo_wxGridCellAttr_SetSize(o.Ptr(), numRows, numCols)
+}
+
 func GridCellAttr_Ctor() unsafe.Pointer {
 	return cgo_wxGridCellAttr_Ctor()
 }

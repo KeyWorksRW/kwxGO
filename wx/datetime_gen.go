@@ -413,7 +413,7 @@ func (o *DateTime) Now() {
 	cgo_wxDateTime_Now(o.Ptr())
 }
 
-func (o *DateTime) ParseDate(date unsafe.Pointer) unsafe.Pointer {
+func (o *DateTime) ParseDate(date string) unsafe.Pointer {
 	return cgo_wxDateTime_ParseDate(o.Ptr(), date)
 }
 
@@ -533,5 +533,51 @@ func (o *DateTime) UNow() {
 
 func DateTime_wxDateTime(hi_long int, lo_long int) unsafe.Pointer {
 	return cgo_wxDateTime_wxDateTime(hi_long, lo_long)
+}
+
+func (o *DateTime) GetJDN() float64 {
+	return cgo_wxDateTime_GetJDN(o.Ptr())
+}
+
+func (o *DateTime) GetMJD() float64 {
+	return cgo_wxDateTime_GetMJD(o.Ptr())
+}
+
+func (o *DateTime) ParseDateStr(date string) string {
+	retPtr := cgo_wxDateTime_ParseDateStr(o.Ptr(), date)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *DateTime) ParseDateTimeStr(datetime string) string {
+	retPtr := cgo_wxDateTime_ParseDateTimeStr(o.Ptr(), datetime)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *DateTime) ParseRfc822DateStr(date string) string {
+	retPtr := cgo_wxDateTime_ParseRfc822DateStr(o.Ptr(), date)
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *DateTime) ParseTimeStr(time string) string {
+	retPtr := cgo_wxDateTime_ParseTimeStr(o.Ptr(), time)
+	return CStringToGoAndFree(retPtr)
+}
+
+func DateTime_GetAmPmStrings(am_string string, pm_string string) {
+	wxAm_string := NewWxString(am_string)
+	defer wxAm_string.Free()
+	wxPm_string := NewWxString(pm_string)
+	defer wxPm_string.Free()
+	cgo_wxDateTime_GetAmPmStrings(wxAm_string.Ptr(), wxPm_string.Ptr())
+}
+
+func DateTime_SetToWeekOfYear(year int, num_week uint16, weekday int) *DateTime {
+	ptr := cgo_wxDateTime_SetToWeekOfYear(year, num_week, weekday)
+	if ptr == nil {
+		return nil
+	}
+	obj := &DateTime{}
+	obj.SetPtr(ptr)
+	return obj
 }
 

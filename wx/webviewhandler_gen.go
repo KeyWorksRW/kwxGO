@@ -48,3 +48,25 @@ func (o *WebViewHandler) GetName() string {
 	return WxStringToGoAndFree(retPtr)
 }
 
+func (o *WebViewHandler) GetSecurityURL() string {
+	retPtr := cgo_wxWebViewHandler_GetSecurityURL(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *WebViewHandler) GetVirtualHost() string {
+	retPtr := cgo_wxWebViewHandler_GetVirtualHost(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *WebViewHandler) SetSecurityURL(url string) {
+	wxUrl := NewWxString(url)
+	defer wxUrl.Free()
+	cgo_wxWebViewHandler_SetSecurityURL(o.Ptr(), wxUrl.Ptr())
+}
+
+func (o *WebViewHandler) SetVirtualHost(host string) {
+	wxHost := NewWxString(host)
+	defer wxHost.Free()
+	cgo_wxWebViewHandler_SetVirtualHost(o.Ptr(), wxHost.Ptr())
+}
+

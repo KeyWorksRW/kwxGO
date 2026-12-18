@@ -18,6 +18,16 @@ func BitmapBundleFromPtr(ptr unsafe.Pointer) *BitmapBundle {
 	return obj
 }
 
+func BitmapBundle_FromSVG(data string, width int, height int) *BitmapBundle {
+	ptr := cgo_wxBitmapBundle_FromSVG(data, width, height)
+	if ptr == nil {
+		return nil
+	}
+	obj := &BitmapBundle{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
 func (o *BitmapBundle) Delete() {
 	if o.Borrowed() {
 		return
@@ -126,5 +136,60 @@ func BitmapBundle_FromSVGFile(file string, width int, height int) *BitmapBundle 
 	obj := &BitmapBundle{}
 	obj.SetPtr(ptr)
 	return obj
+}
+
+func (o *BitmapBundle) Clear() {
+	cgo_wxBitmapBundle_Clear(o.Ptr())
+}
+
+func BitmapBundle_FromFiles(fullpathname string) *BitmapBundle {
+	wxFullpathname := NewWxString(fullpathname)
+	defer wxFullpathname.Free()
+	ptr := cgo_wxBitmapBundle_FromFiles(wxFullpathname.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &BitmapBundle{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func BitmapBundle_FromFilesPath(path string, filename string, extension string) *BitmapBundle {
+	wxPath := NewWxString(path)
+	defer wxPath.Free()
+	wxFilename := NewWxString(filename)
+	defer wxFilename.Free()
+	wxExtension := NewWxString(extension)
+	defer wxExtension.Free()
+	ptr := cgo_wxBitmapBundle_FromFilesPath(wxPath.Ptr(), wxFilename.Ptr(), wxExtension.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &BitmapBundle{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *BitmapBundle) GetImpl() unsafe.Pointer {
+	return cgo_wxBitmapBundle_GetImpl(o.Ptr())
+}
+
+func (o *BitmapBundle) GetPreferredBitmapSizeAtScale(scale float64) Size {
+	retPtr := cgo_wxBitmapBundle_GetPreferredBitmapSizeAtScale(o.Ptr(), scale)
+	return sizeFromPtr(retPtr)
+}
+
+func (o *BitmapBundle) MakeDisabled() *BitmapBundle {
+	ptr := cgo_wxBitmapBundle_MakeDisabled(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &BitmapBundle{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func BitmapBundle_FromImplFactory(callbacks unsafe.Pointer, userData unsafe.Pointer) unsafe.Pointer {
+	return cgo_wxBitmapBundle_FromImplFactory(callbacks, userData)
 }
 

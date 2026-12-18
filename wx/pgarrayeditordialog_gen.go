@@ -26,8 +26,14 @@ func (o *PGArrayEditorDialog) Init() {
 	cgo_wxPGArrayEditorDialog_Init(o.Ptr())
 }
 
-func (o *PGArrayEditorDialog) GetDialogValue() unsafe.Pointer {
-	return cgo_wxPGArrayEditorDialog_GetDialogValue(o.Ptr())
+func (o *PGArrayEditorDialog) GetDialogValue() *Variant {
+	ptr := cgo_wxPGArrayEditorDialog_GetDialogValue(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &Variant{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *PGArrayEditorDialog) EnableCustomNewAction() {

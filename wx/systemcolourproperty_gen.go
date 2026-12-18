@@ -39,15 +39,36 @@ func (o *SystemColourProperty) Delete() {
 	cgo_wxSystemColourProperty_Delete(o.Ptr())
 }
 
-func (o *SystemColourProperty) GetVal() unsafe.Pointer {
-	return cgo_wxSystemColourProperty_GetVal(o.Ptr())
+func (o *SystemColourProperty) GetVal() *ColourPropertyValue {
+	ptr := cgo_wxSystemColourProperty_GetVal(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &ColourPropertyValue{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
-func (o *SystemColourProperty) GetColour(index int) unsafe.Pointer {
-	return cgo_wxSystemColourProperty_GetColour(o.Ptr(), index)
+func (o *SystemColourProperty) GetColour(index int) *Colour {
+	ptr := cgo_wxSystemColourProperty_GetColour(o.Ptr(), index)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Colour{}
+	obj.SetPtr(ptr)
+	return obj
 }
 
 func (o *SystemColourProperty) ColToInd(colour unsafe.Pointer) int {
 	return cgo_wxSystemColourProperty_ColToInd(o.Ptr(), colour)
+}
+
+func (o *SystemColourProperty) ColourToString(colour unsafe.Pointer, index int, flags int) string {
+	retPtr := cgo_wxSystemColourProperty_ColourToString(o.Ptr(), colour, index, flags)
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *SystemColourProperty) GetCustomColourIndex() int {
+	return cgo_wxSystemColourProperty_GetCustomColourIndex(o.Ptr())
 }
 

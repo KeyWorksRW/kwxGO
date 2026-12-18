@@ -28,3 +28,8 @@ func NewDataViewChoiceByIndexRenderer(choices unsafe.Pointer, mode int, align in
 	return obj
 }
 
+func DataViewChoiceByIndexRenderer_GetDefaultType() string {
+	retPtr := cgo_wxDataViewChoiceByIndexRenderer_GetDefaultType()
+	return CStringToGoAndFree(retPtr)
+}
+

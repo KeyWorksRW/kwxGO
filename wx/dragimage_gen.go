@@ -73,3 +73,11 @@ func (o *DragImage) Show() bool {
 	return cgo_wxDragImage_Show(o.Ptr())
 }
 
+func (o *DragImage) GetCursorHIMAGELIST() unsafe.Pointer {
+	return cgo_wxDragImage_GetCursorHIMAGELIST(o.Ptr())
+}
+
+func (o *DragImage) GetHIMAGELIST() unsafe.Pointer {
+	return cgo_wxDragImage_GetHIMAGELIST(o.Ptr())
+}
+

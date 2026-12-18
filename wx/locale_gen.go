@@ -103,6 +103,46 @@ func Locale_GetLanguageCanonicalName(language int) string {
 	return WxStringToGoAndFree(retPtr)
 }
 
+func NewLocaleDefault() *Locale {
+	ptr := cgo_wxLocale_CreateDefault()
+	if ptr == nil {
+		return nil
+	}
+	obj := &Locale{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func NewLocaleFromName(name string, short_name string, locale string, load_default bool) *Locale {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	wxShort_name := NewWxString(short_name)
+	defer wxShort_name.Free()
+	wxLocale := NewWxString(locale)
+	defer wxLocale.Free()
+	ptr := cgo_wxLocale_CreateFromName(wxName.Ptr(), wxShort_name.Ptr(), wxLocale.Ptr(), load_default)
+	if ptr == nil {
+		return nil
+	}
+	obj := &Locale{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func Locale_FindLanguageInfo(locale string) unsafe.Pointer {
+	wxLocale := NewWxString(locale)
+	defer wxLocale.Free()
+	return cgo_wxLocale_FindLanguageInfo(wxLocale.Ptr())
+}
+
+func Locale_GetLanguageInfo(language int) unsafe.Pointer {
+	return cgo_wxLocale_GetLanguageInfo(language)
+}
+
+func Locale_DestroyLanguagesDB() {
+	cgo_wxLocale_DestroyLanguagesDB()
+}
+
 func (o *Locale) AddCatalog(szDomain string, msgIdLanguage int) int {
 	wxSzDomain := NewWxString(szDomain)
 	defer wxSzDomain.Free()

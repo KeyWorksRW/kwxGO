@@ -113,3 +113,160 @@ func (o *RichTextObject) Delete() {
 	cgo_wxRichTextObject_Delete(o.Ptr())
 }
 
+func (o *RichTextObject) Clone() *RichTextObject {
+	ptr := cgo_wxRichTextObject_Clone(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &RichTextObject{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *RichTextObject) GetBuffer() unsafe.Pointer {
+	return cgo_wxRichTextObject_GetBuffer(o.Ptr())
+}
+
+func (o *RichTextObject) GetDescent() int {
+	return cgo_wxRichTextObject_GetDescent(o.Ptr())
+}
+
+func (o *RichTextObject) SetDescent(descent int) {
+	cgo_wxRichTextObject_SetDescent(o.Ptr(), descent)
+}
+
+func (o *RichTextObject) GetOwnRange() unsafe.Pointer {
+	return cgo_wxRichTextObject_GetOwnRange(o.Ptr())
+}
+
+func (o *RichTextObject) GetOwnRangeIfTopLevel() *RichTextRange {
+	ptr := cgo_wxRichTextObject_GetOwnRangeIfTopLevel(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &RichTextRange{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func RichTextObject_ConvertPixelsToTenthsMM(ppi int, pixels int, scale float64) int {
+	return cgo_wxRichTextObject_ConvertPixelsToTenthsMM(ppi, pixels, scale)
+}
+
+func RichTextObject_ConvertTenthsMMToPixels(ppi int, units int, scale float64) int {
+	return cgo_wxRichTextObject_ConvertTenthsMMToPixels(ppi, units, scale)
+}
+
+func (o *RichTextObject) AcceptsFocus() bool {
+	return cgo_wxRichTextObject_AcceptsFocus(o.Ptr())
+}
+
+func (o *RichTextObject) CalculateRange(start int, end unsafe.Pointer) {
+	cgo_wxRichTextObject_CalculateRange(o.Ptr(), start, end)
+}
+
+func (o *RichTextObject) CanEditProperties() bool {
+	return cgo_wxRichTextObject_CanEditProperties(o.Ptr())
+}
+
+func (o *RichTextObject) GetAbsolutePosition() Point {
+	retPtr := cgo_wxRichTextObject_GetAbsolutePosition(o.Ptr())
+	return pointFromPtr(retPtr)
+}
+
+func (o *RichTextObject) GetBestSize() Size {
+	retPtr := cgo_wxRichTextObject_GetBestSize(o.Ptr())
+	return sizeFromPtr(retPtr)
+}
+
+func (o *RichTextObject) GetBottomMargin() int {
+	return cgo_wxRichTextObject_GetBottomMargin(o.Ptr())
+}
+
+func (o *RichTextObject) GetCachedSize() Size {
+	retPtr := cgo_wxRichTextObject_GetCachedSize(o.Ptr())
+	return sizeFromPtr(retPtr)
+}
+
+func (o *RichTextObject) GetContainer() unsafe.Pointer {
+	return cgo_wxRichTextObject_GetContainer(o.Ptr())
+}
+
+func (o *RichTextObject) GetFloatDirection() int {
+	return cgo_wxRichTextObject_GetFloatDirection(o.Ptr())
+}
+
+func (o *RichTextObject) GetLeftMargin() int {
+	return cgo_wxRichTextObject_GetLeftMargin(o.Ptr())
+}
+
+func (o *RichTextObject) GetMaxSize() Size {
+	retPtr := cgo_wxRichTextObject_GetMaxSize(o.Ptr())
+	return sizeFromPtr(retPtr)
+}
+
+func (o *RichTextObject) GetMinSize() Size {
+	retPtr := cgo_wxRichTextObject_GetMinSize(o.Ptr())
+	return sizeFromPtr(retPtr)
+}
+
+func (o *RichTextObject) GetNaturalSize() *TextAttrSize {
+	ptr := cgo_wxRichTextObject_GetNaturalSize(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &TextAttrSize{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *RichTextObject) GetParentContainer() unsafe.Pointer {
+	return cgo_wxRichTextObject_GetParentContainer(o.Ptr())
+}
+
+func (o *RichTextObject) GetPropertiesMenuLabel() string {
+	retPtr := cgo_wxRichTextObject_GetPropertiesMenuLabel(o.Ptr())
+	return CStringToGoAndFree(retPtr)
+}
+
+func (o *RichTextObject) GetRightMargin() int {
+	return cgo_wxRichTextObject_GetRightMargin(o.Ptr())
+}
+
+func (o *RichTextObject) GetTopMargin() int {
+	return cgo_wxRichTextObject_GetTopMargin(o.Ptr())
+}
+
+func (o *RichTextObject) GetXMLNodeName() string {
+	retPtr := cgo_wxRichTextObject_GetXMLNodeName(o.Ptr())
+	return WxStringToGoAndFree(retPtr)
+}
+
+func (o *RichTextObject) HandlesChildSelections() bool {
+	return cgo_wxRichTextObject_HandlesChildSelections(o.Ptr())
+}
+
+func (o *RichTextObject) IsAtomic() bool {
+	return cgo_wxRichTextObject_IsAtomic(o.Ptr())
+}
+
+func (o *RichTextObject) IsFloatable() bool {
+	return cgo_wxRichTextObject_IsFloatable(o.Ptr())
+}
+
+func (o *RichTextObject) IsFloating() bool {
+	return cgo_wxRichTextObject_IsFloating(o.Ptr())
+}
+
+func (o *RichTextObject) SetMargins(leftMargin int, rightMargin int, topMargin int, bottomMargin int) {
+	cgo_wxRichTextObject_SetMargins(o.Ptr(), leftMargin, rightMargin, topMargin, bottomMargin)
+}
+
+func (o *RichTextObject) SetMarginsEx(margin int) {
+	cgo_wxRichTextObject_SetMarginsEx(o.Ptr(), margin)
+}
+
+func (o *RichTextObject) UsesParagraphAttributes() bool {
+	return cgo_wxRichTextObject_UsesParagraphAttributes(o.Ptr())
+}
+

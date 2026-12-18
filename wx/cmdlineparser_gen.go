@@ -148,3 +148,101 @@ func (o *CmdLineParser) GetOptionLong(name string, default_value int) int {
 	return cgo_wxCmdLineParser_GetOptionLong(o.Ptr(), wxName.Ptr(), default_value)
 }
 
+func NewCmdLineParserFromArgv(argv []string) *CmdLineParser {
+	argvPtr, releaseArgv := wxStringTable(argv)
+	defer releaseArgv()
+	ptr := cgo_wxCmdLineParser_CreateFromArgv(len(argv), argvPtr)
+	if ptr == nil {
+		return nil
+	}
+	obj := &CmdLineParser{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func NewCmdLineParserFromString(cmdline string) *CmdLineParser {
+	wxCmdline := NewWxString(cmdline)
+	defer wxCmdline.Free()
+	ptr := cgo_wxCmdLineParser_CreateFromString(wxCmdline.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &CmdLineParser{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *CmdLineParser) AddLongSwitch(long_name string, desc string, flags int) {
+	wxLong_name := NewWxString(long_name)
+	defer wxLong_name.Free()
+	wxDesc := NewWxString(desc)
+	defer wxDesc.Free()
+	cgo_wxCmdLineParser_AddLongSwitch(o.Ptr(), wxLong_name.Ptr(), wxDesc.Ptr(), flags)
+}
+
+func (o *CmdLineParser) AreLongOptionsEnabled() bool {
+	return cgo_wxCmdLineParser_AreLongOptionsEnabled(o.Ptr())
+}
+
+func (o *CmdLineParser) DisableLongOptions() {
+	cgo_wxCmdLineParser_DisableLongOptions(o.Ptr())
+}
+
+func (o *CmdLineParser) EnableLongOptions(enable bool) {
+	cgo_wxCmdLineParser_EnableLongOptions(o.Ptr(), enable)
+}
+
+func (o *CmdLineParser) FoundDouble(name string, value unsafe.Pointer) bool {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	return cgo_wxCmdLineParser_FoundDouble(o.Ptr(), wxName.Ptr(), value)
+}
+
+func (o *CmdLineParser) FoundLong(name string, value unsafe.Pointer) bool {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	return cgo_wxCmdLineParser_FoundLong(o.Ptr(), wxName.Ptr(), value)
+}
+
+func (o *CmdLineParser) FoundStr(name string, value string) bool {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	wxValue := NewWxString(value)
+	defer wxValue.Free()
+	return cgo_wxCmdLineParser_FoundStr(o.Ptr(), wxName.Ptr(), wxValue.Ptr())
+}
+
+func (o *CmdLineParser) Reset() {
+	cgo_wxCmdLineParser_Reset(o.Ptr())
+}
+
+func (o *CmdLineParser) SetCmdLine(cmdline string) {
+	wxCmdline := NewWxString(cmdline)
+	defer wxCmdline.Free()
+	cgo_wxCmdLineParser_SetCmdLine(o.Ptr(), wxCmdline.Ptr())
+}
+
+func (o *CmdLineParser) SetCmdLineArgv(argv []string) {
+	argvPtr, releaseArgv := wxStringTable(argv)
+	defer releaseArgv()
+	cgo_wxCmdLineParser_SetCmdLineArgv(o.Ptr(), len(argv), argvPtr)
+}
+
+func (o *CmdLineParser) SetLogo(logo string) {
+	wxLogo := NewWxString(logo)
+	defer wxLogo.Free()
+	cgo_wxCmdLineParser_SetLogo(o.Ptr(), wxLogo.Ptr())
+}
+
+func (o *CmdLineParser) SetSwitchChars(switch_chars string) {
+	wxSwitch_chars := NewWxString(switch_chars)
+	defer wxSwitch_chars.Free()
+	cgo_wxCmdLineParser_SetSwitchChars(o.Ptr(), wxSwitch_chars.Ptr())
+}
+
+func (o *CmdLineParser) SetUsageSynopsis(synopsis string) {
+	wxSynopsis := NewWxString(synopsis)
+	defer wxSynopsis.Free()
+	cgo_wxCmdLineParser_SetUsageSynopsis(o.Ptr(), wxSynopsis.Ptr())
+}
+

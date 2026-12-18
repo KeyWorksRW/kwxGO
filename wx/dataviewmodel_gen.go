@@ -232,3 +232,15 @@ func (o *DataViewModel) DecRef() {
 	cgo_wxDataViewModel_DecRef(o.Ptr())
 }
 
+func (o *DataViewModel) GetRefCount() int {
+	return cgo_wxDataViewModel_GetRefCount(o.Ptr())
+}
+
+func (o *DataViewModel) IsListModel() bool {
+	return cgo_wxDataViewModel_IsListModel(o.Ptr())
+}
+
+func (o *DataViewModel) IsVirtualListModel() bool {
+	return cgo_wxDataViewModel_IsVirtualListModel(o.Ptr())
+}
+

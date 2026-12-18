@@ -26,3 +26,128 @@ func (o *RendererNative) SetOnGetVersion(pFunction unsafe.Pointer) {
 	cgo_wxRendererNative_SetOnGetVersion(o.Ptr(), pFunction)
 }
 
+func (o *RendererNative) DrawHeaderButton(win unsafe.Pointer, dc unsafe.Pointer, left int, top int, width int, height int, flags int, sortArrow int, params unsafe.Pointer) int {
+	return cgo_wxRendererNative_DrawHeaderButton(o.Ptr(), win, dc, left, top, width, height, flags, sortArrow, params)
+}
+
+func (o *RendererNative) GetHeaderButtonHeight(win unsafe.Pointer) int {
+	return cgo_wxRendererNative_GetHeaderButtonHeight(o.Ptr(), win)
+}
+
+func (o *RendererNative) DrawTreeItemButton(win unsafe.Pointer, dc unsafe.Pointer, left int, top int, width int, height int, flags int) {
+	cgo_wxRendererNative_DrawTreeItemButton(o.Ptr(), win, dc, left, top, width, height, flags)
+}
+
+func (o *RendererNative) DrawCheckBox(win unsafe.Pointer, dc unsafe.Pointer, left int, top int, width int, height int, flags int) {
+	cgo_wxRendererNative_DrawCheckBox(o.Ptr(), win, dc, left, top, width, height, flags)
+}
+
+func (o *RendererNative) DrawCheckMark(win unsafe.Pointer, dc unsafe.Pointer, left int, top int, width int, height int, flags int) {
+	cgo_wxRendererNative_DrawCheckMark(o.Ptr(), win, dc, left, top, width, height, flags)
+}
+
+func (o *RendererNative) GetCheckBoxSize(win unsafe.Pointer, flags int) Size {
+	retPtr := cgo_wxRendererNative_GetCheckBoxSize(o.Ptr(), win, flags)
+	return sizeFromPtr(retPtr)
+}
+
+func (o *RendererNative) GetCheckMarkSize(win unsafe.Pointer) Size {
+	retPtr := cgo_wxRendererNative_GetCheckMarkSize(o.Ptr(), win)
+	return sizeFromPtr(retPtr)
+}
+
+func (o *RendererNative) GetExpanderSize(win unsafe.Pointer) Size {
+	retPtr := cgo_wxRendererNative_GetExpanderSize(o.Ptr(), win)
+	return sizeFromPtr(retPtr)
+}
+
+func (o *RendererNative) DrawCollapseButton(win unsafe.Pointer, dc unsafe.Pointer, left int, top int, width int, height int, flags int) {
+	cgo_wxRendererNative_DrawCollapseButton(o.Ptr(), win, dc, left, top, width, height, flags)
+}
+
+func (o *RendererNative) GetCollapseButtonSize(win unsafe.Pointer, dc unsafe.Pointer) Size {
+	retPtr := cgo_wxRendererNative_GetCollapseButtonSize(o.Ptr(), win, dc)
+	return sizeFromPtr(retPtr)
+}
+
+func (o *RendererNative) DrawItemSelectionRect(win unsafe.Pointer, dc unsafe.Pointer, left int, top int, width int, height int, flags int) {
+	cgo_wxRendererNative_DrawItemSelectionRect(o.Ptr(), win, dc, left, top, width, height, flags)
+}
+
+func (o *RendererNative) DrawChoice(win unsafe.Pointer, dc unsafe.Pointer, left int, top int, width int, height int, flags int) {
+	cgo_wxRendererNative_DrawChoice(o.Ptr(), win, dc, left, top, width, height, flags)
+}
+
+func (o *RendererNative) DrawTextCtrl(win unsafe.Pointer, dc unsafe.Pointer, left int, top int, width int, height int, flags int) {
+	cgo_wxRendererNative_DrawTextCtrl(o.Ptr(), win, dc, left, top, width, height, flags)
+}
+
+func (o *RendererNative) DrawRadioBitmap(win unsafe.Pointer, dc unsafe.Pointer, left int, top int, width int, height int, flags int) {
+	cgo_wxRendererNative_DrawRadioBitmap(o.Ptr(), win, dc, left, top, width, height, flags)
+}
+
+func (o *RendererNative) DrawTitleBarBitmap(win unsafe.Pointer, dc unsafe.Pointer, left int, top int, width int, height int, button int, flags int) {
+	cgo_wxRendererNative_DrawTitleBarBitmap(o.Ptr(), win, dc, left, top, width, height, button, flags)
+}
+
+func (o *RendererNative) DrawGauge(win unsafe.Pointer, dc unsafe.Pointer, left int, top int, width int, height int, value int, maxValue int, flags int) {
+	cgo_wxRendererNative_DrawGauge(o.Ptr(), win, dc, left, top, width, height, value, maxValue, flags)
+}
+
+func (o *RendererNative) DrawItemText(win unsafe.Pointer, dc unsafe.Pointer, text string, left int, top int, width int, height int, align int, flags int, ellipsizeMode int) {
+	wxText := NewWxString(text)
+	defer wxText.Free()
+	cgo_wxRendererNative_DrawItemText(o.Ptr(), win, dc, wxText.Ptr(), left, top, width, height, align, flags, ellipsizeMode)
+}
+
+func RendererNative_Get() unsafe.Pointer {
+	return cgo_wxRendererNative_Get()
+}
+
+func RendererNative_GetGeneric() unsafe.Pointer {
+	return cgo_wxRendererNative_GetGeneric()
+}
+
+func RendererNative_GetDefault() unsafe.Pointer {
+	return cgo_wxRendererNative_GetDefault()
+}
+
+func RendererNative_Load(name string) *RendererNative {
+	wxName := NewWxString(name)
+	defer wxName.Free()
+	ptr := cgo_wxRendererNative_Load(wxName.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &RendererNative{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *RendererNative) Set() *RendererNative {
+	ptr := cgo_wxRendererNative_Set(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &RendererNative{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
+func (o *RendererNative) Delete() {
+	if o.Borrowed() {
+		return
+	}
+	cgo_wxRendererNative_Delete(o.Ptr())
+}
+
+func (o *RendererNative) GetVersion() *RendererVersion {
+	ptr := cgo_wxRendererNative_GetVersion(o.Ptr())
+	if ptr == nil {
+		return nil
+	}
+	obj := &RendererVersion{}
+	obj.SetPtr(ptr)
+	return obj
+}
+
